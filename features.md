@@ -1,9 +1,9 @@
-# MiniCAD 0.9.25
+# MiniCAD 0.9.29
 
 MiniCAD combines 2D CAD and technical drawings, direct B-Rep solid modeling, milling CAM, two-axis turning CAM, contour cutting, and a headless command-line interface.
 
 The CAM picker has 17 templates: nine Milling, seven Turning and one Cutting.
-Version 0.9.25 is the current release; maintenance addresses confirmed defects.
+Version 0.9.29 is the current release.
 
 ## 2D CAD
 
@@ -98,17 +98,6 @@ Generate 2.5D milling paths using DXF geometry, milling tools, cutter compensati
 | Geometry and safety checks | Tool clearance, admissible entry paths, profile validation, arc handling, and stale-result detection. |
 | Path regeneration | Recalculate stored operations from their source geometry and parameters. |
 
-## Tool Library
-
-Keep milling cutters and turning inserts in one persistent library that can be exchanged as JSON.
-
-| Capability | Description |
-| --- | --- |
-| Milling tools | Milling tool table with tool numbers T/H/D. |
-| Turning inserts | Turning insert types and orientation information. |
-| Shared library | Milling and turning share the same persistent tool library. |
-| JSON exchange | Import and export the tool library as JSON. |
-
 ## Turning CAM
 
 Generate two-axis ISO lathe toolpaths for cylindrical stock, including facing, profiling, grooving, boring, and G32 thread turning.
@@ -134,18 +123,6 @@ Generate two-axis ISO lathe toolpaths for cylindrical stock, including facing, p
 | ISO NC output | Fanuc Turn Type A with explicit G0/G1/G2/G3 and G32 moves, G18, diameter X, and I/K circular interpolation; G99 is set in the safety block and repeated only when the feed mode changes. |
 | Tool changes | M09 / G28 U0 W0 / M01 before the next tool; end sequence M09 / G28 U0 W0 / M05 / M01 before M30. |
 | Program validation | Independent checks of reference returns, working-coordinate reestablishment, geometry, and modal NC output. |
-
-## Turning Simulation
-
-Preview turning toolpaths in Play and check material removal in Easy G-Code Plot (EGP) before posting the NC program.
-
-| Capability | Description |
-| --- | --- |
-| Turning Play | Turning path playback without overlay labels, with actual-size 80°/35° diamond inserts, tip radii, and groove-insert geometry. |
-| Simulation inputs | The setup cylinder, pilot bore, and every tool used by the program are transferred to the lathe removal model. |
-| EGP manifest | Manifest v2 for Milling and Turning; the matching EGP reader is required. |
-| Stale toolpaths | Play and Simulate offer regeneration of outdated toolpaths, then continue the original command. |
-| Scope | Cutting is excluded; built-in Play shows paths and reference models but does not remove stock or check fixture collisions. |
 
 ## Cutting CAM
 
@@ -178,7 +155,7 @@ Configure tools and postprocessors, manage CAM operations, generate NC output, a
 | Cutting postprocessor | AMADA Laser with material/thickness codes, beam control, and independent NC-text validation. |
 | Postprocessor profiles | Configure supported dialect formatting, precision, spacing, comments, numbering, and arc formatting; import/export profile JSON. |
 | Operation management | Reorder, select, regenerate, copy/paste between open drawings, and combine compatible operations into NC output; undo/redo CAM changes. |
-| Cross-document copy | Copy selected operations with their source DXF geometry and layers; shared geometry is copied once, tool-number conflicts are resolved, the target Setup is used, and pasted operations require regeneration. |
+| Cross-document copy | Copy checked or selected operations with their source DXF geometry and layers from the panel context menu or Edit menu; shared geometry is copied once, tool-number conflicts are resolved, the target Setup is used, and pasted operations require regeneration. |
 | Generate command | Regenerate checked operations, or the selected operation, from the CAM context menu without opening an editor, as one undo/redo step. |
 | Stale-path actions | Play, Postprocess, and Simulate offer regeneration of outdated toolpaths, then continue the original command. |
 | Atomic recalculation | Cancellation or failure does not replace the document state or output files. |

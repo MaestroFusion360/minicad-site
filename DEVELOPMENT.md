@@ -23,7 +23,7 @@ Press Enter in the terminal to stop the server. To use another port: `.\start.ps
 
 Run these commands from the repository root. `tools/` holds the generator, the local server, the resource checks and the tests; the generator writes `index.html` and `ru/index.html` at the root.
 
-`index.html` and `ru/index.html` are generated together. Edit `features.md` and `features_ru.md` together, not the generated HTML. Keep the `# MiniCAD X.Y.Z` heading, introductory paragraph, and eleven section headings (`2D CAD`, `Technical Drawings`, `3D View`, `Milling CAM`, `Tool Library`, `Turning CAM`, `Turning Simulation`, `Cutting CAM`, `CAM Tools, NC and Playback`, `CLI`, `Limitations`). The first paragraph in each capability section supplies the overview card description. The Markdown tables supply the detailed descriptions.
+`index.html` and `ru/index.html` are generated together. Edit `features.md` and `features_ru.md` together, not the generated HTML. Keep the `# MiniCAD X.Y.Z` heading, introductory paragraph, and nine section headings (`2D CAD`, `Technical Drawings`, `3D View`, `Milling CAM`, `Turning CAM`, `Cutting CAM`, `CAM Tools, NC and Playback`, `CLI`, `Limitations`). The first paragraph in each capability section supplies the overview card description. The Markdown tables supply the detailed descriptions.
 
 The site is static. JavaScript only adds search, category filtering, and expand/collapse controls. Screenshot previews use the same full-viewport viewer as Easy G-Code Plot. There are no analytics or runtime dependencies on remote services.
 
@@ -36,9 +36,7 @@ Add screenshots to `assets/images/` using the names below. WebP, PNG, JPG and JP
 - `drawing.png` — technical drawings
 - `solid.png` — 3D View
 - `milling.png` — milling toolpaths
-- `tool_library.png` — tool library
 - `turning.png` — turning toolpaths
-- `turning_sim.png` — turning simulation
 - `cutting.png` — cutting
 - `cam.png` — tools / NC / playback
 - `cli.png` — command-line interface
@@ -46,6 +44,8 @@ Add screenshots to `assets/images/` using the names below. WebP, PNG, JPG and JP
 If a file is missing, the generator uses a screenshot placeholder. Run `npm run build` after adding screenshots. If filenames or extensions change, update the corresponding links in `README.md` as well.
 
 ## Publishing
+
+Attach `MiniCADvX.Y.Z.zip` (Windows) and `MiniCADvX.Y.Z-source.zip` (application source) to GitHub release `vX.Y.Z` in this repository. Both language pages link directly to the release assets using the version in the Markdown headings. Keep local copies in the Git-ignored `dist/` directory.
 
 Deploy the static files `index.html`, `styles.css`, `site.js`, `assets/`, `ru/`, `features.md`, `features_ru.md`, `LICENSE`, and `.nojekyll` to any static host. The `tools/` directory and the build configuration are not required on the host. No automatic publication is configured in this repository. For GitHub Pages, select **Settings → Pages → Deploy from a branch → main → / (root)** after pushing the checked files. The default project URLs are `https://maestrofusion360.github.io/minicad-site/` and `https://maestrofusion360.github.io/minicad-site/ru/`.
 
@@ -79,7 +79,7 @@ The site source is MIT licensed; see `LICENSE`. This does not relicense the Mini
 
 ## Languages
 
-English is generated at `index.html`, Russian at `ru/index.html`, following the EGP directory layout. The header and footer have EN/RU switches; CSS, JavaScript and all eleven screenshots are shared through relative URLs, including when hosted under a subdirectory. The Russian page links to `features_ru.md`.
+English is generated at `index.html`, Russian at `ru/index.html`, following the EGP directory layout. The header and footer have EN/RU switches. CSS, JavaScript and screenshots are shared through relative URLs, including when hosted under a subdirectory. Both pages use the same release downloads. The Russian page links to `features_ru.md`.
 
 `npm run build` (or `uv run python tools/build.py`) builds both pages. `npm run build:check` checks both without writing. Both sources must declare the same version and retain all nine section headings. Russian headings are mapped to stable section identifiers in `tools/localization.py`, which also contains the Russian interface labels. Search feedback, accessible labels, screenshot captions, metadata and preview labels are localized. The EGP preview behavior is shared by both pages.
 

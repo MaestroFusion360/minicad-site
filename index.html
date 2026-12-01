@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151619">
-  <meta name="description" content="MiniCAD 0.9.25: 2D CAD, technical drawings, 3D B-Rep modeling, Milling, Turning, Cutting CAM, and CLI. Capabilities and limitations.">
+  <meta name="description" content="MiniCAD 0.9.29: 2D CAD, technical drawings, 3D B-Rep modeling, Milling, Turning, Cutting CAM, and CLI. Capabilities and limitations.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="MiniCAD 0.9.25 — CAD / CAM / 3D">
+  <meta property="og:title" content="MiniCAD 0.9.29 — CAD / CAM / 3D">
   <meta property="og:description" content="MiniCAD features and limitations: 2D CAD, 3D View, Milling, Turning, Cutting, and CLI.">
-  <title>MiniCAD 0.9.25 — Features and Limitations</title>
+  <title>MiniCAD 0.9.29 — Features and Limitations</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="styles.css">
   <link rel="alternate" hreflang="en" href="index.html">
@@ -22,7 +22,7 @@
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="MiniCAD home">
         <img src="assets/logo.svg" width="34" height="34" alt="">
-        <span>MiniCAD</span><span class="version">0.9.25</span>
+        <span>MiniCAD</span><span class="version">0.9.29</span>
       </a>
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
       <nav id="site-nav" aria-label="Main navigation">
@@ -39,7 +39,9 @@
           <h1 id="hero-title">CAD, 3D modeling and CAM in one application.</h1>
           <p class="lead">MiniCAD combines 2D drafting and technical drawings, direct B-Rep solid modeling, CNC toolpaths for milling, turning and cutting, and a command-line interface.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#overview">See MiniCAD in action</a>
+            <a class="button primary" href="https://github.com/MaestroFusion360/minicad-site/releases/download/v0.9.29/MiniCADv0.9.29.zip">Download for Windows <span aria-hidden="true">↗</span></a>
+            <a class="button outline" href="https://github.com/MaestroFusion360/minicad-site/releases/download/v0.9.29/MiniCADv0.9.29-source.zip">Download source code</a>
+            <a class="button outline" href="#overview">See MiniCAD in action</a>
             <a class="button outline" href="#reference">Browse capabilities</a>
           </div>
         </div>
@@ -92,28 +94,12 @@
         <a class="feature-link" href="#group-milling">Explore capabilities</a>
       </div>
     </article>
-<article class="feature-card" id="showcase-tool_library">
-      <div class="feature-media"><a class="screenshot-link" href="assets/images/tool_library.png" data-gallery data-caption="Tool Library" aria-label="Preview: Tool Library"><img class="screenshot" src="assets/images/tool_library.png" alt="MiniCAD — Tool Library" loading="lazy" width="962" height="652"></a></div>
-      <div class="feature-content">
-        <h3>Tool Library</h3>
-        <p>Keep milling cutters and turning inserts in one persistent library that can be exchanged as JSON.</p>
-        <a class="feature-link" href="#group-tool_library">Explore capabilities</a>
-      </div>
-    </article>
 <article class="feature-card" id="showcase-turning">
       <div class="feature-media"><a class="screenshot-link" href="assets/images/turning.png" data-gallery data-caption="Turning CAM" aria-label="Preview: Turning CAM"><img class="screenshot" src="assets/images/turning.png" alt="MiniCAD — Turning CAM" loading="lazy" width="1442" height="932"></a></div>
       <div class="feature-content">
         <h3>Turning CAM</h3>
         <p>Generate two-axis ISO lathe toolpaths for cylindrical stock, including facing, profiling, grooving, boring, and G32 thread turning.</p>
         <a class="feature-link" href="#group-turning">Explore capabilities</a>
-      </div>
-    </article>
-<article class="feature-card" id="showcase-turning_sim">
-      <div class="feature-media"><a class="screenshot-link" href="assets/images/turning_sim.png" data-gallery data-caption="Turning Simulation" aria-label="Preview: Turning Simulation"><img class="screenshot" src="assets/images/turning_sim.png" alt="MiniCAD — Turning Simulation" loading="lazy" width="1495" height="931"></a></div>
-      <div class="feature-content">
-        <h3>Turning Simulation</h3>
-        <p>Preview turning toolpaths in Play and check material removal in Easy G-Code Plot (EGP) before posting the NC program.</p>
-        <a class="feature-link" href="#group-turning_sim">Explore capabilities</a>
       </div>
     </article>
 <article class="feature-card" id="showcase-cutting">
@@ -143,11 +129,14 @@
             <input id="feature-search" type="search" placeholder="Search features, formats, operations…" autocomplete="off"></label>
           <label class="select-control">Area <select id="area-filter">
             <option value="all">All areas</option>
-            <option value="cad">2D CAD</option><option value="drawing">Technical Drawings</option>
-            <option value="solid">3D View</option><option value="milling">Milling CAM</option>
-            <option value="tool_library">Tool Library</option>
-            <option value="turning">Turning CAM</option><option value="turning_sim">Turning Simulation</option><option value="cutting">Cutting CAM</option>
-            <option value="cam">Tools, NC & Playback</option><option value="cli">CLI</option>
+            <option value="cad">2D CAD</option>
+            <option value="drawing">Technical Drawings</option>
+            <option value="solid">3D View</option>
+            <option value="milling">Milling CAM</option>
+            <option value="turning">Turning CAM</option>
+            <option value="cutting">Cutting CAM</option>
+            <option value="cam">Tools, NC &amp; Playback</option>
+            <option value="cli">CLI</option>
           </select></label>
           <button class="clear-button" type="button" id="reset-filters">Clear</button>
         </div>
@@ -478,38 +467,6 @@
 </table>
 </div>
     </details>
-<details class="reference-group" id="group-tool_library" data-area="tool_library">
-      <summary><strong>Tool Library</strong>
-        <span class="disclosure-chevron" aria-hidden="true"></span></summary>
-      <div class="reference-body"><p>Keep milling cutters and turning inserts in one persistent library that can be exchanged as JSON.</p>
-<table>
-<thead>
-<tr>
-<th>Capability</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Milling tools</td>
-<td>Milling tool table with tool numbers T/H/D.</td>
-</tr>
-<tr>
-<td>Turning inserts</td>
-<td>Turning insert types and orientation information.</td>
-</tr>
-<tr>
-<td>Shared library</td>
-<td>Milling and turning share the same persistent tool library.</td>
-</tr>
-<tr>
-<td>JSON exchange</td>
-<td>Import and export the tool library as JSON.</td>
-</tr>
-</tbody>
-</table>
-</div>
-    </details>
 <details class="reference-group" id="group-turning" data-area="turning">
       <summary><strong>Turning CAM</strong>
         <span class="disclosure-chevron" aria-hidden="true"></span></summary>
@@ -597,42 +554,6 @@
 <tr>
 <td>Program validation</td>
 <td>Independent checks of reference returns, working-coordinate reestablishment, geometry, and modal NC output.</td>
-</tr>
-</tbody>
-</table>
-</div>
-    </details>
-<details class="reference-group" id="group-turning_sim" data-area="turning_sim">
-      <summary><strong>Turning Simulation</strong>
-        <span class="disclosure-chevron" aria-hidden="true"></span></summary>
-      <div class="reference-body"><p>Preview turning toolpaths in Play and check material removal in Easy G-Code Plot (EGP) before posting the NC program.</p>
-<table>
-<thead>
-<tr>
-<th>Capability</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Turning Play</td>
-<td>Turning path playback without overlay labels, with actual-size 80°/35° diamond inserts, tip radii, and groove-insert geometry.</td>
-</tr>
-<tr>
-<td>Simulation inputs</td>
-<td>The setup cylinder, pilot bore, and every tool used by the program are transferred to the lathe removal model.</td>
-</tr>
-<tr>
-<td>EGP manifest</td>
-<td>Manifest v2 for Milling and Turning; the matching EGP reader is required.</td>
-</tr>
-<tr>
-<td>Stale toolpaths</td>
-<td>Play and Simulate offer regeneration of outdated toolpaths, then continue the original command.</td>
-</tr>
-<tr>
-<td>Scope</td>
-<td>Cutting is excluded; built-in Play shows paths and reference models but does not remove stock or check fixture collisions.</td>
 </tr>
 </tbody>
 </table>
@@ -740,7 +661,7 @@
 </tr>
 <tr>
 <td>Cross-document copy</td>
-<td>Copy selected operations with their source DXF geometry and layers; shared geometry is copied once, tool-number conflicts are resolved, the target Setup is used, and pasted operations require regeneration.</td>
+<td>Copy checked or selected operations with their source DXF geometry and layers from the panel context menu or Edit menu; shared geometry is copied once, tool-number conflicts are resolved, the target Setup is used, and pasted operations require regeneration.</td>
 </tr>
 <tr>
 <td>Generate command</td>

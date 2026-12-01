@@ -6,7 +6,7 @@ A compact CAD/CAM application for 2D DXF drafting, exact 3D solid editing and
 CNC toolpaths, with a desktop interface and headless CLI. Built with Python,
 PyQt6, ezdxf, OpenCascade (OCP) and Cavalier Contours.
 
-**Current version: 0.9.25**
+**Current version: 0.9.29**
 
 **Project site:** [English](https://maestrofusion360.github.io/minicad-site/) ·
 [Русский](https://maestrofusion360.github.io/minicad-site/ru/)
@@ -155,8 +155,8 @@ projects do not save the full editable 3D scene.
 ## Availability
 
 This repository contains the standalone MiniCAD website, its public feature
-reference and screenshots. The application source code and executable releases
-are not included in this repository.
+reference and screenshots. The Windows build and application source are
+distributed separately as ZIP downloads.
 
 ## License
 

@@ -25,10 +25,10 @@ function page(t, language) {
   return { window, dialog, document: window.document };
 }
 for (const language of ["en", "ru"]) {
-  test(`${language}: all eleven screenshots open in-page and preserve the original source`, (t) => {
+  test(`${language}: all screenshots open in-page and preserve the original source`, (t) => {
     const { document, dialog } = page(t, language);
     const links = [...document.querySelectorAll(".screenshot-link")];
-    assert.equal(links.length, 11);
+    assert.equal(links.length, 9);
     for (const link of links) {
       link.click();
       assert.equal(dialog.open, true);
@@ -74,7 +74,7 @@ for (const language of ["en", "ru"]) {
     document.querySelector("#reset-filters").click();
     assert.equal(
       document.querySelectorAll(".reference-group:not([hidden])").length,
-      10,
+      8,
     );
   });
 }

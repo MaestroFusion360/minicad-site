@@ -51,9 +51,21 @@ for (const language of ["en", "ru"]) {
       new URL(doc.querySelector("script[src]").src).pathname,
       "/minicad/site.js",
     );
-    assert.equal(doc.querySelectorAll(".reference-group").length, 10);
+    assert.equal(doc.querySelectorAll(".reference-group").length, 8);
     assert.equal(doc.querySelectorAll(".scope-group").length, 4);
-    assert.equal(doc.querySelectorAll(".screenshot").length, 11);
+    assert.equal(doc.querySelectorAll(".screenshot").length, 9);
+    const version = doc.querySelector(".version").textContent;
+    const downloads = [
+      ...doc.querySelectorAll('.hero-actions a[href^="https://github.com/"]'),
+    ];
+    const release = `https://github.com/MaestroFusion360/minicad-site/releases/download/v${version}`;
+    assert.deepEqual(
+      downloads.map((link) => link.href),
+      [
+        `${release}/MiniCADv${version}.zip`,
+        `${release}/MiniCADv${version}-source.zip`,
+      ],
+    );
     assert.equal(
       new URL(doc.querySelector("footer .footer-links a").href).pathname,
       language === "ru" ? "/minicad/features_ru.md" : "/minicad/features.md",
@@ -73,10 +85,6 @@ for (const language of ["en", "ru"]) {
         /Открыть оригинал/,
       );
       assert.match(doc.querySelector("#group-solid").textContent, /отверстия/i);
-      assert.equal(
-        doc.querySelectorAll('a[href^="https://github.com/"]').length,
-        0,
-      );
     }
   });
 }

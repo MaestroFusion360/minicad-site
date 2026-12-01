@@ -27,9 +27,7 @@ SECTION_META = (
     ("Technical Drawings", "drawing", "Technical Drawings"),
     ("3D View", "solid", "3D View"),
     ("Milling CAM", "milling", "Milling CAM"),
-    ("Tool Library", "tool_library", "Tool Library"),
     ("Turning CAM", "turning", "Turning CAM"),
-    ("Turning Simulation", "turning_sim", "Turning Simulation"),
     ("Cutting CAM", "cutting", "Cutting CAM"),
     ("CAM Tools, NC and Playback", "cam", "Tools, NC & Playback"),
     ("CLI", "cli", "CLI"),
@@ -147,15 +145,16 @@ def language_switch(language: str) -> str:
 
 def build(source: str, language: str = "en") -> str:
     version, intro, sections = parse_source(source, language)
+    release_url = (
+        f"https://github.com/MaestroFusion360/minicad-site/releases/download/v{version}"
+    )
     showcase_order = (
         "cad",
         "solid",
         "drawing",
         "cam",
         "milling",
-        "tool_library",
         "turning",
-        "turning_sim",
         "cutting",
         "cli",
     )
@@ -167,6 +166,10 @@ def build(source: str, language: str = "en") -> str:
     )
     groups = "\n".join(
         reference_group(*meta, sections[meta[0]]) for meta in SECTION_META
+    )
+    area_options = "\n            ".join(
+        f'<option value="{esc(image)}">{esc(title)}</option>'
+        for _, image, title in SECTION_META
     )
     limit_parts = re.split(r"(?m)^### (.+)\n", sections["Limitations"].body)
     limitations = "\n".join(
@@ -215,7 +218,9 @@ def build(source: str, language: str = "en") -> str:
           <h1 id="hero-title">CAD, 3D modeling and CAM in one application.</h1>
           <p class="lead">MiniCAD combines 2D drafting and technical drawings, direct B-Rep solid modeling, CNC toolpaths for milling, turning and cutting, and a command-line interface.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#overview">See MiniCAD in action</a>
+            <a class="button primary" href="{release_url}/MiniCADv{version}.zip">Download for Windows <span aria-hidden="true">↗</span></a>
+            <a class="button outline" href="{release_url}/MiniCADv{version}-source.zip">Download source code</a>
+            <a class="button outline" href="#overview">See MiniCAD in action</a>
             <a class="button outline" href="#reference">Browse capabilities</a>
           </div>
         </div>
@@ -240,11 +245,7 @@ def build(source: str, language: str = "en") -> str:
             <input id="feature-search" type="search" placeholder="Search features, formats, operations…" autocomplete="off"></label>
           <label class="select-control">Area <select id="area-filter">
             <option value="all">All areas</option>
-            <option value="cad">2D CAD</option><option value="drawing">Technical Drawings</option>
-            <option value="solid">3D View</option><option value="milling">Milling CAM</option>
-            <option value="tool_library">Tool Library</option>
-            <option value="turning">Turning CAM</option><option value="turning_sim">Turning Simulation</option><option value="cutting">Cutting CAM</option>
-            <option value="cam">Tools, NC & Playback</option><option value="cli">CLI</option>
+            {area_options}
           </select></label>
           <button class="clear-button" type="button" id="reset-filters">Clear</button>
         </div>
