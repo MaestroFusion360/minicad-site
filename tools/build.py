@@ -13,6 +13,13 @@ from localization import SOURCE_NAMES, localize_page
 
 try:
     from markdown_it import MarkdownIt
+
+    from build_docs import (
+        DEFAULT,
+        build_documentation,
+        read_manuals,
+        sync_documentation,
+    )
 except ImportError as exc:
     raise SystemExit("Install dependencies: uv sync --group dev") from exc
 
@@ -143,8 +150,14 @@ def language_switch(language: str) -> str:
     return f'<div class="languages" role="group" aria-label="Language">{"".join(links)}</div>'
 
 
-def build(source: str, language: str = "en") -> str:
+def build(source: str, language: str, docs_language: str) -> str:
     version, intro, sections = parse_source(source, language)
+    docs_label = (
+        "Documentation" if docs_language == language else "Documentation (Russian)"
+    )
+    docs_link = (
+        f'<a href="docs/{docs_language}/" hreflang="{docs_language}">{docs_label}</a>'
+    )
     release_url = (
         f"https://github.com/MaestroFusion360/minicad-site/releases/download/v{version}"
     )
@@ -206,9 +219,9 @@ def build(source: str, language: str = "en") -> str:
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="#overview">Overview</a><a href="#reference">Features</a><a href="#limitations">Limitations</a>
+        {docs_link}
       </nav>
       {language_switch(language)}
-      <a class="header-doc" href="features.md">Documentation</a>
     </div>
   </header>
   <main id="main">
@@ -218,7 +231,8 @@ def build(source: str, language: str = "en") -> str:
           <h1 id="hero-title">CAD, 3D modeling and CAM in one application.</h1>
           <p class="lead">MiniCAD combines 2D drafting and technical drawings, direct B-Rep solid modeling, CNC toolpaths for milling, turning and cutting, and a command-line interface.</p>
           <div class="hero-actions">
-            <a class="button primary" href="{release_url}/MiniCADv{version}.zip">Download for Windows <span aria-hidden="true">↗</span></a>
+            <a class="button primary" href="{release_url}/MiniCADv{version}-setup.zip">Windows installer <span aria-hidden="true">↗</span></a>
+            <a class="button outline" href="{release_url}/MiniCADv{version}.zip">Portable Windows build</a>
             <a class="button outline" href="{release_url}/MiniCADv{version}-source.zip">Download source code</a>
             <a class="button outline" href="#overview">See MiniCAD in action</a>
             <a class="button outline" href="#reference">Browse capabilities</a>
@@ -276,7 +290,8 @@ def build(source: str, language: str = "en") -> str:
         <p>2D drafting, solid modeling and CNC toolpaths.</p>
       </div>
       <div class="footer-links">
-        <a href="features.md">Documentation</a>
+        <a href="features.md">Feature reference</a>
+        {docs_link}
       </div>
     </div>
     <div class="footer-bottom">
@@ -320,9 +335,13 @@ def build(source: str, language: str = "en") -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--check", action="store_true", help="Check whether both pages are current"
+        "--check",
+        action="store_true",
+        help="Check all generated pages and search indexes",
     )
     args = parser.parse_args()
+    manuals = read_manuals(ROOT)
+    docs = build_documentation(ROOT, manuals)
     rendered_pages = []
     versions = set()
     for language, source_name, output_name in PAGES:
@@ -331,7 +350,10 @@ def main() -> None:
             parser.error(f"{source_name} not found in the repository root")
         content = source.read_text(encoding="utf-8")
         versions.add(parse_source(content, language)[0])
-        rendered_pages.append((source_name, output_name, build(content, language)))
+        docs_language = language if language in manuals else DEFAULT
+        rendered_pages.append(
+            (source_name, output_name, build(content, language, docs_language))
+        )
     if len(versions) != 1:
         parser.error(
             "features.md and features_ru.md must declare the same MiniCAD version"
@@ -346,6 +368,7 @@ def main() -> None:
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(rendered, encoding="utf-8", newline="\n")
             print(f"Generated {output_name} from {source_name}")
+    sync_documentation(ROOT, docs, check=args.check)
 
 
 if __name__ == "__main__":

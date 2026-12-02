@@ -62,6 +62,7 @@ for (const language of ["en", "ru"]) {
     assert.deepEqual(
       downloads.map((link) => link.href),
       [
+        `${release}/MiniCADv${version}-setup.zip`,
         `${release}/MiniCADv${version}.zip`,
         `${release}/MiniCADv${version}-source.zip`,
       ],
@@ -69,6 +70,25 @@ for (const language of ["en", "ru"]) {
     assert.equal(
       new URL(doc.querySelector("footer .footer-links a").href).pathname,
       language === "ru" ? "/minicad/features_ru.md" : "/minicad/features.md",
+    );
+    const docsLanguage =
+      language === "en" &&
+      fs.existsSync(new URL("../docs/en/search-index.json", import.meta.url))
+        ? "en"
+        : "ru";
+    const manual = doc.querySelector("#site-nav a[hreflang]");
+    assert.equal(manual.hreflang, docsLanguage);
+    assert.equal(
+      new URL(manual.href).pathname,
+      "/minicad/docs/" + docsLanguage + "/",
+    );
+    assert.equal(
+      manual.textContent,
+      language === "ru"
+        ? "Документация"
+        : docsLanguage === "en"
+          ? "Documentation"
+          : "Documentation (Russian)",
     );
     if (language === "ru") {
       assert.equal(doc.querySelector("#reset-filters").textContent, "Сбросить");

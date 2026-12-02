@@ -45,11 +45,38 @@ If a file is missing, the generator uses a screenshot placeholder. Run `npm run 
 
 ## Publishing
 
-Attach `MiniCADvX.Y.Z.zip` (Windows) and `MiniCADvX.Y.Z-source.zip` (application source) to GitHub release `vX.Y.Z` in this repository. Both language pages link directly to the release assets using the version in the Markdown headings. Keep local copies in the Git-ignored `dist/` directory.
+Put `MiniCADvX.Y.Z-source.zip` and the portable `MiniCADvX.Y.Z.zip` in the Git-ignored `dist/` directory. The source archive must contain `pyproject.toml` and `scripts/ps1/build.ps1` at its project root. The installer build runs that script to compile the Windows x64 GUI and CLI. Install uv, the MSVC C++ Build Tools, and Inno Setup 6.3 or later. Rust and Cargo are needed if uv has to build the native Rust dependency on this machine. Pass `-InnoSetupPath` if `ISCC.exe` is in a custom location.
 
-Deploy the static files `index.html`, `styles.css`, `site.js`, `assets/`, `ru/`, `features.md`, `features_ru.md`, `LICENSE`, and `.nojekyll` to any static host. The `tools/` directory and the build configuration are not required on the host. No automatic publication is configured in this repository. For GitHub Pages, select **Settings → Pages → Deploy from a branch → main → / (root)** after pushing the checked files. The default project URLs are `https://maestrofusion360.github.io/minicad-site/` and `https://maestrofusion360.github.io/minicad-site/ru/`.
+Update the version in `features.md`, `features_ru.md`, and `README.md`, then run `npm run build`. To check the site and build the installer without committing or publishing, run:
+
+```powershell
+.\release.ps1 -Version X.Y.Z -DryRun
+```
+
+The result is `dist/MiniCADvX.Y.Z-setup.zip`, containing `MiniCADvX.Y.Z-setup.exe`. To build only the installer, run `.\tools\build-setup.ps1 -Version X.Y.Z`.
+
+Install GitHub CLI and authenticate with `gh auth login` using an account with write access to the repository. Publish the release with:
+
+```powershell
+.\release.ps1 -Version X.Y.Z -Message "update the MiniCAD release" -Push
+```
+
+`-Message` is required when there are pending changes to commit. Without `-Push`, the script creates the commit and tag locally. With `-Push`, it checks both pushes, sends the tag to `origin`, and uploads the installer, portable build, and application source archives to a GitHub draft. It verifies the uploads, publishes the draft, then pushes the site branch with links to the three assets. If any of these steps fails, rerun the same version from the clean release commit with `-Push` to continue.
+
+Deploy the static files `index.html`, `styles.css`, `site.js`, `assets/`, `ru/`, `docs/`, `docs.css`, `docs.js`, `features.md`, `features_ru.md`, `LICENSE`, and `.nojekyll` to any static host. The generated `docs/` directory includes a search index for each published language. The `tools/` and `documentation/` directories are build inputs. For GitHub Pages, keep **Settings → Pages → Deploy from a branch → main → / (root)**. The documentation entry is at `/minicad-site/docs/` on the project site.
 
 Both Markdown sources are linked from the website and will be public when deployed. It is a standalone, publication-oriented description, not a copy of the private source-code documentation. Check its contents before publishing.
+
+## User documentation
+
+Russian articles are in `documentation/ru/`. Use the application reference and current interface to verify menu paths, parameters, results and limitations. Keep shared screenshots in `assets/images/` in English. Use localized alternative text in each manual. The site build uses the Markdown and screenshots stored in this repository.
+
+1. Add an article under its section directory, such as `documentation/ru/cad/45-example.md`. Its first line is a single `# Title`. Use `##` and lower headings in the body.
+2. Keep the ASCII section and article IDs stable. The article above is published at `docs/ru/cad/example/`. Changing the numeric prefix changes article order. The section order and optional featured articles come from `documentation/ru/navigation.json`.
+3. Use `[link](doc:cad/example#procedure)` for cross-references and `## Heading {#procedure}` when the fragment must stay stable. Use `/assets/images/example.png` for images and include alternative text. GitHub-style blockquotes such as `> [!WARNING]` render as callouts. Tables and fenced code use Markdown.
+4. Run `npm run build` and `npm run check`. Include the regenerated `docs/` pages and search indexes in the same commit as the Markdown. The build removes obsolete generated pages, and CI checks that the committed outputs match.
+
+English has a reserved page at `docs/en/`. To publish English later, add `documentation/en/index.md`, `documentation/en/navigation.json` and English articles with the same IDs wherever a translation exists. Each language has its own order and index. An English article can be added independently, and the language switch opens the corresponding article when available. The landing page prefers its own language and labels the Russian fallback.
 
 ## Project files
 

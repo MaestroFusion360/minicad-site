@@ -1,0 +1,30 @@
+{
+  "sections": [
+    {"id": "intro", "title": "Введение"},
+    {"id": "install", "title": "Установка и системные требования"},
+    {"id": "interface", "title": "Интерфейс программы"},
+    {"id": "basics", "title": "Основы работы"},
+    {"id": "cad", "title": "2D-проектирование"},
+    {"id": "modeling", "title": "3D-моделирование"},
+    {"id": "drawings", "title": "Создание чертежей"},
+    {"id": "milling", "title": "Фрезерная обработка"},
+    {"id": "turning", "title": "Токарная обработка"},
+    {"id": "tools", "title": "Библиотека инструментов"},
+    {"id": "laser", "title": "Лазерная обработка"},
+    {"id": "simulation", "title": "Симуляция обработки"},
+    {"id": "postprocessors", "title": "Постпроцессоры"},
+    {"id": "exchange", "title": "Импорт и экспорт"},
+    {"id": "commands", "title": "Справочник команд"},
+    {"id": "shortcuts", "title": "Горячие клавиши"},
+    {"id": "settings", "title": "Настройки программы"},
+    {"id": "limits", "title": "Ограничения и особенности"}
+  ],
+  "featured": [
+    "install/windows",
+    "basics/first-project",
+    "modeling/solids",
+    "milling/setup",
+    "turning/setup",
+    "postprocessors/nc-export"
+  ]
+}

@@ -147,18 +147,6 @@ details[hidden] {
 #site-nav a:hover {
   color: var(--text);
 }
-.header-doc {
-  padding: 8px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  color: var(--text);
-  font-size: 13px;
-  white-space: nowrap;
-}
-.header-doc:hover {
-  text-decoration: none;
-  background: var(--raised);
-}
 .nav-toggle {
   display: none;
   padding: 8px 12px;
@@ -757,9 +745,6 @@ footer {
 }
 
 @media (max-width: 1060px) {
-  .header-doc {
-    display: none;
-  }
   .container {
     width: min(var(--max), calc(100% - 56px));
   }
@@ -790,6 +775,18 @@ footer {
     min-height: 68px;
     gap: 8px;
   }
+  html:not(.js) .header-inner {
+    flex-wrap: wrap;
+  }
+  html:not(.js) #site-nav {
+    order: 3;
+    flex: 0 1 100%;
+    flex-wrap: wrap;
+    margin-left: 0;
+  }
+  html:not(.js) .header-inner .languages {
+    margin-left: auto;
+  }
   .nav-toggle {
     display: block;
     margin-left: auto;
@@ -812,10 +809,6 @@ footer {
   #site-nav a {
     display: block;
     padding: 6px 0;
-  }
-  .header-doc {
-    font-size: 11px;
-    padding: 6px 8px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -855,9 +848,6 @@ footer {
   }
   .brand .version {
     font-size: 10px;
-  }
-  .header-doc {
-    display: none;
   }
   .hero {
     padding: 48px 0;

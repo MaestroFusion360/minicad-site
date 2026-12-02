@@ -1,9 +1,9 @@
-# MiniCAD 0.9.29
+# MiniCAD 0.9.30
 
 MiniCAD combines 2D CAD and technical drawings, direct B-Rep solid modeling, milling CAM, two-axis turning CAM, contour cutting, and a headless command-line interface.
 
 The CAM picker has 17 templates: nine Milling, seven Turning and one Cutting.
-Version 0.9.29 is the current release.
+Version 0.9.30 is the current release.
 
 ## 2D CAD
 
@@ -37,7 +37,7 @@ Produce dimensioned, annotated, multi-sheet technical drawings and editable ISO 
 | --- | --- |
 | Dimensions | Linear, horizontal, aligned, angular, radial, and diametral dimensions. |
 | Dimension layout | Manual or automatic arrow, text, and extension placement. |
-| Fits and tolerances | Fits, tolerance grades, numerical deviations, and 14 categories of geometric tolerances. |
+| Fits and tolerances | Fits, tolerance grades, numerical deviations, and 15 geometric tolerance types. |
 | Surface annotations | Surface-finish symbols, unspecified roughness, datum references, and conventional metric-thread symbols. |
 | Drawing annotations | Center lines, hatches, view and section designations, detail views, leaders, and position callouts. |
 | Tables and title blocks | Editable technical requirements, tables, title-block attributes, and A4/A3/A2/A1 drawing frames. |
