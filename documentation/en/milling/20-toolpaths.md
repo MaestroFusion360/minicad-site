@@ -1,0 +1,32 @@
+# Contours, Pockets and Milling Toolpaths
+
+The strategy determines how the tool motion is derived from DXF geometry. First decide where the tool should pass and what material must be left.
+
+![Pocket milling toolpaths in MiniCAD](/assets/images/pocket-cam.png)
+
+## Choosing an Operation {#strategies}
+
+| Strategy | Input and result |
+| --- | --- |
+| Contour2D | An open or closed profile, side, direction, lead-in, lead-out and number of passes. The toolpath follows the profile. |
+| Pocket | A closed boundary and islands, depth and stepover. The cutter fills the available region. |
+| Adaptive | The region boundary, optimal load and geometric tolerance. A toolpath with leads and linked passes limits the load in supported geometry. |
+| Open Pocket | An open wall and, when a Setup exists, the stock bounds. See the [dedicated article](doc:milling/open-pocket). |
+| Face | The machining boundary and the pass direction. Zigzag and one-way passes are available. |
+| Engrave | Supported TEXT/MTEXT. The result follows the font outlines. |
+| Chamfer | A profile and a chamfer mode with the working tool parameters. |
+
+Drilling, boring and thread milling are described in [hole machining](doc:milling/holes).
+
+## Calculating an Outer Contour {#example}
+
+1. Open CAM and add **Contour2D**. Select the closed contour of the test plate.
+2. Specify the outside, the tool, the top and bottom Z, the safe height, the feed and the spindle speed.
+3. Set the depth step and the entry and exit parameters. Add stock allowance or passes if the process requires them.
+4. Generate the toolpath. In the top view check the compensation side and closure; in the side view check the levels and leads.
+
+For an open profile, the side depends on the traversal direction. If the arrows are reversed, reconsider the left or right side selection.
+
+## Rest Material and Walls {#rest}
+
+Rest Milling for Contour and Pocket estimates the areas inaccessible to the previous cutter from the specified diameter and allowance. Wall finishing adds passes along the nominal boundary after the roughing passes. Check the accessibility of internal corners and individual islands. To build and export a stock model after several operations, open [Stock View](doc:simulation/stock-view).

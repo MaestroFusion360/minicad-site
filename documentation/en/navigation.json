@@ -1,0 +1,30 @@
+{
+  "sections": [
+    {"id": "intro", "title": "Introduction"},
+    {"id": "install", "title": "Installation and System Requirements"},
+    {"id": "interface", "title": "Application Interface"},
+    {"id": "basics", "title": "Getting Started"},
+    {"id": "cad", "title": "2D Drafting"},
+    {"id": "modeling", "title": "3D View"},
+    {"id": "drawings", "title": "Technical Drawings"},
+    {"id": "milling", "title": "Milling"},
+    {"id": "turning", "title": "Turning"},
+    {"id": "tools", "title": "Tool Library"},
+    {"id": "laser", "title": "Laser Cutting"},
+    {"id": "simulation", "title": "Machining Simulation"},
+    {"id": "postprocessors", "title": "Postprocessors"},
+    {"id": "exchange", "title": "Import and Export"},
+    {"id": "commands", "title": "Command Reference"},
+    {"id": "shortcuts", "title": "Keyboard Shortcuts"},
+    {"id": "settings", "title": "Application Settings"},
+    {"id": "limits", "title": "Limitations and Scope"}
+  ],
+  "featured": [
+    "install/windows",
+    "basics/first-project",
+    "modeling/solids",
+    "milling/setup",
+    "turning/setup",
+    "postprocessors/nc-export"
+  ]
+}

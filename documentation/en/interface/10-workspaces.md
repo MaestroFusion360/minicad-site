@@ -1,0 +1,24 @@
+# Workspaces and Panels
+
+The CAD, CAM and 3D View modes work on the active document. When you switch between them, different commands, panels and views become available.
+
+![The main MiniCAD window with the work area, panels and tools](/assets/images/hero.png)
+
+## Landmarks in the Window {#panels}
+
+| Where | What is there |
+| --- | --- |
+| Menus and toolbars | File, editing, view and current workspace commands |
+| Command parameters in CAD | Precise input of coordinates, sizes and settings for the selected operation |
+| Layers | Visibility, locking and display of drawing objects by layer |
+| Document manager | Sheets of the active drawing, formats and forms when decoration is enabled |
+| CAM panel | Setup, operation list and tools for preparing machining |
+| 3D Objects | Body list and scene operations |
+
+Documents and sheets have their own cameras and edit histories. If a text editor or a CAM operation is open, finish it with the apply command or cancel it first. After that you can switch the document or sheet.
+
+## Controlling the View {#view}
+
+In 2D, the wheel zooms and dragging with the middle button pans the view. The **Fit drawing** command zooms to the content on request. In 3D, the middle button orbits the scene, the right button pans the view and the wheel zooms. Standard directions can be selected on the ViewCube.
+
+**Options → Visibility** provides toggles for panels and view elements. The command parameter panel remains available in CAD.

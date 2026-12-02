@@ -534,7 +534,8 @@ html.docs {
   position: absolute;
   inset-block-start: calc(100% + 8px);
   inset-inline-end: 0;
-  width: min(590px, calc(100vw - 32px));
+  width: 100%;
+  max-width: 100%;
   max-height: min(58dvh, 520px);
   padding: 8px;
   overflow: auto;

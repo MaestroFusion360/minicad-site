@@ -215,7 +215,19 @@
     });
   }
 
+  function keepLanguageAnchor() {
+    if (!location.hash) return;
+    for (const selector of document.querySelectorAll(
+      ".languages a[data-docs-article]",
+    )) {
+      if (selector.getAttribute("aria-current") === "page") continue;
+      selector.hash = location.hash;
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    keepLanguageAnchor();
+    window.addEventListener("hashchange", keepLanguageAnchor);
     const toggle = document.querySelector(".docs-tree-toggle");
     const tree = document.getElementById("docs-tree");
     if (toggle && tree) {
