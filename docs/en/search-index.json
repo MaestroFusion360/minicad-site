@@ -166,7 +166,7 @@
         {
           "id": "",
           "heading": "",
-          "text": "Use the Snap menu or toolbar in CAD to place a point on existing geometry or at a grid intersection. Each snap type can be enabled separately. The menu also has Enable All Snap Types and Disable All Snap Types."
+          "text": "Use the Snap menu or toolbar in CAD to place a point on existing geometry or at a grid intersection. Each snap type can be enabled separately. The menu also has Enable All Snap Types and Disable All Snap Types. The Snap toolbar with a button for each snap type and the Enable All Snap Types action"
         },
         {
           "id": "snap-types",
@@ -328,7 +328,7 @@
         {
           "id": "layers",
           "heading": "Layers",
-          "text": "Use the Layers panel to organize the drawing. Objects on different layers may occupy the same coordinates; the visible drawing combines all layers whose visibility is enabled. Show controls visibility. Clear it to hide all objects on that layer without deleting them; check it to display them again. Status identifies the current layer. Check it for the layer where you want to create new objects. Selecting a row alone does not change the current layer or isolate its objects. Lock prevents changes to the layer's geometry while leaving it visible. Use a visible locked layer for reference geometry and an unlocked layer for editing. Click Add layer (+), enter a name and make the new layer current with Status. The table also shows color, linetype, lineweight and object count. Double-click the layer name to open its properties. Hiding one layer does not switch off other layers or erase their geometry. For overlapping imported projections, see To CAD layer visibility. In the layer context menu you can open properties, rename, copy or paste a layer, and move the selection to that layer. When deleting a layer, consider its objects. The 0 and Defpoints layers are protected from deletion, and CAM service layers have limited renaming and unlocking."
+          "text": "Use the Layers panel to organize the drawing. Objects on different layers may occupy the same coordinates; the visible drawing combines all layers whose visibility is enabled. Show controls visibility. Clear it to hide all objects on that layer without deleting them; check it to display them again. Status identifies the current layer. Check it for the layer where you want to create new objects. Selecting a row alone does not change the current layer or isolate its objects. Lock prevents changes to the layer's geometry while leaving it visible. Use a visible locked layer for reference geometry and an unlocked layer for editing. Click Add layer (+), enter a name and make the new layer current with Status. The table also shows color, linetype, lineweight and object count. Double-click the layer name to open its properties. Hiding one layer does not switch off other layers or erase their geometry. For overlapping imported projections, see To CAD layer visibility. The Layers panel with the Status, Show and Lock columns and the Layer properties dialog for layer 0 In the layer context menu you can open properties, rename, copy or paste a layer, and move the selection to that layer. When deleting a layer, consider its objects. The 0 and Defpoints layers are protected from deletion, and CAM service layers have limited renaming and unlocking."
         },
         {
           "id": "properties",
@@ -409,7 +409,7 @@
         {
           "id": "",
           "heading": "",
-          "text": "In 3D View, choose a whole body in the Objects list or on the model. In the 3D Objects panel, the Selection filter controls how you pick geometry for the active operation or Measure. Its options are Auto, Points, Edges and Faces."
+          "text": "In 3D View, choose a whole body in the Objects list or on the model. In the 3D Objects panel, the Selection filter controls how you pick geometry for the active operation or Measure. Its options are Auto, Points, Edges and Faces. The Selection list in the 3D Objects panel with the Auto, Points, Edges and Faces modes"
         },
         {
           "id": "bodies",
@@ -498,7 +498,39 @@
         {
           "id": "transform",
           "heading": "Rotating, Mirroring or Scaling",
-          "text": "In the Transform operation, choose an action, specify its parameters and click Apply. Action Parameters and result Rotate Choose the world X, Y or Z axis and enter an angle in degrees. The axis passes through the base point. Mirror Choose the Plane normal. Normal X defines a plane parallel to YZ, normal Y defines XZ and normal Z defines XY. The plane passes through the base point. Scale Enter a positive factor. For example, 0.5 halves the dimensions relative to the base point. Example: rotate the cube 45° about its center Start with the original cube at zero offsets. In Base point, choose Center. Open Transform, choose Rotate, set axis Z and angle 45°, then click Apply. Check that the center remains (25, 25, 25). The side lengths remain 50 mm, but the cube is turned in the XY plane. A world-aligned bounding box becomes wider in X and Y; that is not a change to the cube's edge lengths. A 50 mm cube rotated 45° about the Z axis through its center A 90° rotation of a plain cube about its center can look unchanged because the body is symmetric. Use 45°, or add an asymmetric feature, when checking the effect visually. Example: scale the cube to 25 mm Start with the original 50 mm cube again. Choose Center as the base point, then Transform → Scale, enter 0.5 and apply. Each edge becomes 25 mm, while the center stays at (25, 25, 25). The resulting world bounds are 12.5–37.5 mm on every axis. Scaling about the minimum corner instead would keep that corner fixed and give bounds 0–25 mm. The Scale operation with factor 0.5 applied to the 50 mm cube about its center Example: mirror about a world plane For the original cube, choose Custom base point (0, 0, 0) and apply the point. In Transform → Mirror, select plane normal X and apply. This reflects the body across the YZ plane: X changes from 0–50 mm to −50–0 mm; Y and Z stay unchanged. The plane passes through the selected base point, not necessarily through the world origin. Mirroring a plain cube about a plane through its center may leave the visible shape unchanged. Use an off-center base point or a body with an asymmetric feature to see which side was reflected. To verify the result, choose a standard view on the ViewCube and measure the overall dimensions or the position of the required point. Undo and redo for these actions apply to the 3D scene. To preserve the result outside the session, export the body to STEP or STL."
+          "text": "In the Transform operation, choose an action, specify its parameters and click Apply. The Transform operation in the 3D Objects panel with the Rotate action, the Z axis and a 90° angle Action Parameters and result Rotate Choose the world X, Y or Z axis and enter an angle in degrees. The axis passes through the base point. Mirror Choose the Plane normal. Normal X defines a plane parallel to YZ, normal Y defines XZ and normal Z defines XY. The plane passes through the base point. Scale Enter a positive factor. For example, 0.5 halves the dimensions relative to the base point. Example: rotate the cube 45° about its center Start with the original cube at zero offsets. In Base point, choose Center. Open Transform, choose Rotate, set axis Z and angle 45°, then click Apply. Check that the center remains (25, 25, 25). The side lengths remain 50 mm, but the cube is turned in the XY plane. A world-aligned bounding box becomes wider in X and Y; that is not a change to the cube's edge lengths. A 50 mm cube rotated 45° about the Z axis through its center A 90° rotation of a plain cube about its center can look unchanged because the body is symmetric. Use 45°, or add an asymmetric feature, when checking the effect visually. Example: scale the cube to 25 mm Start with the original 50 mm cube again. Choose Center as the base point, then Transform → Scale, enter 0.5 and apply. Each edge becomes 25 mm, while the center stays at (25, 25, 25). The resulting world bounds are 12.5–37.5 mm on every axis. Scaling about the minimum corner instead would keep that corner fixed and give bounds 0–25 mm. The Scale operation with factor 0.5 applied to the 50 mm cube about its center Example: mirror about a world plane For the original cube, choose Custom base point (0, 0, 0) and apply the point. In Transform → Mirror, select plane normal X and apply. This reflects the body across the YZ plane: X changes from 0–50 mm to −50–0 mm; Y and Z stay unchanged. The plane passes through the selected base point, not necessarily through the world origin. Mirroring a plain cube about a plane through its center may leave the visible shape unchanged. Use an off-center base point or a body with an asymmetric feature to see which side was reflected. To verify the result, choose a standard view on the ViewCube and measure the overall dimensions or the position of the required point. Undo and redo for these actions apply to the 3D scene. To preserve the result outside the session, export the body to STEP or STL."
+        }
+      ]
+    },
+    {
+      "path": "modeling/body-properties/",
+      "title": "Body Properties: Mass, Volume and Bounding Box",
+      "section": "3D View",
+      "passages": [
+        {
+          "id": "",
+          "heading": "",
+          "text": "In 3D View, select a body and open its properties dialog to read the exact summary of the geometry: volume, surface area, mass, center of mass and bounding box. Only the material is editable; the measurements are read-only. The Body properties dialog for a 100 × 100 × 20 mm box with the material, mass, volume and bounding box"
+        },
+        {
+          "id": "summary",
+          "heading": "What the Dialog Shows",
+          "text": "Row What it reports Name The body name, Box in the example. Triangles The triangle count of the mesh that displays the body. Material The assigned material and the density used for the mass. Mass The mass calculated from the volume and the material density. Surface area The total area of the body surfaces. Volume The volume of the body. Center of mass The world X, Y and Z of the centroid. Bounding box The minimum and maximum X, Y and Z of the body. The example body is a 100 × 100 × 20 mm box: volume 200000 mm³, surface area 28000 mm², center of mass (50, 50, 10) mm, and bounds 0–100 mm along X and Y and 0–20 mm along Z."
+        },
+        {
+          "id": "material",
+          "heading": "Material and Mass",
+          "text": "Choose the material in the list at the top of the dialog; it supplies the density. The same body in ASTM A29/A29M 1010 shows 1.570 kg for 200000 mm³, which corresponds to a density of about 7850 kg/m³. Changing the material changes the mass only: the volume, area and bounds stay the same."
+        },
+        {
+          "id": "units",
+          "heading": "Statistics Units",
+          "text": "Length, area, volume and mass are shown in the Statistics units set in Display settings. The units change the representation of the result, not the scale of the geometry."
+        },
+        {
+          "id": "check",
+          "heading": "Checking a Body",
+          "text": "After a boolean, scale or mirror, compare the new dimensions with the expected ones. Halving the 50 mm cube divides its volume by eight: 125000 mm³ becomes 15625 mm³. Compare the bounding box and the center of mass with the base point and position to confirm where the body actually sits. Before exporting to STEP or STL, confirm the volume, the material and the triangle count. The triangle count describes the displayed mesh, so it does not replace a check of the exact B-Rep."
         }
       ]
     },
@@ -783,7 +815,12 @@
         {
           "id": "example",
           "heading": "Calculating an Outer Contour",
-          "text": "Open CAM and add Contour2D. Select the closed contour of the test plate. Specify the outside, the tool, the top and bottom Z, the safe height, the feed and the spindle speed. Set the depth step and the entry and exit parameters. Add stock allowance or passes if the process requires them. Generate the toolpath. In the top view check the compensation side and closure; in the side view check the levels and leads. For an open profile, the side depends on the traversal direction. If the arrows are reversed, reconsider the left or right side selection."
+          "text": "Open CAM and add Contour2D. Select the closed contour of the test plate. Specify the outside, the tool, the top and bottom Z, the safe height, the feed and the spindle speed. Set the depth step and the entry and exit parameters. Add stock allowance or passes if the process requires them. Generate the toolpath. In the top view check the compensation side and closure; in the side view check the levels and leads. The dialog keeps the geometry, the side, the cutter and the cutting data on General, and the remaining parameters on Rest Milling, Side Cuts, Depth Cuts and Lead in/out. The Contour2D dialog on the General tab with the selected contour, the right side, the cutter and the cutting data For an open profile, the side depends on the traversal direction. If the arrows are reversed, reconsider the left or right side selection."
+        },
+        {
+          "id": "pocket",
+          "heading": "Filling a Closed Pocket",
+          "text": "Pocket opens the same dialog without Lead in/out and Milling mode: General holds the closed region, the side, the cutter and the cutting data, and Rest Milling, Side Cuts and Depth Cuts hold the remaining parameters. The Pocket dialog on the General tab with the selected closed region, the right side, the cutter and the cutting data The cutter fills the closed region with offset passes, stays inside the boundary, leaves the islands uncut and enters from the boundary along a lead-in. Check the entry point, the innermost pass and the islands before generating the program. The Pocket toolpath filling a closed rounded region with offset passes and a lead-in"
         },
         {
           "id": "rest",
@@ -805,12 +842,12 @@
         {
           "id": "boundary",
           "heading": "Boundary and Side",
-          "text": "What is defined Which geometry is allowed Without a Setup A simple U-shaped wall without islands. The open entry follows from the shape of the selected wall. With a Setup The selected open walls and the stock bounds form an unambiguous region. Islands can be left inside when the geometry is supported. Choose the Open Pocket operation and specify the wall. When a Setup is used, the ends of the wall must meet the stock boundary. The right or left side is selected according to the direction of the source chain and must define a single region."
+          "text": "What is defined Which geometry is allowed Without a Setup A simple U-shaped wall without islands. The open entry follows from the shape of the selected wall. With a Setup The selected open walls and the stock bounds form an unambiguous region. Islands can be left inside when the geometry is supported. Choose the Open Pocket operation and specify the wall. When a Setup is used, the ends of the wall must meet the stock boundary. The right or left side is selected according to the direction of the source chain and must define a single region. Open Pocket toolpath filling the region of an open U-shaped wall and entering from the open side"
         },
         {
           "id": "example",
           "heading": "Calculation Order",
-          "text": "For a test rectangular block, define a U-shaped wall open to one side of the stock. Choose the cutter, final depth, depth and width steps, allowance and lead method. Generate the toolpath. Check that the passes stay inside the selected region and that the cutter enters from an allowed side. Warning. Branches, ambiguous closure or narrow places can make calculation impossible. Check the chain connectivity, that its ends meet the stock and that it is accessible for the selected diameter."
+          "text": "For a test rectangular block, define a U-shaped wall open to one side of the stock. Choose the cutter, final depth, depth and width steps, allowance and lead method. Generate the toolpath. Check that the passes stay inside the selected region and that the cutter enters from an allowed side. A Contour2D pass over the same open wall follows the chain on the chosen side and does not fill the region; its open ends show where the tool enters and leaves. A Contour2D pass along the same open wall, staying on the chosen side Warning. Branches, ambiguous closure or narrow places can make calculation impossible. Check the chain connectivity, that its ends meet the stock and that it is accessible for the selected diameter."
         }
       ]
     },
@@ -827,7 +864,7 @@
         {
           "id": "drilling",
           "heading": "Drilling Cycles",
-          "text": "Cycle What the mode specifies G81 Simple axial drilling G82 Drilling with a P dwell G83 Drilling with a peck step and retracts. Fanuc uses Q for the step and P for dwell. G84 Tapping with feed and pitch parameters Choose Drilling, specify the holes and the drill, and check the top plane, depth, R plane and safe height. For example, you can select only circles with a 5 mm diameter and exclude holes of other sizes. Check the number of centers and their traversal order after calculation. Output of individual drilling moves is also supported. The postprocessor determines the controller syntax and dwell units. For G83, Heidenhain iTNC 530 emits Cycle 203 and Sinumerik 840D emits CYCLE83. Both carry the peck depth. Only Fanuc carries the entered peck dwell into the NC output."
+          "text": "Cycle What the mode specifies G81 Simple axial drilling G82 Drilling with a P dwell G83 Drilling with a peck step and retracts. Fanuc uses Q for the step and P for dwell. G84 Tapping with feed and pitch parameters Choose Drilling, specify the holes and the drill, and check the top plane, depth, R plane and safe height. For example, you can select only circles with a 5 mm diameter and exclude holes of other sizes: Select same diameter keeps one diameter in the list, and single entries can be removed from it. The Drilling dialog with 20 selected circles, the T1 drill, the G81 cycle and the Depth Cuts tab Cycle selects G81–G84 for the operation, and the Depth Cuts tab holds the depth settings. Check the number of centers and their traversal order after calculation. The drilling toolpath over the 20 selected holes with the moves between their centers Output of individual drilling moves is also supported. The postprocessor determines the controller syntax and dwell units. For G83, Heidenhain iTNC 530 emits Cycle 203 and Sinumerik 840D emits CYCLE83. Both carry the peck depth. Only Fanuc carries the entered peck dwell into the NC output."
         },
         {
           "id": "helix",
@@ -913,12 +950,12 @@
         {
           "id": "parameters",
           "heading": "Parameters",
-          "text": "Field What it specifies OD / ID The external or internal side Z start and Z end The axial thread section Pitch F The axial travel per revolution Thread depth P The radial thread depth Clearance R The approach and retract from the surface First pass, minimum pass and finish passes The distribution of material removal across passes"
+          "text": "Field What it specifies OD / ID The external or internal side Z start and Z end The axial thread section Pitch F The axial travel per revolution Thread depth P The radial thread depth Clearance R The approach and retract from the surface First pass, minimum pass and finish passes The distribution of material removal across passes The dialog also shows the threading insert, the spindle speed, Start extension and End extension, the coolant and the operation comment. The Turning — Thread Turn dialog with the selected line, the threading insert and the thread fields"
         },
         {
           "id": "review",
           "heading": "Checking the Result",
-          "text": "Select exactly one axial line or a single-segment polyline. Specify a compatible insert and check that both Z coordinates lie on the selected section and within the stock. Working passes go toward smaller Z. Then open the Fanuc Turn preview and check the actual coordinates and G32 pitch. Warning. Straight threads of the specified type are supported. Tapered and multi-start threads and the G70–G76 cycles are outside this operation. Check the tool exit clearance and whether the program suits the specific controller."
+          "text": "Select exactly one axial line or a single-segment polyline. Specify a compatible insert and check that both Z coordinates lie on the selected section and within the stock. Working passes go toward smaller Z. Then open the Fanuc Turn preview and check the actual coordinates and G32 pitch. In the side view the passes stack along the section: check that they cover the whole Z range and do not pass beyond its end. The G32 thread passes stacked along the thread section in the side view Warning. Straight threads of the specified type are supported. Tapered and multi-start threads and the G70–G76 cycles are outside this operation. Check the tool exit clearance and whether the program suits the specific controller."
         }
       ]
     },
@@ -1271,7 +1308,7 @@
         {
           "id": "visibility",
           "heading": "Visibility",
-          "text": "Toggle Where it applies Show axes The display of axes in supported views. The grid is controlled separately. Show 3D Model The visibility of bodies in 3D View. Show ViewCube The orientation cube in 3D View and CAM playback. Panels The file, edit, draw, annotations, modify, navigation, snap and help panels where they are available. Dock panels and status bar Layers, local coordinate systems, the document manager and the status bar. Command parameters are mandatory in CAD, so their visibility control is disabled. For the document manager, enable decoration first."
+          "text": "Toggle Where it applies Show axes The display of axes in supported views. The grid is controlled separately. Show 3D Model The visibility of bodies in 3D View. Show ViewCube The orientation cube in 3D View and CAM playback. Panels The file, edit, draw, annotations, modify, navigation, snap and help panels where they are available. Dock panels and status bar Layers, local coordinate systems, the document manager and the status bar. Command parameters are mandatory in CAD, so their visibility control is disabled. For the document manager, enable decoration first. The Options dialog on the Visibility tab with the axes, model, ViewCube, toolbar, dock panel and status bar switches"
         },
         {
           "id": "view3d",

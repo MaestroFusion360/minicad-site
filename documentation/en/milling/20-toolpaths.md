@@ -27,7 +27,21 @@ Milling has no general Toolpath Extensions command for extending or widening a c
 3. Set the depth step and the entry and exit parameters. Add stock allowance or passes if the process requires them.
 4. Generate the toolpath. In the top view check the compensation side and closure; in the side view check the levels and leads.
 
+The dialog keeps the geometry, the side, the cutter and the cutting data on **General**, and the remaining parameters on **Rest Milling**, **Side Cuts**, **Depth Cuts** and **Lead in/out**.
+
+[![The Contour2D dialog on the General tab with the selected contour, the right side, the cutter and the cutting data](/assets/images/contour_dialog.webp)](/assets/images/contour_dialog.webp)
+
 For an open profile, the side depends on the traversal direction. If the arrows are reversed, reconsider the left or right side selection.
+
+## Filling a Closed Pocket {#pocket}
+
+Pocket opens the same dialog without **Lead in/out** and **Milling mode**: **General** holds the closed region, the side, the cutter and the cutting data, and **Rest Milling**, **Side Cuts** and **Depth Cuts** hold the remaining parameters.
+
+[![The Pocket dialog on the General tab with the selected closed region, the right side, the cutter and the cutting data](/assets/images/pocket_dialog.webp)](/assets/images/pocket_dialog.webp)
+
+The cutter fills the closed region with offset passes, stays inside the boundary, leaves the islands uncut and enters from the boundary along a lead-in. Check the entry point, the innermost pass and the islands before generating the program.
+
+[![The Pocket toolpath filling a closed rounded region with offset passes and a lead-in](/assets/images/pocket.webp)](/assets/images/pocket.webp)
 
 ## Rest Material and Walls {#rest}
 

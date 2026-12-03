@@ -2,6 +2,8 @@
 
 Use the **Snap** menu or toolbar in CAD to place a point on existing geometry or at a grid intersection. Each snap type can be enabled separately. The menu also has **Enable All Snap Types** and **Disable All Snap Types**.
 
+[![The Snap toolbar with a button for each snap type and the Enable All Snap Types action](/assets/images/snap.webp)](/assets/images/snap.webp)
+
 ## Snap Types {#snap-types}
 
 | Snap menu item | Target |

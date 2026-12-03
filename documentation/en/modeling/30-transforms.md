@@ -33,6 +33,8 @@ Select the original cube, choose **Bounding-box corner** in **Base point**, then
 
 In the **Transform** operation, choose an action, specify its parameters and click **Apply**.
 
+[![The Transform operation in the 3D Objects panel with the Rotate action, the Z axis and a 90° angle](/assets/images/modeling-transform.webp)](/assets/images/modeling-transform.webp)
+
 | Action | Parameters and result |
 | --- | --- |
 | **Rotate** | Choose the world X, Y or Z axis and enter an angle in degrees. The axis passes through the base point. |

@@ -2,6 +2,8 @@
 
 In **3D View**, choose a whole body in the **Objects** list or on the model. In the **3D Objects** panel, the **Selection** filter controls how you pick geometry for the active operation or **Measure**. Its options are **Auto**, **Points**, **Edges** and **Faces**.
 
+[![The Selection list in the 3D Objects panel with the Auto, Points, Edges and Faces modes](/assets/images/solid_selection.webp)](/assets/images/solid_selection.webp)
+
 ## Select a Body {#bodies}
 
 - Click a top-level row in **Objects** to select the whole body. Child rows are recorded operations, such as a hole.

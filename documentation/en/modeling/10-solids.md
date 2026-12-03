@@ -92,6 +92,6 @@ Selecting top-level body rows creates body copies. To repeat a supported recorde
 
 - To place a body, use the [base point, position and transformations](doc:modeling/transforms).
 - To inspect internal geometry or split a body, use [sections](doc:modeling/sections).
-- In the body properties, check the overall dimensions, area and volume. The original cube has a volume of `125000 mm³`; mass calculation uses the assigned density.
+- In the [body properties](doc:modeling/body-properties), check the overall dimensions, area and volume. The original cube has a volume of `125000 mm³`; mass calculation uses the assigned density.
 
 These solid operations require an exact B-Rep, such as a primitive or a STEP body. Before closing the document, [save the required geometry](doc:modeling/exchange#save).

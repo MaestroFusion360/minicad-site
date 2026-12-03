@@ -25,6 +25,8 @@ Choose a color in the corresponding row and confirm. For CAM verification, give 
 
 Command parameters are mandatory in CAD, so their visibility control is disabled. For the document manager, enable [decoration](doc:settings/decoration) first.
 
+[![The Options dialog on the Visibility tab with the axes, model, ViewCube, toolbar, dock panel and status bar switches](/assets/images/visibility.webp)](/assets/images/visibility.webp)
+
 ## 3D View {#view3d}
 
 **Wireframe** shows edges instead of the normal surface view. **Rendering quality** controls the screen triangulation tolerance for STEP. A smaller tolerance increases detail and can increase preparation time and data volume. It does not change the exact B-Rep body and does not add triangles to the source STL.

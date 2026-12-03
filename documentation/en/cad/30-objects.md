@@ -12,6 +12,8 @@ Use the **Layers** panel to organize the drawing. Objects on different layers ma
 
 Click **Add layer** (`+`), enter a name and make the new layer current with **Status**. The table also shows color, linetype, lineweight and object count. Double-click the layer name to open its properties. Hiding one layer does not switch off other layers or erase their geometry. For overlapping imported projections, see [To CAD layer visibility](doc:modeling/exchange#layer-visibility).
 
+[![The Layers panel with the Status, Show and Lock columns and the Layer properties dialog for layer 0](/assets/images/layers.webp)](/assets/images/layers.webp)
+
 In the layer context menu you can open properties, rename, copy or paste a layer, and move the selection to that layer. When deleting a layer, consider its objects. The `0` and `Defpoints` layers are protected from deletion, and CAM service layers have limited renaming and unlocking.
 
 ## Object Properties {#properties}
