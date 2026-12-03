@@ -39,7 +39,8 @@ function Assert-ReleaseAssets($Release, [IO.FileInfo[]]$Files) {
     }
 }
 
-Push-Location -LiteralPath $PSScriptRoot
+$root = Split-Path -Parent $PSScriptRoot
+Push-Location -LiteralPath $root
 try {
     $tag = "v$Version"
     $tagRef = "refs/tags/$tag"
@@ -123,7 +124,7 @@ try {
     Invoke-Checked git diff --cached --check
     if (-not $SkipChecks) { Invoke-Checked npm.cmd run check }
 
-    & (Join-Path $PSScriptRoot 'tools\build-setup.ps1') -Version $Version -InnoSetupPath $InnoSetupPath
+    & (Join-Path $PSScriptRoot 'build-setup.ps1') -Version $Version -InnoSetupPath $InnoSetupPath
     $files = Get-Item -LiteralPath $assets
     foreach ($file in $files) {
         if ($file.PSIsContainer -or $file.Length -eq 0 -or $file.Length -ge 2GB) {
@@ -141,7 +142,7 @@ try {
         Invoke-Checked git tag -a $tag -m "Release $Version"
     }
     if (-not $Push) {
-        Write-Host "Local tag $tag is ready. Run .\release.ps1 -Version $Version -Push to publish."
+        Write-Host "Local tag $tag is ready. Run .\scripts\release.ps1 -Version $Version -Push to publish."
         return
     }
 

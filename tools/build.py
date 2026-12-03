@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import html
 import re
-import struct
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -15,9 +14,16 @@ try:
     from markdown_it import MarkdownIt
 
     from build_docs import (
+        BASE_URL,
         DEFAULT,
+        Manual,
+        absolute,
         build_documentation,
+        head_meta,
+        page_url,
+        png_size,
         read_manuals,
+        social_image,
         sync_documentation,
     )
 except ImportError as exc:
@@ -102,11 +108,9 @@ def screenshot(name: str, caption: str, *, hero: bool = False) -> str:
     )
     if path is not None:
         width, height = 1280, 800
-        if path.suffix.lower() == ".png":
-            with path.open("rb") as source:
-                header = source.read(24)
-            if header.startswith(b"\x89PNG\r\n\x1a\n") and len(header) == 24:
-                width, height = struct.unpack(">II", header[16:24])
+        size = png_size(path) if path.suffix.lower() == ".png" else None
+        if size is not None:
+            width, height = size
         return (
             f'<a class="screenshot-link" href="assets/images/{path.name}" '
             f'data-gallery data-caption="{esc(caption)}" aria-label="Preview: {esc(caption)}">'
@@ -190,22 +194,33 @@ def build(source: str, language: str, docs_language: str) -> str:
         f"<div>{MD.render(limit_parts[i + 1])}</div></details>"
         for i in range(1, len(limit_parts), 2)
     )
+    description = (
+        f"MiniCAD {version}: 2D CAD, technical drawings, 3D B-Rep modeling, "
+        "Milling, Turning, Cutting CAM, and CLI. Capabilities and limitations."
+    )
+    image, image_size = social_image(ROOT)
+    meta = head_meta(
+        canonical=absolute("ru/" if language == "ru" else ""),
+        alternates=(("en", absolute()), ("ru", absolute("ru/"))),
+        x_default=absolute(),
+        title=f"MiniCAD {version} — CAD / CAM / 3D",
+        description=description,
+        locale="ru_RU" if language == "ru" else "en_US",
+        image=image,
+        image_alt="MiniCAD — Main workspace",
+        image_size=image_size,
+    )
     document = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151619">
-  <meta name="description" content="MiniCAD {esc(version)}: 2D CAD, technical drawings, 3D B-Rep modeling, Milling, Turning, Cutting CAM, and CLI. Capabilities and limitations.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="MiniCAD {esc(version)} — CAD / CAM / 3D">
-  <meta property="og:description" content="MiniCAD features and limitations: 2D CAD, 3D View, Milling, Turning, Cutting, and CLI.">
+  <meta name="description" content="{esc(description)}">
   <title>MiniCAD {esc(version)} — Features and Limitations</title>
+{meta}
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="stylesheet" href="styles.css">
-  <link rel="alternate" hreflang="en" href="index.html">
-  <link rel="alternate" hreflang="ru" href="ru/index.html">
-  <meta property="og:locale" content="{"ru_RU" if language == "ru" else "en_US"}">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -332,6 +347,128 @@ def build(source: str, language: str, docs_language: str) -> str:
     return localize_page(document) if language == "ru" else document
 
 
+# The 404 page is returned for any missing path, so its links must be absolute and
+# it cannot rely on the linked stylesheet being current: a local preview of the file
+# reads the deployed CSS. Inlining the page-specific layout keeps both cases correct.
+NOT_FOUND_CSS = """    body.not-found-page {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    body.not-found-page main {
+      display: flex;
+      flex: 1 0 auto;
+      align-items: center;
+    }
+    .not-found-message {
+      width: 100%;
+      padding: 64px 0;
+      text-align: center;
+    }
+    .not-found-message .lead {
+      margin-inline: auto;
+    }"""
+
+
+def not_found(version: str) -> str:
+    """Build the 404 page served for any missing path on GitHub Pages.
+
+    GitHub Pages returns this file at arbitrary depths, so every link is absolute.
+    The header, footer and message reuse the landing page layout.
+    """
+    home = absolute()
+    logo = absolute("assets/logo.svg")
+    styles = absolute("styles.css")
+    features = absolute("features.md")
+    russian = absolute("ru/")
+    licence = absolute("LICENSE")
+    docs_en = absolute("docs/en/")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151619">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="The requested MiniCAD page was not found.">
+  <title>Page not found · MiniCAD</title>
+  <link rel="icon" type="image/svg+xml" href="{logo}">
+  <link rel="stylesheet" href="{styles}">
+  <style>
+{NOT_FOUND_CSS}
+  </style>
+</head>
+<body class="not-found-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{home}" aria-label="MiniCAD home">
+        <img src="{logo}" width="34" height="34" alt="">
+        <span>MiniCAD</span><span class="version">{esc(version)}</span>
+      </a>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="{home}#overview">Overview</a><a href="{home}#reference">Features</a><a href="{home}#limitations">Limitations</a>
+        <a href="{docs_en}">Documentation</a>
+      </nav>
+      <div class="languages" role="group" aria-label="Language"><a href="{home}" lang="en" hreflang="en">EN</a><a href="{russian}" lang="ru" hreflang="ru">RU</a></div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container">
+      <div class="not-found-message">
+        <h1>Page not found</h1>
+        <p class="lead">This address does not exist on the MiniCAD site. It may have moved, or the link may contain a typo.</p>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-info">
+          <a class="brand" href="{home}"
+            ><img src="{logo}" width="36" height="36" alt="" /><span
+              >MiniCAD</span
+            ></a
+          >
+          <p>2D drafting, solid modeling and CNC toolpaths.</p>
+        </div>
+        <div class="footer-links">
+          <a href="{features}">Feature reference</a>
+          <a href="{docs_en}" hreflang="en">Documentation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MaestroFusion360</span>
+        <div class="languages" role="group" aria-label="Language"><a href="{home}" lang="en" hreflang="en">EN</a><a href="{russian}" lang="ru" hreflang="ru">RU</a></div>
+        <a href="{licence}">Website license (MIT)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+
+
+def sitemap(docs: dict[Path, str], manuals: dict[str, Manual]) -> str:
+    """Build sitemap.xml from the canonical URLs of the published pages."""
+    urls = [BASE_URL, absolute("ru/")]
+    urls += sorted(
+        page_url(name.as_posix())
+        for name in docs
+        if name.name == "index.html"
+        and name.as_posix() != "docs/index.html"
+        and name.parts[1] in manuals
+    )
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    lines += [f"  <url><loc>{esc(url)}</loc></url>" for url in urls]
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -358,6 +495,9 @@ def main() -> None:
         parser.error(
             "features.md and features_ru.md must declare the same MiniCAD version"
         )
+    version = versions.pop()
+    rendered_pages.append(("", "sitemap.xml", sitemap(docs, manuals)))
+    rendered_pages.append(("", "404.html", not_found(version)))
     for source_name, output_name, rendered in rendered_pages:
         output = ROOT / output_name
         if args.check:
@@ -367,7 +507,8 @@ def main() -> None:
         else:
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(rendered, encoding="utf-8", newline="\n")
-            print(f"Generated {output_name} from {source_name}")
+            origin = f" from {source_name}" if source_name else ""
+            print(f"Generated {output_name}{origin}")
     sync_documentation(ROOT, docs, check=args.check)
 
 

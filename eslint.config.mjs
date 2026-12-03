@@ -3,7 +3,13 @@ import globals from "globals";
 
 export default [
   {
-    files: ["site.js", "docs.js", "tools/*.mjs", "*.config.mjs"],
+    files: [
+      "site.js",
+      "docs.js",
+      "scripts/*.mjs",
+      "tests/*.mjs",
+      "*.config.mjs",
+    ],
     rules: js.configs.recommended.rules,
     languageOptions: { ecmaVersion: "latest" },
   },
@@ -12,7 +18,7 @@ export default [
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ["*.config.mjs", "tools/*.mjs"],
+    files: ["*.config.mjs", "scripts/*.mjs", "tests/*.mjs"],
     languageOptions: { globals: globals.node },
   },
 ];

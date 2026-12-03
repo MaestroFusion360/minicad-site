@@ -4,9 +4,12 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-Push-Location $PSScriptRoot
+$root = Split-Path -Parent $PSScriptRoot
+Push-Location $root
 $server = $null
-$runDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ('minicad-site-' + [guid]::NewGuid().ToString('N'))
+# The handshake files live in the repository: restricted shells and antivirus
+# policies can reject writes to the system temporary directory.
+$runDirectory = Join-Path $root ('.serve-' + [guid]::NewGuid().ToString('N'))
 
 try {
     & uv run python tools/build.py
@@ -16,15 +19,16 @@ try {
     $readyFile = Join-Path $runDirectory 'ready.json'
     $errorFile = Join-Path $runDirectory 'stderr.log'
     $outputFile = Join-Path $runDirectory 'stdout.log'
-    $python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
+    $python = Join-Path $root '.venv\Scripts\python.exe'
     $server = Start-Process -FilePath $python -ArgumentList @(
-        '-u', 'tools/serve.py', '--port', "$Port", '--ready-file', ('"' + $readyFile + '"')
-    ) -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $outputFile -RedirectStandardError $errorFile
+        '-u', 'scripts/serve.py', '--port', "$Port", '--ready-file', ('"' + $readyFile + '"')
+    ) -WorkingDirectory $root -WindowStyle Hidden -PassThru -RedirectStandardOutput $outputFile -RedirectStandardError $errorFile
 
     $url = $null
     for ($attempt = 0; $attempt -lt 150; $attempt++) {
         $server.Refresh()
         if ($server.HasExited) {
+            $server.WaitForExit()
             $details = Get-Content -LiteralPath $errorFile -Raw -ErrorAction SilentlyContinue
             throw "Server exited (code $($server.ExitCode)). $details"
         }
@@ -57,4 +61,5 @@ try {
         }
     }
     Pop-Location
+    Remove-Item -LiteralPath $runDirectory -Recurse -Force -ErrorAction SilentlyContinue
 }

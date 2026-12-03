@@ -16,12 +16,12 @@ npm run check
 To build the page, start the local server and open the browser on Windows:
 
 ```powershell
-.\start.ps1
+.\scripts\start.ps1
 ```
 
-Press Enter in the terminal to stop the server. To use another port: `.\start.ps1 -Port 8001`. If the requested port is occupied, the script automatically selects a free port and opens that address.
+Press Enter in the terminal to stop the server. To use another port: `.\scripts\start.ps1 -Port 8001`. If the requested port is occupied, the script automatically selects a free port and opens that address.
 
-Run these commands from the repository root. `tools/` holds the generator, the local server, the resource checks and the tests; the generator writes `index.html` and `ru/index.html` at the root.
+Run these commands from the repository root. The repository is split by role: `tools/` holds the Python generator, `templates/` its page template, `scripts/` the entry points (`start.ps1`, `release.ps1`, `build-setup.ps1`, `serve.py`, `check-site.mjs`) and `tests/` the automated tests. The generator writes `index.html` and `ru/index.html` at the root.
 
 `index.html` and `ru/index.html` are generated together. Edit `features.md` and `features_ru.md` together, not the generated HTML. Keep the `# MiniCAD X.Y.Z` heading, introductory paragraph, and nine section headings (`2D CAD`, `Technical Drawings`, `3D View`, `Milling CAM`, `Turning CAM`, `Cutting CAM`, `CAM Tools, NC and Playback`, `CLI`, `Limitations`). The first paragraph in each capability section supplies the overview card description. The Markdown tables supply the detailed descriptions.
 
@@ -50,22 +50,32 @@ Put `MiniCADvX.Y.Z-source.zip` and the Windows x64 portable `MiniCADvX.Y.Z.zip` 
 Update the version in `features.md`, `features_ru.md`, and `README.md`, then run `npm run build`. To check the site and build the installer without committing or publishing, run:
 
 ```powershell
-.\release.ps1 -Version X.Y.Z -DryRun
+.\scripts\release.ps1 -Version X.Y.Z -DryRun
 ```
 
-The result is `dist/MiniCADvX.Y.Z-setup.zip`, containing `MiniCADvX.Y.Z-setup.exe`. To build only the installer, run `.\tools\build-setup.ps1 -Version X.Y.Z`.
+The result is `dist/MiniCADvX.Y.Z-setup.zip`, containing `MiniCADvX.Y.Z-setup.exe`. To build only the installer, run `.\scripts\build-setup.ps1 -Version X.Y.Z`.
 
 Install GitHub CLI and authenticate with `gh auth login` using an account with write access to the repository. Publish the release with:
 
 ```powershell
-.\release.ps1 -Version X.Y.Z -Message "update the MiniCAD release" -Push
+.\scripts\release.ps1 -Version X.Y.Z -Message "update the MiniCAD release" -Push
 ```
 
 `-Message` is required when there are pending changes to commit. Without `-Push`, the script creates the commit and tag locally. With `-Push`, it checks both pushes, sends the tag to `origin`, and uploads the installer, portable build, and application source archives to a GitHub draft. It verifies the uploads, publishes the draft, then pushes the site branch with links to the three assets. If any of these steps fails, rerun the same version from the clean release commit with `-Push` to continue.
 
-Deploy the static files `index.html`, `styles.css`, `site.js`, `assets/`, `ru/`, `docs/`, `docs.css`, `docs.js`, `features.md`, `features_ru.md`, `LICENSE`, and `.nojekyll` to any static host. The generated `docs/` directory includes a search index for each published language. The `tools/` and `documentation/` directories are build inputs. For GitHub Pages, keep **Settings → Pages → Deploy from a branch → main → / (root)**. The documentation entry is at `/minicad-site/docs/` on the project site.
+Deploy the static files `index.html`, `styles.css`, `site.js`, `assets/`, `ru/`, `docs/`, `docs.css`, `docs.js`, `sitemap.xml`, `404.html`, `features.md`, `features_ru.md`, `LICENSE`, and `.nojekyll` to any static host. The generated `docs/` directory includes a search index for each published language. The `tools/`, `templates/` and `documentation/` directories are build inputs. For GitHub Pages, keep **Settings → Pages → Deploy from a branch → main → / (root)**. The documentation entry is at `/minicad-site/docs/` on the project site.
 
 Both Markdown sources are linked from the website and will be public when deployed. It is a standalone, publication-oriented description, not a copy of the private source-code documentation. Check its contents before publishing.
+
+## Search engines
+
+The site is a GitHub Pages project page, so every public URL lives under `/minicad-site/`. `BASE_URL` in `tools/build_docs.py` is the only place that records this prefix; canonical links, `hreflang`, Open Graph, Twitter Card, `sitemap.xml` and the links in `404.html` all derive from it. Change that constant when the deployment moves.
+
+- Each page declares one absolute `canonical` and absolute `hreflang` alternates for `en`, `ru` and `x-default`. The documentation pages add a reciprocal pair for the same article in the other language, and `Open Graph`/`Twitter` tags reuse the canonical URL.
+- `docs/` duplicates the Russian documentation index. It is generated for the `/minicad-site/docs/` entry point, declares `/minicad-site/docs/ru/` as its canonical and is excluded from `sitemap.xml`.
+- `sitemap.xml` and `404.html` are generated by `npm run build`, so a forgotten rebuild fails CI like any other generated file. The sitemap lists exactly the canonical URLs of the published pages and omits `404.html`.
+- Do not add `robots.txt` to this repository. Crawlers only read it from the host root (`https://maestrofusion360.github.io/robots.txt`), so a copy under `/minicad-site/` is ignored. Submit `/minicad-site/sitemap.xml` in the search console instead.
+- `404.html` is returned by GitHub Pages for any missing path, at any depth. Its links must therefore stay absolute, and it carries `noindex`. Its own layout rules are inlined in the page: a local preview of the file loads the deployed `styles.css`, which may be older than the working tree, so the page must not depend on it for its layout.
 
 ## User documentation
 
@@ -85,16 +95,21 @@ English has a reserved page at `docs/en/`. To publish English later, add `docume
 - `features.md` — English source of capabilities and limitations
 - `features_ru.md` — Russian source of capabilities and limitations
 - `index.html`, `ru/index.html` — generated pages
+- `sitemap.xml`, `404.html` — generated crawler and error-page files
 - `styles.css` — responsive layout
 - `site.js` — progressive UI enhancements
 - `assets/` — logo and screenshots
 - `tools/build.py` — Markdown-to-HTML generator
+- `tools/build_docs.py` — manual, search indexes, metadata, sitemap and 404 page
 - `tools/localization.py` — Russian interface labels and heading mapping
-- `tools/serve.py` — local static server started by `start.ps1`
-- `tools/check-site.mjs` — local resources, anchors and HTML structure checks
-- `tools/*.test.mjs` — page, language and media tests
+- `templates/docs-page.html` — template for the generated documentation pages
+- `scripts/start.ps1` — builds the site and opens it in the browser
+- `scripts/serve.py` — local static server started by `start.ps1`
+- `scripts/check-site.mjs` — local and same-origin resources, anchors and HTML structure checks
+- `scripts/build-setup.ps1`, `scripts/release.ps1` — installer and GitHub Release pipelines
+- `tests/*.test.mjs` — page, language, media and SEO tests
 
-Everything under `tools/` is development-only; the published site consists of the files listed in Publishing.
+Everything under `tools/`, `templates/`, `scripts/` and `tests/` is development-only; the published site consists of the files listed in Publishing.
 
 ## License
 
@@ -102,7 +117,7 @@ The site source is MIT licensed; see `LICENSE`. This does not relicense the Mini
 
 ## Checks
 
-`npm run check` verifies the generated page, Ruff, ESLint, Stylelint, formatting, local resources and anchors, screenshot gallery, filters, footer and license. Scripts in `tools/` target this repository root; no sibling repository, download resolver or videos are required. `uv.lock` and `package-lock.json` lock development dependencies.
+`npm run check` verifies the generated pages, `sitemap.xml` and `404.html`, Ruff, ESLint, Stylelint, formatting, local and same-origin absolute resources, anchors, canonical and `hreflang` reciprocity, Open Graph and Twitter tags, the screenshot gallery, filters, footer and license. `tests/seo.test.mjs` covers the crawler metadata and fails when a page URL, canonical or sitemap entry drifts. Scripts in `scripts/` and tests in `tests/` target this repository root; no sibling repository, download resolver or videos are required. `uv.lock` and `package-lock.json` lock development dependencies.
 
 ## Languages
 

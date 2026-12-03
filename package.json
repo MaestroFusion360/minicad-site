@@ -8,12 +8,12 @@
   "scripts": {
     "build": "uv run python tools/build.py",
     "build:check": "uv run python tools/build.py --check",
-    "lint": "uv run ruff check . && eslint site.js docs.js tools/*.mjs eslint.config.mjs stylelint.config.mjs && stylelint styles.css docs.css",
-    "format:check": "uv run ruff format --check . && prettier --check site.js docs.js styles.css docs.css tools/*.mjs package.json eslint.config.mjs stylelint.config.mjs .prettierrc.json",
-    "format": "uv run ruff format . && prettier --write site.js docs.js styles.css docs.css tools/*.mjs package.json eslint.config.mjs stylelint.config.mjs .prettierrc.json && uv run python tools/build.py",
+    "lint": "uv run ruff check . && eslint site.js docs.js scripts/*.mjs tests/*.mjs eslint.config.mjs stylelint.config.mjs && stylelint styles.css docs.css",
+    "format:check": "uv run ruff format --check . && prettier --check site.js docs.js styles.css docs.css scripts/*.mjs tests/*.mjs package.json eslint.config.mjs stylelint.config.mjs .prettierrc.json",
+    "format": "uv run ruff format . && prettier --write site.js docs.js styles.css docs.css scripts/*.mjs tests/*.mjs package.json eslint.config.mjs stylelint.config.mjs .prettierrc.json && uv run python tools/build.py",
     "check": "npm run build:check && npm run lint && npm run format:check && npm run check:site && npm test",
-    "test": "node --test tools/*.test.mjs",
-    "check:site": "node tools/check-site.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "check:site": "node scripts/check-site.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -10,8 +10,21 @@ function elements(node) {
   return [node, ...(node.childNodes || []).flatMap(elements)];
 }
 
-export function checkSite(root, { assetsOnly = false } = {}) {
+// The landing page declares the deployment URL, so same-origin absolute links
+// (canonical, Open Graph, the 404 page) are verified against the local files.
+function canonicalBase(root) {
+  const file = path.join(root, "index.html");
+  if (!fs.existsSync(file)) return "";
+  const match = fs
+    .readFileSync(file, "utf8")
+    .match(/<link rel="canonical" href="(https?:\/\/[^"]+)">/);
+  return match ? match[1] : "";
+}
+
+export function checkSite(root, { assetsOnly = false, baseUrl } = {}) {
   root = path.resolve(root);
+  baseUrl ??= canonicalBase(root);
+  if (baseUrl && !baseUrl.endsWith("/")) baseUrl += "/";
   const errors = [];
   const documents = new Map();
   const visitedCss = new Set();
@@ -19,9 +32,13 @@ export function checkSite(root, { assetsOnly = false } = {}) {
     errors.push(`${path.relative(root, owner)}: ${message}`);
 
   function local(owner, url) {
-    if (!url || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(url)) return null;
-    const parsed = new URL(url, "https://local.invalid/");
-    const pathname = decodeURIComponent(url.split(/[?#]/, 1)[0]);
+    if (!url) return null;
+    let value = url;
+    if (baseUrl && value.startsWith(baseUrl))
+      value = `/${value.slice(baseUrl.length)}`;
+    else if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(value)) return null;
+    const parsed = new URL(value, "https://local.invalid/");
+    const pathname = decodeURIComponent(value.split(/[?#]/, 1)[0]);
     const target = pathname.startsWith("/")
       ? path.resolve(root, `.${pathname}`)
       : path.resolve(path.dirname(owner), pathname || path.basename(owner));
@@ -105,7 +122,15 @@ export function checkSite(root, { assetsOnly = false } = {}) {
         const file = path.join(directory, entry.name);
         if (entry.isDirectory())
           return entry.name.startsWith(".") ||
-            ["node_modules", "dist", "tools", "assets"].includes(entry.name)
+            [
+              "node_modules",
+              "dist",
+              "tools",
+              "scripts",
+              "tests",
+              "templates",
+              "assets",
+            ].includes(entry.name)
             ? []
             : htmlFiles(file);
         return entry.name.endsWith(".html") ? [file] : [];

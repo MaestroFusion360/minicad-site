@@ -16,6 +16,8 @@ yarn-error.log*
 /.playwright-mcp/
 /playwright-report/
 /test-results/
+# Handshake directory of scripts/start.ps1
+/.serve-*/
 
 # Local configuration and editor files
 .env

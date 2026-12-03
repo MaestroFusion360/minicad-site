@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { checkSite } from "./check-site.mjs";
+import { checkSite } from "../scripts/check-site.mjs";
 
 function fixture(t, html = "") {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "landing-assets-"));
@@ -87,4 +87,30 @@ test("external, data and queried local resources are handled without network acc
     '<script src="https://invalid.invalid/a.js"></script><img src="data:image/png;base64,AAAA"><a href="index.html?v=1#main">Home</a><p id="main"></p>',
   );
   assert.deepEqual(checkSite(root), []);
+});
+
+test("absolute links under the declared site base are verified locally", (t) => {
+  const root = fixture(
+    t,
+    '<a href="https://example.test/site/other/">Other</a><a href="https://example.test/site/missing/">Missing</a><a href="https://example.test/elsewhere/">Elsewhere</a>',
+  );
+  // Without a declared base every absolute URL counts as external.
+  assert.deepEqual(checkSite(root), []);
+  const errors = checkSite(root, { baseUrl: "https://example.test/site/" });
+  assert.equal(errors.length, 1);
+  assert.match(
+    errors[0],
+    /missing local resource: https:\/\/example\.test\/site\/missing\//,
+  );
+});
+
+test("the landing canonical declares the site base", (t) => {
+  const root = fixture(
+    t,
+    '<link rel="canonical" href="https://example.test/site/"><a href="https://example.test/site/missing/">Missing</a>',
+  );
+  assert.ok(
+    checkSite(root).some((error) => error.includes("site/missing/")),
+    "the canonical base should make same-origin links local",
+  );
 });
