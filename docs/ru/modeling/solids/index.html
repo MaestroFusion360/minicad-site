@@ -16,14 +16,14 @@
   <meta property="og:description" content="Создавайте точные 3D-тела, вырезайте отверстия, объединяйте тела и повторяйте тела или отдельные операции. Переключитесь в 3D View и выберите операцию в панели…">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/ru/modeling/solids/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="930">
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Примитивы, отверстия и операции B-Rep · MiniCAD">
   <meta name="twitter:description" content="Создавайте точные 3D-тела, вырезайте отверстия, объединяйте тела и повторяйте тела или отдельные операции. Переключитесь в 3D View и выберите операцию в панели…">
-  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
   <script src="../../../../docs.js"></script>
@@ -118,7 +118,7 @@
 <li>Используйте базовую плоскость XY и оставьте все три <strong>Смещения (Offsets)</strong> равными <code>0</code>. Если выбрана другая опора, включите <strong>Показать плоскости (Show planes)</strong> и выберите XY перед созданием тела.</li>
 <li>Нажмите <strong>Создать (Create)</strong>. Новый параллелепипед занимает диапазон <code>0–50 мм</code> по X, Y и Z и появляется отдельной строкой тела в списке <strong>Объекты (Objects)</strong>.</li>
 </ol>
-<p><a href="../../../../assets/images/modeling-box-50.png"><img src="../../../../assets/images/modeling-box-50.png" alt="Параллелепипед 50 × 50 × 50 мм с размерами и нулевыми смещениями в панели Primitives" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-box-50.webp"><img src="../../../../assets/images/modeling-box-50.webp" alt="Параллелепипед 50 × 50 × 50 мм с размерами и нулевыми смещениями в панели Primitives" loading="lazy" decoding="async" /></a></p>
 <p>Для другой ориентации выберите XZ или YZ либо используйте плоскую грань как опору. Смещения задаются в системе координат опоры; для грани её центр служит локальным началом, а нормаль направлена наружу. У примитивов с высотой отрицательное значение строит тело в сторону, противоположную нормали опоры. Проверьте опору и смещения перед нажатием <strong>Создать</strong>.</p>
 <p>Каждый примитив становится самостоятельным телом. Объединение, вычитание и пересечение выполняются отдельной булевой командой с выбором основного тела и тела-инструмента.</p>
 <h2 id="holes">Сделать отверстие</h2>
@@ -136,7 +136,7 @@
 <p><strong>Отверстия под нарезание резьбы</strong></p>
 <p>Список <strong>Резьба (Thread)</strong> содержит каталог метрических резьб для выбора диаметра сверления под метчик. Выберите нужный номинальный диаметр и шаг. MiniCAD заполняет недоступное для редактирования поле <strong>Диаметр сверления (Drill diameter)</strong> по каталогу и сохраняет обозначение резьбы вместе с отверстием. Выберите <strong>Без резьбы (No thread)</strong>, чтобы снова задавать диаметр обычного отверстия вручную.</p>
 <p>В примере с кубом выберите верхнюю грань, задайте в группе Position X = <code>25</code> и Y = <code>25</code>, выберите <strong>M8 × 1.25</strong> и <strong>Сквозное (Through all)</strong>, затем нажмите <strong>Применить</strong>. Каталог задаст диаметр сверления <code>6,7 мм</code>. Получится гладкое сквозное отверстие в центре куба, подготовленное для последующего нарезания резьбы метчиком.</p>
-<p><a href="../../../../assets/images/modeling-hole-catalog.png"><img src="../../../../assets/images/modeling-hole-catalog.png" alt="Панель Holes с выбранной метрической резьбой из каталога и недоступным для редактирования диаметром сверления" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-hole-catalog.webp"><img src="../../../../assets/images/modeling-hole-catalog.webp" alt="Панель Holes с выбранной метрической резьбой из каталога и недоступным для редактирования диаметром сверления" loading="lazy" decoding="async" /></a></p>
 <blockquote class="docs-admonition docs-admonition-important">
 <p><strong>Важно.</strong> Создаётся отверстие под нарезание резьбы. Винтовая геометрия резьбы не моделируется, условное изображение резьбы на 3D-теле не строится. Обозначение и диаметр сверления не превращают отверстие в модель резьбы. Для условного изображения резьбы на чертеже есть отдельная <a href="../../drawings/hardware/#thread">команда 2D-обозначения</a>.</p>
 </blockquote>
@@ -150,7 +150,7 @@
 <li>Выберите плоскость XY, количества <code>3</code> и <code>2</code>, шаги <code>70 мм</code> и <code>70 мм</code>, угол сетки <code>0°</code>.</li>
 <li>Создайте массив. Получится шесть тел с учётом исходного: три по X и два по Y. Шаг задаёт смещение между соответствующими точками соседних тел, поэтому между кубами со стороной <code>50 мм</code> останутся промежутки <code>20 мм</code>.</li>
 </ol>
-<p><a href="../../../../assets/images/modeling-array-rectangular.png"><img src="../../../../assets/images/modeling-array-rectangular.png" alt="Шесть кубов со стороной 50 мм в прямоугольном массиве 3 × 2 с шагами 70 мм" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-array-rectangular.webp"><img src="../../../../assets/images/modeling-array-rectangular.webp" alt="Шесть кубов со стороной 50 мм в прямоугольном массиве 3 × 2 с шагами 70 мм" loading="lazy" decoding="async" /></a></p>
 <p>Оба количества включают исходное положение; общее число положений равно их произведению. Плоскость задаёт два направления массива. Угол сетки поворачивает эти направления внутри плоскости, не поворачивая сами тела. Для одного ряда задайте второе количество <code>1</code>.</p>
 <p><strong>Круговой массив тел: шесть положений вокруг Z</strong></p>
 <ol>
@@ -158,7 +158,7 @@
 <li>Выберите строку тела и операцию <strong>Круговой массив (Circular array)</strong>. Задайте количество <code>6</code>, общий угол <code>360°</code>, ось Z и центр <code>(0, 0, 0)</code>.</li>
 <li>Включите <strong>Поворачивать копии (Rotate copies)</strong> и создайте массив. Шесть кубов с учётом исходного расположатся вокруг Z с угловым шагом <code>60°</code>; их ориентация также будет поворачиваться вокруг центра массива.</li>
 </ol>
-<p><a href="../../../../assets/images/modeling-array-circular.png"><img src="../../../../assets/images/modeling-array-circular.png" alt="Шесть кубов в полном круговом массиве вокруг мировой оси Z" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-array-circular.webp"><img src="../../../../assets/images/modeling-array-circular.webp" alt="Шесть кубов в полном круговом массиве вокруг мировой оси Z" loading="lazy" decoding="async" /></a></p>
 <p>Полный массив на <code>360°</code> не добавляет повторную копию в конечной точке. Для неполной дуги с несколькими положениями общий угол отсчитывается от первого до последнего положения: например, количество <code>3</code> и угол <code>180°</code> дают интервалы по <code>90°</code>. Если <strong>Поворачивать копии</strong> выключено, ориентация каждого тела сохраняется, а его базовая точка перемещается по окружности. Перед созданием массива отодвиньте исходное тело от оси массива, чтобы копии не накладывались в центре.</p>
 <p><strong>Повторить операцию вместо тела</strong></p>
 <p>Выбор строк самих тел создаёт копии тел. Чтобы повторить поддерживаемую записанную операцию, например отверстие, перед выбором массива выделите одну её дочернюю строку в списке <strong>Объекты</strong>. Тогда повторяется операция на теле, а не весь куб. Убедитесь, что все повторяемые вырезы попадают в нужное тело, и проверьте результат.</p>

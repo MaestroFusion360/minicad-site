@@ -12,13 +12,13 @@ For a simple section, set the position of the cutting line and the viewing direc
 
 The height of the end strokes, the arrow offset, and the lineweight and color are configured separately. After insertion, check that the arrow direction matches the drawn section.
 
-[![Section designation dialog with reversed viewing direction and the A-A title](/assets/images/section_designation_dialog.png)](/assets/images/section_designation_dialog.png)
+[![Section designation dialog with reversed viewing direction and the A-A title](/assets/images/section_designation_dialog.webp)](/assets/images/section_designation_dialog.webp)
 
 ## Detail View {#detail}
 
 Choose a circular or oval boundary, the dimensions along the axes, the designation and the position of the leader. Choose the radius or semi-axes so that the part under consideration is marked without covering the dimension text. Prepare the geometry of the enlarged image separately.
 
-[![Detail view dialog with a circular boundary and designation A in the preview](/assets/images/detail_view_dialog.png)](/assets/images/detail_view_dialog.png)
+[![Detail view dialog with a circular boundary and designation A in the preview](/assets/images/detail_view_dialog.webp)](/assets/images/detail_view_dialog.webp)
 
 ## Leader and Position Callout {#leaders}
 
@@ -29,4 +29,4 @@ Choose a circular or oval boundary, the dimensions along the axes, the designati
 
 For example, place position callout `3` at a fastener. Compare it with the number in the [table](doc:drawings/tables#table). Check the text, color and lineweight parameters in the dialog preview.
 
-[![Position callout dialog with leader geometry and a preview of position 1](/assets/images/position_dialog.png)](/assets/images/position_dialog.png)
+[![Position callout dialog with leader geometry and a preview of position 1](/assets/images/position_dialog.webp)](/assets/images/position_dialog.webp)

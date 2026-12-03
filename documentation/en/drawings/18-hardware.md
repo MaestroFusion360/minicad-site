@@ -14,13 +14,13 @@ The **Thread** drawing command currently supports metric threads only. Other thr
 
 For example, for a symbolic representation of an `M10×1.5` hole, choose the corresponding nominal size and pitch. For a blind hole, specify the depth taking the drill point into account.
 
-[![Metric M10 thread dialog with 1.5 mm pitch and both end and longitudinal views](/assets/images/thread_dialog.png)](/assets/images/thread_dialog.png)
+[![Metric M10 thread dialog with 1.5 mm pitch and both end and longitudinal views](/assets/images/thread_dialog.webp)](/assets/images/thread_dialog.webp)
 
 ## Inserting a Fastener from the Catalogue {#fasteners}
 
 Choose **Fasteners**, specify the insertion point, the standard system, the standard and the size. The built-in catalogue contains ISO, DIN and GOST items. The available length, execution and pitch depend on the standard and size. Enter the angle and choose the front, side or both view.
 
-![The Fasteners dialog with a list of ISO standards on the drawing](/assets/images/drawing.png)
+![The Fasteners dialog with a list of ISO standards on the drawing](/assets/images/drawing.webp)
 
 | Example | What to check |
 | --- | --- |

@@ -233,14 +233,47 @@ def png_size(path: Path) -> tuple[int, int] | None:
     return None
 
 
+def webp_size(path: Path) -> tuple[int, int] | None:
+    """Read the pixel size from a WebP header without decoding the image."""
+    with path.open("rb") as source:
+        header = source.read(30)
+    if len(header) < 30 or header[:4] != b"RIFF" or header[8:12] != b"WEBP":
+        return None
+    chunk = header[12:16]
+    if chunk == b"VP8X":  # extended format, 24-bit canvas size minus one
+        return (
+            int.from_bytes(header[24:27], "little") + 1,
+            int.from_bytes(header[27:30], "little") + 1,
+        )
+    if chunk == b"VP8L":  # lossless, 14-bit size minus one packed behind 0x2F
+        if header[20] != 0x2F:
+            return None
+        bits = int.from_bytes(header[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if chunk == b"VP8 ":  # lossy, 14-bit size after the start code
+        return (
+            int.from_bytes(header[26:28], "little") & 0x3FFF,
+            int.from_bytes(header[28:30], "little") & 0x3FFF,
+        )
+    return None
+
+
+def image_size(path: Path) -> tuple[int, int] | None:
+    """Return the pixel size of a PNG or WebP file when it can be read."""
+    suffix = path.suffix.lower()
+    if suffix == ".png":
+        return png_size(path)
+    if suffix == ".webp":
+        return webp_size(path)
+    return None
+
+
 def social_image(root: Path) -> tuple[str, tuple[int, int] | None]:
     """Return the absolute Open Graph image URL and its size when available."""
     for extension in ("webp", "png", "jpg", "jpeg"):
         path = root / "assets" / "images" / f"hero.{extension}"
-        if not path.is_file():
-            continue
-        size = png_size(path) if path.suffix.lower() == ".png" else None
-        return absolute(f"assets/images/{path.name}"), size
+        if path.is_file():
+            return absolute(f"assets/images/{path.name}"), image_size(path)
     return "", None
 
 

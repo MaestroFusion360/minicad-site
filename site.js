@@ -133,16 +133,9 @@ revealHash();
 const viewer = document.querySelector("#image-viewer");
 if (viewer && typeof viewer.showModal === "function") {
   const image = viewer.querySelector("img");
-  const stage = viewer.querySelector(".viewer-stage");
-  const videoPlaceholder = document.createElement("div");
-  videoPlaceholder.className = "video-placeholder";
   const caption = viewer.querySelector("#viewer-caption");
   const original = viewer.querySelector(".viewer-original");
   let opener = null;
-  let inlineVideo = null;
-  document.querySelectorAll("button[data-video-viewer]").forEach((button) => {
-    button.hidden = false;
-  });
 
   function openViewer(trigger, title, url) {
     opener = trigger;
@@ -153,9 +146,7 @@ if (viewer && typeof viewer.showModal === "function") {
   }
 
   document.addEventListener("click", (event) => {
-    const trigger = event.target.closest(
-      "a[data-gallery], [data-video-viewer]",
-    );
+    const trigger = event.target.closest("a[data-gallery]");
     if (
       !trigger ||
       event.button !== 0 ||
@@ -165,22 +156,6 @@ if (viewer && typeof viewer.showModal === "function") {
       event.altKey
     )
       return;
-    if (trigger.hasAttribute("data-video-viewer")) {
-      const source = document.querySelector(".video-preview video");
-      const url = source?.currentSrc || source?.querySelector("source")?.src;
-      if (!source || !url) return;
-      event.preventDefault();
-      inlineVideo = source;
-      source.pause();
-      image.hidden = true;
-      videoPlaceholder.style.aspectRatio = `${source.width} / ${source.height}`;
-      source.replaceWith(videoPlaceholder);
-      stage.append(source);
-      openViewer(trigger, source.getAttribute("aria-label") || "", url);
-      // The click explicitly requests playback; reduced-motion never autoplays.
-      source.play().catch(() => {});
-      return;
-    }
     const source = trigger.querySelector("img");
     if (!source) return;
     event.preventDefault();
@@ -194,11 +169,6 @@ if (viewer && typeof viewer.showModal === "function") {
     .addEventListener("click", () => viewer.close());
   viewer.addEventListener("close", () => {
     document.body.classList.remove("viewer-open");
-    if (inlineVideo) {
-      inlineVideo.pause();
-      videoPlaceholder.replaceWith(inlineVideo);
-      inlineVideo = null;
-    }
     image.removeAttribute("src");
     image.hidden = true;
     opener?.focus({ preventScroll: true });

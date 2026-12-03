@@ -16,14 +16,14 @@
   <meta property="og:description" content="Open STEP or STL through the File menu. The model is added to the 3D scene of the active document.">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/en/modeling/exchange/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="930">
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="STEP, STL and Handing a Model to CAD or CAM · MiniCAD">
   <meta name="twitter:description" content="Open STEP or STL through the File menu. The model is added to the 3D scene of the active document.">
-  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
   <script src="../../../../docs.js"></script>
@@ -101,7 +101,7 @@
 <li>Select the required views or sections and click <strong>OK</strong>. At least one checkbox must be selected. <strong>Top</strong>, <strong>Front</strong> and <strong>Right</strong> are checked by default; clear any you do not need.</li>
 <li>MiniCAD switches to CAD and adds the geometry on separate layers. Before editing, choose which layers to display as described below.</li>
 </ol>
-<p><a href="../../../../assets/images/to_cad_dialog.png"><img src="../../../../assets/images/to_cad_dialog.png" alt="Views to CAD dialog with Top, Front and Right selected and the available section options" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/to_cad_dialog.webp"><img src="../../../../assets/images/to_cad_dialog.webp" alt="Views to CAD dialog with Top, Front and Right selected and the available section options" loading="lazy" decoding="async" /></a></p>
 <p>Standard views contain visible edges and silhouette outlines; hidden edges are omitted. A side projection therefore may not show an internal bore. Use a longitudinal section when you need the inside profile.</p>
 <h2 id="projection-layers">Views, Sections and Their Layers</h2>
 <p>A layer is a named group of drawing objects. Each selected view is placed on its own layer, so you can display and edit it independently of the other views. The layer names below are literal names used in the drawing, regardless of interface language.</p>
@@ -173,7 +173,7 @@
 <li>Use <strong>View → Fit drawing</strong> if you need to fit the remaining visible geometry on screen.</li>
 <li>To draw new objects, use a visible, unlocked working layer. The <strong>Status</strong> checkbox makes a layer current for new objects. It is separate from <strong>Show</strong>: selecting a row or making a layer current does not hide the other layers. <strong>Lock</strong> prevents editing; it does not hide the layer.</li>
 </ol>
-<p><a href="../../../../assets/images/to_cad_dialog2.png"><img src="../../../../assets/images/to_cad_dialog2.png" alt="CAD after transfer with projection layers and their Show checkboxes in the Layers panel" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/to_cad_dialog2.webp"><img src="../../../../assets/images/to_cad_dialog2.webp" alt="CAD after transfer with projection layers and their Show checkboxes in the Layers panel" loading="lazy" decoding="async" /></a></p>
 <p>Before selecting a CAM profile, clear the previous selection and select only the required connected geometry. A visible projection can contain several separate loops or both sides of a part; a view layer is not automatically a ready-to-machine profile. Keep annotations and reference views separate from the working contour. See <a href="../../cad/objects/#layers">layer controls</a> and the <a href="../../turning/setup/#step-example">bushing example for turning</a>.</p>
 <h2 id="to-cam">Passing a Model to CAM</h2>
 <p><strong>To CAM</strong> is a separate command. It passes an oriented auxiliary mesh to CAM. For exact bodies it can also create a top-view outline on <code>CAM_REFERENCE</code>. It does not perform the To CAD view selection or automatically prepare a turning profile. Check the work origin and orientation before selecting the contour. Define the stock in <a href="../../milling/setup/">Setup</a> separately.</p>

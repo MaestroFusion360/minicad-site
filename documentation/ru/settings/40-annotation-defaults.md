@@ -2,7 +2,7 @@
 
 Вкладка **Аннотации** задаёт исходные значения для новых размеров, стрелок и обозначений. Для исключения на отдельном листе редактируйте конкретный элемент.
 
-[![Вкладка Annotations с параметрами размеров и допусков](/assets/images/docs-options-annotations.png)](/assets/images/docs-options-annotations.png)
+[![Вкладка Annotations с параметрами размеров и допусков](/assets/images/docs-options-annotations.webp)](/assets/images/docs-options-annotations.webp)
 
 ## Размеры и посадки {#dimensions}
 

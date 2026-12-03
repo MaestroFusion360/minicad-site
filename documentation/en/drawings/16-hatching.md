@@ -30,7 +30,7 @@ The material list contains 15 patterns:
 
 Choose a material, adjust **Scale** and **Angle**, and check the preview before confirming. **Fill with color** switches to a solid fill instead of a material pattern.
 
-[![Hatch attributes dialog with the Metal pattern, scale, angle and preview](/assets/images/hatch_dialog.png)](/assets/images/hatch_dialog.png)
+[![Hatch attributes dialog with the Metal pattern, scale, angle and preview](/assets/images/hatch_dialog.webp)](/assets/images/hatch_dialog.webp)
 
 > [!WARNING]
 > An open, self-intersecting or branching boundary may fail to define a region. Use end snapping and check the contour before inserting.

@@ -21,13 +21,13 @@
 
 **Шероховатость неуказанных поверхностей** вставляется отдельной командой. Настройте её на листе согласно требованиям документа, затем проверьте отличающиеся поверхности, обозначенные отдельно.
 
-[![Диалог шероховатости с параметром Ra 1.6](/assets/images/surface_finish.png)](/assets/images/surface_finish.png)
+[![Диалог шероховатости с параметром Ra 1.6](/assets/images/surface_finish.webp)](/assets/images/surface_finish.webp)
 
 ## База {#datum}
 
 Выберите **База**, укажите расположение и введите букву базы, например `A`. Проверьте, что знак относится к нужному элементу, а не к соседней кромке. Используйте ту же букву в связанных рамках допусков.
 
-[![База A на чертеже и настройки буквы, масштаба и поворота](/assets/images/datum_dialog.png)](/assets/images/datum_dialog.png)
+[![База A на чертеже и настройки буквы, масштаба и поворота](/assets/images/datum_dialog.webp)](/assets/images/datum_dialog.webp)
 
 ## Геометрический допуск {#gdt}
 
@@ -48,4 +48,4 @@
 
 Предопределённые значения можно установить в [настройках обозначений](doc:settings/annotation-defaults#symbols).
 
-[![Допуск перпендикулярности 0,02 относительно базы A и его настройки](/assets/images/geometric_tolerance.png)](/assets/images/geometric_tolerance.png)
+[![Допуск перпендикулярности 0,02 относительно базы A и его настройки](/assets/images/geometric_tolerance.webp)](/assets/images/geometric_tolerance.webp)

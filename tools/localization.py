@@ -54,7 +54,7 @@ RU = {
     "No matching features. Try another search.": "Ничего не найдено. Измените запрос.",
     "2D drafting, solid modeling and CNC toolpaths.": "Черчение, твердотельное моделирование и подготовка обработки на ЧПУ.",
     "Website license (MIT)": "Лицензия сайта (MIT)",
-    "Image or video preview": "Просмотр изображения или видео",
+    "Image preview": "Просмотр изображения",
     "Close preview": "Закрыть просмотр",
     "Open original ↗": "Открыть оригинал ↗",
     "Screenshot placeholder": "Место для скриншота",

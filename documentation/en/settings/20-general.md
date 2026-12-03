@@ -2,7 +2,7 @@
 
 The **General** tab sets the interface language, icon size and default input parameters. The **Hotkeys** tab lets you change how existing commands are invoked.
 
-[![The General tab with language, icon size, units and font fields](/assets/images/docs-options-general.png)](/assets/images/docs-options-general.png)
+[![The General tab with language, icon size, units and font fields](/assets/images/docs-options-general.webp)](/assets/images/docs-options-general.webp)
 
 ## Fields on the General Tab {#general}
 

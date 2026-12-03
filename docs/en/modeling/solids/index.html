@@ -16,14 +16,14 @@
   <meta property="og:description" content="Create precise 3D bodies, cut holes, combine solids and repeat bodies or features. Switch to 3D View and use the operation selector in the 3D Objects panel. The…">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/en/modeling/solids/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="930">
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Primitives, Holes and B-Rep Operations · MiniCAD">
   <meta name="twitter:description" content="Create precise 3D bodies, cut holes, combine solids and repeat bodies or features. Switch to 3D View and use the operation selector in the 3D Objects panel. The…">
-  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
   <script src="../../../../docs.js"></script>
@@ -118,7 +118,7 @@
 <li>Use the XY base plane and leave all three <strong>Offsets</strong> at <code>0</code>. If another support is active, enable <strong>Show planes</strong> and select XY before creating the body.</li>
 <li>Click <strong>Create</strong>. The new box spans <code>0–50 mm</code> along X, Y and Z and appears as a body row in <strong>Objects</strong>.</li>
 </ol>
-<p><a href="../../../../assets/images/modeling-box-50.png"><img src="../../../../assets/images/modeling-box-50.png" alt="A 50 × 50 × 50 mm box with its dimensions and zero offsets in the Primitives panel" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-box-50.webp"><img src="../../../../assets/images/modeling-box-50.webp" alt="A 50 × 50 × 50 mm box with its dimensions and zero offsets in the Primitives panel" loading="lazy" decoding="async" /></a></p>
 <p>For another orientation, choose XZ or YZ, or select a planar face as the support. Offsets follow that support's coordinate frame; when using a face, its center is the local origin and its normal points outward. For primitives with a height, a negative height builds in the opposite direction to the support normal. Check the support and offsets before clicking <strong>Create</strong>.</p>
 <p>Each primitive becomes an independent body. Union, subtraction and intersection are performed by a separate boolean command that selects a base body and a tool body.</p>
 <h2 id="holes">Making a Hole</h2>
@@ -136,7 +136,7 @@
 <p><strong>Holes prepared for tapping</strong></p>
 <p>The <strong>Thread</strong> list is a metric thread catalogue for choosing the tap-drill diameter. Select the required nominal diameter and pitch. MiniCAD fills the read-only <strong>Drill diameter</strong> field from the catalogue and retains the thread designation with the hole. Choose <strong>No thread</strong> to return to a freely entered plain-hole diameter.</p>
 <p>In the cube example, select its top face, enter Position X = <code>25</code> and Y = <code>25</code>, choose <strong>M8 × 1.25</strong> and <strong>Through all</strong>, then click <strong>Apply</strong>. The catalogue sets the drill diameter to <code>6.7 mm</code>. The result is a centered smooth-walled hole through the cube, ready for a later tapping operation.</p>
-<p><a href="../../../../assets/images/modeling-hole-catalog.png"><img src="../../../../assets/images/modeling-hole-catalog.png" alt="The Holes panel showing a metric thread catalogue selection and its read-only drill diameter" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-hole-catalog.webp"><img src="../../../../assets/images/modeling-hole-catalog.webp" alt="The Holes panel showing a metric thread catalogue selection and its read-only drill diameter" loading="lazy" decoding="async" /></a></p>
 <blockquote class="docs-admonition docs-admonition-important">
 <p><strong>Important.</strong> This creates the hole prepared for tapping. It does not model helical thread geometry or draw a conventional thread representation on the 3D body. The designation and drilling diameter do not make the hole a modeled thread. Drawing thread symbols are a separate <a href="../../drawings/hardware/#thread">2D annotation command</a>.</p>
 </blockquote>
@@ -150,7 +150,7 @@
 <li>Choose the XY plane, counts <code>3</code> and <code>2</code>, steps <code>70 mm</code> and <code>70 mm</code>, and grid angle <code>0°</code>.</li>
 <li>Apply the array. The result has six bodies, including the original: three along X and two along Y. Each step is the displacement between corresponding points on adjacent bodies, so the <code>50 mm</code> cubes have <code>20 mm</code> gaps.</li>
 </ol>
-<p><a href="../../../../assets/images/modeling-array-rectangular.png"><img src="../../../../assets/images/modeling-array-rectangular.png" alt="Six 50 mm cubes in a 3 × 2 rectangular body array with 70 mm steps" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-array-rectangular.webp"><img src="../../../../assets/images/modeling-array-rectangular.webp" alt="Six 50 mm cubes in a 3 × 2 rectangular body array with 70 mm steps" loading="lazy" decoding="async" /></a></p>
 <p>Both counts include the original position; the total number of placements is their product. The plane defines the two array directions. The grid angle rotates those directions within that plane without rotating the bodies themselves. To make a single row, set the second count to <code>1</code>.</p>
 <p><strong>Circular body array: six positions around Z</strong></p>
 <ol>
@@ -158,7 +158,7 @@
 <li>Select the box body row and choose <strong>Circular array</strong>. Set count <code>6</code>, total angle <code>360°</code>, axis Z and center <code>(0, 0, 0)</code>.</li>
 <li>Enable <strong>Rotate copies</strong> and apply. Six cubes, including the original, are placed at <code>60°</code> intervals around Z, with their orientations rotating around the array center.</li>
 </ol>
-<p><a href="../../../../assets/images/modeling-array-circular.png"><img src="../../../../assets/images/modeling-array-circular.png" alt="Six cubes arranged around the world Z axis in a full circular array" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-array-circular.webp"><img src="../../../../assets/images/modeling-array-circular.webp" alt="Six cubes arranged around the world Z axis in a full circular array" loading="lazy" decoding="async" /></a></p>
 <p>A full <code>360°</code> array does not add another copy at the endpoint. For a partial arc with more than one placement, the total angle spans the first and last positions: for example, count <code>3</code> and <code>180°</code> give <code>90°</code> intervals. With <strong>Rotate copies</strong> off, each body's orientation stays unchanged while its base point follows the circle. Move the source away from the array axis before creating the array so the copies do not overlap at the center.</p>
 <p><strong>Repeating a feature instead of a body</strong></p>
 <p>Selecting top-level body rows creates body copies. To repeat a supported recorded operation, such as a hole, select its single child row in <strong>Objects</strong> before choosing an array. That repeats the feature on its body rather than creating a set of whole cubes. Keep all repeated cuts within the intended body and inspect the result.</p>

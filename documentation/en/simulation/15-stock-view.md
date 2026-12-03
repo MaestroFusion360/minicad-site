@@ -11,7 +11,7 @@ The **Show stock** cube button in the CAM panel builds a B-Rep solid model of th
 
 MiniCAD subtracts from the stock the volume swept by the cutting part of the tool. For example, when the third operation is selected, the calculation includes the first, second and third rows of the active sheet. Without a selected row, all operations on the sheet are included. If the sheet is empty, the source stock from the Setup is displayed.
 
-[![The milling stock remainder in MiniCAD after drilling and pocket machining](/assets/images/stock-view.png)](/assets/images/stock-view.png)
+[![The milling stock remainder in MiniCAD after drilling and pocket machining](/assets/images/stock-view.webp)](/assets/images/stock-view.webp)
 
 ## Saving the Model to STEP or STL {#export}
 

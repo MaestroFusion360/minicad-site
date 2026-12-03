@@ -16,14 +16,14 @@
   <meta property="og:description" content="Откройте STEP или STL через меню Файл. Модель добавится в 3D-сцену активного документа.">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/ru/modeling/exchange/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="930">
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="STEP, STL и передача модели в CAD или CAM · MiniCAD">
   <meta name="twitter:description" content="Откройте STEP или STL через меню Файл. Модель добавится в 3D-сцену активного документа.">
-  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
   <script src="../../../../docs.js"></script>
@@ -101,7 +101,7 @@
 <li>Отметьте нужные виды или сечения и нажмите <strong>OK</strong>. Должен быть выбран хотя бы один пункт. По умолчанию отмечены <strong>Сверху (Top)</strong>, <strong>Спереди (Front)</strong> и <strong>Справа (Right)</strong>; снимите флажки с ненужных вариантов.</li>
 <li>MiniCAD переключится в CAD и добавит геометрию на отдельные слои. Перед редактированием выберите отображаемые слои, как описано ниже.</li>
 </ol>
-<p><a href="../../../../assets/images/to_cad_dialog.png"><img src="../../../../assets/images/to_cad_dialog.png" alt="Диалог Views to CAD с выбранными видами Top, Front и Right и доступными вариантами сечений" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/to_cad_dialog.webp"><img src="../../../../assets/images/to_cad_dialog.webp" alt="Диалог Views to CAD с выбранными видами Top, Front и Right и доступными вариантами сечений" loading="lazy" decoding="async" /></a></p>
 <p>Обычные виды содержат видимые рёбра и силуэтные контуры; невидимые рёбра не выводятся. Поэтому боковая проекция может не показать внутреннее отверстие. Если нужен внутренний профиль, используйте продольное сечение.</p>
 <h2 id="projection-layers">Виды, сечения и их слои</h2>
 <p>Слой — это именованная группа объектов чертежа. Каждый выбранный вид помещается на собственный слой, поэтому его можно отображать и редактировать независимо от остальных. Ниже приведены точные имена слоёв в чертеже: они не зависят от языка интерфейса.</p>
@@ -173,7 +173,7 @@
 <li>При необходимости используйте <strong>Вид → Вписать чертёж (View → Fit drawing)</strong>, чтобы вписать оставшуюся видимую геометрию в экран.</li>
 <li>Для новых объектов выбирайте видимый незаблокированный рабочий слой. Флажок <strong>Состояние (Status)</strong> делает слой текущим для построений. Он не связан с <strong>Show</strong>: выбор строки или назначение текущего слоя не скрывает остальные слои. <strong>Блокировка (Lock)</strong> запрещает редактирование, но не скрывает слой.</li>
 </ol>
-<p><a href="../../../../assets/images/to_cad_dialog2.png"><img src="../../../../assets/images/to_cad_dialog2.png" alt="CAD после переноса: слои проекций и их флажки Show в панели Layers" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/to_cad_dialog2.webp"><img src="../../../../assets/images/to_cad_dialog2.webp" alt="CAD после переноса: слои проекций и их флажки Show в панели Layers" loading="lazy" decoding="async" /></a></p>
 <p>Перед выбором профиля для CAM снимите прежнее выделение и выберите только нужную связанную геометрию. Видимая проекция может содержать несколько отдельных контуров или обе стороны детали; слой вида не становится автоматически готовым профилем обработки. Держите обозначения и опорные виды отдельно от рабочего контура. См. <a href="../../cad/objects/#layers">управление слоями</a> и <a href="../../turning/setup/#step-example">пример втулки для токарной обработки</a>.</p>
 <h2 id="to-cam">Передача модели в CAM</h2>
 <p><strong>В CAM (To CAM)</strong> — отдельная команда. Она передаёт в CAM ориентированную вспомогательную сетку. Для точных тел она также может создать контур вида сверху на <code>CAM_REFERENCE</code>. Она не выполняет выбор видов To CAD и не готовит токарный профиль автоматически. Перед выбором контура проверьте рабочее начало и ориентацию. Заготовку задайте отдельно в <a href="../../milling/setup/">Наладке</a>.</p>

@@ -28,7 +28,7 @@ For a sample stock, specify an outer diameter of `50 mm`, a length of `70 mm` an
 
 On the **Tools** tab, add an insert or an axial drill from the [tool library](doc:tools/library#turning). In the operation parameters, select the T number from the project table.
 
-![The turning panel and a machining toolpath](/assets/images/turning.png)
+![The turning panel and a machining toolpath](/assets/images/turning.webp)
 
 For profile turning, keep an unambiguous chain of lines and arcs. In the drawing, the radial coordinate of the profile and the X diameter in the turning NC program have different scales. Check the output diameter in the [toolpath and preview](doc:turning/toolpaths).
 

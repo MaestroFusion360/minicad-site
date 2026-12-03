@@ -21,13 +21,13 @@ These are forms of the annotation, not different roughness parameters. Set the p
 
 **Unspecified roughness** is inserted by a separate command. Configure it on the sheet according to the document requirements, then check the different surfaces that are marked separately.
 
-[![Surface Finish dialog with the Ra 1.6 parameter](/assets/images/surface_finish.png)](/assets/images/surface_finish.png)
+[![Surface Finish dialog with the Ra 1.6 parameter](/assets/images/surface_finish.webp)](/assets/images/surface_finish.webp)
 
 ## Datum {#datum}
 
 Choose **Datum**, specify the location and enter the datum letter, for example `A`. Check that the sign refers to the required element and not to an adjacent edge. Use the same letter in the related tolerance frames.
 
-[![Datum A on the drawing and its letter, scale and rotation settings](/assets/images/datum_dialog.png)](/assets/images/datum_dialog.png)
+[![Datum A on the drawing and its letter, scale and rotation settings](/assets/images/datum_dialog.webp)](/assets/images/datum_dialog.webp)
 
 ## Geometric Tolerance {#gdt}
 
@@ -48,4 +48,4 @@ Enter the tolerance value, the datums in order and the required modifiers. The d
 
 Predefined values can be set in the [annotation settings](doc:settings/annotation-defaults#symbols).
 
-[![Perpendicularity tolerance 0.02 relative to datum A and its settings](/assets/images/geometric_tolerance.png)](/assets/images/geometric_tolerance.png)
+[![Perpendicularity tolerance 0.02 relative to datum A and its settings](/assets/images/geometric_tolerance.webp)](/assets/images/geometric_tolerance.webp)

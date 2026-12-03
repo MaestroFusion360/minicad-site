@@ -21,7 +21,7 @@
 
 Режим обрезает отображаемую сетку, сохраняя исходное тело. После перемещения или преобразования задайте сечение для нового положения объекта.
 
-[![Сечение плиты в MiniCAD с выбранной осью X и видимой положительной стороной](/assets/images/modeling-section.png)](/assets/images/modeling-section.png)
+[![Сечение плиты в MiniCAD с выбранной осью X и видимой положительной стороной](/assets/images/modeling-section.webp)](/assets/images/modeling-section.webp)
 
 ## Разделить тело плоскостью {#split}
 

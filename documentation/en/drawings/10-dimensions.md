@@ -2,7 +2,7 @@
 
 Add dimensions to the source geometry and add technical annotations. The commands work with DXF points and edges, including arc segments of polylines.
 
-![A MiniCAD drawing with dimensions and annotations](/assets/images/drawing.png)
+![A MiniCAD drawing with dimensions and annotations](/assets/images/drawing.webp)
 
 ## Adding a Dimension {#dimension}
 
@@ -31,7 +31,7 @@ Enable numeric deviations and choose a format. For a manual tolerance, specify t
 
 The display of the tolerance grade and numeric deviations is configured separately. If numeric deviations are disabled, the selected tolerance field is preserved. Watch the precision of the representation so that a non-zero deviation does not look like zero.
 
-[![Dimension text dialog with diameter, H7 fit and text preview](/assets/images/dimensions_dialog.png)](/assets/images/dimensions_dialog.png)
+[![Dimension text dialog with diameter, H7 fit and text preview](/assets/images/dimensions_dialog.webp)](/assets/images/dimensions_dialog.webp)
 
 ## Annotations and Notes {#annotations}
 

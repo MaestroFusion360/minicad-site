@@ -29,19 +29,28 @@ The site is static. JavaScript only adds search, category filtering, and expand/
 
 ## Screenshots
 
-Add screenshots to `assets/images/` using the names below. WebP, PNG, JPG and JPEG are supported (in that priority order if several formats share a name). Any image dimensions are accepted; screenshots keep their original proportions without cropping. Clicking an image opens an in-page preview. Escape or the close icon closes the preview. Open original opens the full-size file. Without JavaScript the image opens directly.
+Add screenshots to `assets/images/` using the base names below. The generator uses the first file that exists with `.webp`, `.png`, `.jpg` or `.jpeg`. Any image dimensions are accepted; screenshots keep their original proportions without cropping. Clicking an image opens an in-page preview. Escape or the close icon closes the preview. Open original opens the full-size file. Without JavaScript the image opens directly.
 
-- `hero.png` — main application workspace
-- `cad.png` — 2D CAD
-- `drawing.png` — technical drawings
-- `solid.png` — 3D View
-- `milling.png` — milling toolpaths
-- `turning.png` — turning toolpaths
-- `cutting.png` — cutting
-- `cam.png` — tools / NC / playback
-- `cli.png` — command-line interface
+The screenshots are stored as lossless WebP. Convert a replacement without touching the build:
 
-If a file is missing, the generator uses a screenshot placeholder. Run `npm run build` after adding screenshots. If filenames or extensions change, update the corresponding links in `README.md` as well.
+```sh
+ffmpeg -i cad.png -c:v libwebp -lossless 1 -compression_level 6 cad.webp
+rm cad.png
+```
+
+Lossless WebP keeps small UI text and thin lines pixel-identical, and it cuts the image payload by more than half: all 42 screenshots go from about 3.2 MB to 1.2 MB, and the nine landing images from about 1.5 MB to 0.6 MB. The Open Graph card uses `hero.webp` as well, so no PNG screenshots are kept; a scraper that does not render WebP shows no preview for shared links. The build reads the dimensions of both formats, so `width`/`height` and `og:image:*` stay correct.
+
+- `hero` — main application workspace
+- `cad` — 2D CAD
+- `drawing` — technical drawings
+- `solid` — 3D View
+- `milling` — milling toolpaths
+- `turning` — turning toolpaths
+- `cutting` — cutting
+- `cam` — tools / NC / playback
+- `cli` — command-line interface
+
+If a file is missing, the generator uses a screenshot placeholder. Run `npm run build` after adding screenshots. If filenames or extensions change, update the corresponding links in `README.md` and in `documentation/` as well.
 
 ## Publishing
 
@@ -81,12 +90,12 @@ The site is a GitHub Pages project page, so every public URL lives under `/minic
 
 Russian articles are in `documentation/ru/`. Use the application reference and current interface to verify menu paths, parameters, results and limitations. Keep shared screenshots in `assets/images/` in English. Use localized alternative text in each manual. The site build uses the Markdown and screenshots stored in this repository.
 
-1. Add an article under its section directory, such as `documentation/ru/cad/45-example.md`. Its first line is a single `# Title`. Use `##` and lower headings in the body.
-2. Keep the ASCII section and article IDs stable. The article above is published at `docs/ru/cad/example/`. Changing the numeric prefix changes article order. The section order and optional featured articles come from `documentation/ru/navigation.json`.
+1. Add the article to both manuals under the same section directory, such as `documentation/ru/cad/45-example.md` and `documentation/en/cad/45-example.md`. Its first line is a single `# Title`. Use `##` and lower headings in the body.
+2. Keep the ASCII section and article IDs stable. The article above is published at `docs/ru/cad/example/`. Changing the numeric prefix changes article order. The section order and optional featured articles come from `documentation/<language>/navigation.json`.
 3. Use `[link](doc:cad/example#procedure)` for cross-references and `## Heading {#procedure}` when the fragment must stay stable. Use `/assets/images/example.png` for images and include alternative text. GitHub-style blockquotes such as `> [!WARNING]` render as callouts. Tables and fenced code use Markdown.
 4. Run `npm run build` and `npm run check`. Include the regenerated `docs/` pages and search indexes in the same commit as the Markdown. The build removes obsolete generated pages, and CI checks that the committed outputs match.
 
-English has a reserved page at `docs/en/`. To publish English later, add `documentation/en/index.md`, `documentation/en/navigation.json` and English articles with the same IDs wherever a translation exists. Each language has its own order and index. An English article can be added independently, and the language switch opens the corresponding article when available. The landing page prefers its own language and labels the Russian fallback.
+English articles are in `documentation/en/`. Both manuals are published together, and the build fails unless they contain the same articles with the same stable anchors: an English article cannot be added on its own, and every `{#anchor}` fragment must match its Russian counterpart. Ordering, section titles and the featured list come from each language's `navigation.json`, so those may differ. The language switch opens the same article in the other language.
 
 ## Project files
 

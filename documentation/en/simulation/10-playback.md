@@ -8,9 +8,9 @@ Use static views to check coordinates, playback to watch tool motion and milling
 2. Check the contour in XY, and the axial levels and transitions in XZ or YZ. The static view shows the path of the tool center.
 3. Run **Play**. For turning, check the position and orientation of the insert. If operations are outdated, MiniCAD offers to recalculate them before continuing.
 
-![Milling toolpath playback with the tool and a 3D model](/assets/images/cam.png)
+![Milling toolpath playback with the tool and a 3D model](/assets/images/cam.webp)
 
-![Turning playback with tool geometry](/assets/images/turning_sim.png)
+![Turning playback with tool geometry](/assets/images/turning_sim.webp)
 
 ## Showing the Stock {#remaining}
 

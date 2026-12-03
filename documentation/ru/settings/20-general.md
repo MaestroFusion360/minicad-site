@@ -2,7 +2,7 @@
 
 Во вкладке **Основные** задаются язык интерфейса, размер значков и исходные параметры ввода. Во вкладке **Горячие клавиши** можно поменять способ вызова существующих команд.
 
-[![Вкладка General с полями языка, размера значков, единиц и шрифта](/assets/images/docs-options-general.png)](/assets/images/docs-options-general.png)
+[![Вкладка General с полями языка, размера значков, единиц и шрифта](/assets/images/docs-options-general.webp)](/assets/images/docs-options-general.webp)
 
 ## Поля вкладки «Основные» {#general}
 

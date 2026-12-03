@@ -16,14 +16,14 @@
   <meta property="og:description" content="В 3D View выделите объект и выберите операцию в панели 3D-объекты (3D Objects). Команда Положение (Position) перемещает базовую точку в заданные координаты. Поворот,…">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/ru/modeling/transforms/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="930">
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Перемещение и преобразования 3D-тел · MiniCAD">
   <meta name="twitter:description" content="В 3D View выделите объект и выберите операцию в панели 3D-объекты (3D Objects). Команда Положение (Position) перемещает базовую точку в заданные координаты. Поворот,…">
-  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
   <script src="../../../../docs.js"></script>
@@ -140,11 +140,11 @@
 <li>Откройте <strong>Преобразование</strong>, выберите <strong>Повернуть</strong>, задайте ось Z и угол <code>45°</code>, затем нажмите <strong>Применить</strong>.</li>
 <li>Проверьте, что центр остаётся в <code>(25, 25, 25)</code>. Длина каждого ребра остаётся <code>50 мм</code>, но куб поворачивается в плоскости XY. Габаритный параллелепипед, выровненный по мировым осям, становится шире по X и Y; длины рёбер куба при этом не меняются.</li>
 </ol>
-<p><a href="../../../../assets/images/modeling-box-rotate.png"><img src="../../../../assets/images/modeling-box-rotate.png" alt="Куб со стороной 50 мм, повёрнутый на 45° вокруг оси Z через его центр" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-box-rotate.webp"><img src="../../../../assets/images/modeling-box-rotate.webp" alt="Куб со стороной 50 мм, повёрнутый на 45° вокруг оси Z через его центр" loading="lazy" decoding="async" /></a></p>
 <p>Поворот обычного куба на <code>90°</code> вокруг центра может выглядеть незаметным из-за симметрии тела. Для наглядной проверки используйте <code>45°</code> или добавьте несимметричный элемент.</p>
 <p><strong>Пример: уменьшить куб до 25 мм</strong></p>
 <p>Снова начните с исходного куба со стороной <code>50 мм</code>. Выберите <strong>Центр</strong> как базовую точку, затем <strong>Преобразование → Масштаб (Transform → Scale)</strong>, введите <code>0,5</code> и примените. Каждое ребро станет <code>25 мм</code>, а центр останется в <code>(25, 25, 25)</code>. Мировые границы по каждой оси составят <code>12,5–37,5 мм</code>. При масштабировании относительно минимального угла этот угол остался бы неподвижным, а границы составили бы <code>0–25 мм</code>.</p>
-<p><a href="../../../../assets/images/modeling-box-scale.png"><img src="../../../../assets/images/modeling-box-scale.png" alt="Операция Scale с коэффициентом 0,5, применённая к кубу со стороной 50 мм относительно его центра" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-box-scale.webp"><img src="../../../../assets/images/modeling-box-scale.webp" alt="Операция Scale с коэффициентом 0,5, применённая к кубу со стороной 50 мм относительно его центра" loading="lazy" decoding="async" /></a></p>
 <p><strong>Пример: отразить относительно мировой плоскости</strong></p>
 <p>Для исходного куба выберите <strong>Произвольную</strong> базовую точку <code>(0, 0, 0)</code> и примените её. В <strong>Преобразование → Отразить (Transform → Mirror)</strong> выберите нормаль плоскости X и примените. Тело отразится относительно плоскости YZ: диапазон X изменится с <code>0–50 мм</code> на <code>−50–0 мм</code>, а Y и Z останутся прежними.</p>
 <p>Плоскость проходит через выбранную базовую точку, которая не обязательно совпадает с мировым началом координат. Отражение обычного куба относительно плоскости через его центр может не изменить видимую форму. Выберите базовую точку вне центра или тело с несимметричным элементом, чтобы увидеть результат отражения.</p>

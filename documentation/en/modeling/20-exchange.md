@@ -23,7 +23,7 @@ Select a closed planar profile in CAD and use **File → Export STEP/STL**. For 
 4. Select the required views or sections and click **OK**. At least one checkbox must be selected. **Top**, **Front** and **Right** are checked by default; clear any you do not need.
 5. MiniCAD switches to CAD and adds the geometry on separate layers. Before editing, choose which layers to display as described below.
 
-[![Views to CAD dialog with Top, Front and Right selected and the available section options](/assets/images/to_cad_dialog.png)](/assets/images/to_cad_dialog.png)
+[![Views to CAD dialog with Top, Front and Right selected and the available section options](/assets/images/to_cad_dialog.webp)](/assets/images/to_cad_dialog.webp)
 
 Standard views contain visible edges and silhouette outlines; hidden edges are omitted. A side projection therefore may not show an internal bore. Use a longitudinal section when you need the inside profile.
 
@@ -59,7 +59,7 @@ The drawing keeps the model's physical dimensions, but this independent centerin
 4. Use **View → Fit drawing** if you need to fit the remaining visible geometry on screen.
 5. To draw new objects, use a visible, unlocked working layer. The **Status** checkbox makes a layer current for new objects. It is separate from **Show**: selecting a row or making a layer current does not hide the other layers. **Lock** prevents editing; it does not hide the layer.
 
-[![CAD after transfer with projection layers and their Show checkboxes in the Layers panel](/assets/images/to_cad_dialog2.png)](/assets/images/to_cad_dialog2.png)
+[![CAD after transfer with projection layers and their Show checkboxes in the Layers panel](/assets/images/to_cad_dialog2.webp)](/assets/images/to_cad_dialog2.webp)
 
 Before selecting a CAM profile, clear the previous selection and select only the required connected geometry. A visible projection can contain several separate loops or both sides of a part; a view layer is not automatically a ready-to-machine profile. Keep annotations and reference views separate from the working contour. See [layer controls](doc:cad/objects#layers) and the [bushing example for turning](doc:turning/setup#step-example).
 

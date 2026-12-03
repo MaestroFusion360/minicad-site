@@ -2,7 +2,7 @@
 
 The strategy determines how the tool motion is derived from DXF geometry. First decide where the tool should pass and what material must be left.
 
-![Pocket milling toolpaths in MiniCAD](/assets/images/pocket-cam.png)
+![Pocket milling toolpaths in MiniCAD](/assets/images/pocket-cam.webp)
 
 ## Choosing an Operation {#strategies}
 

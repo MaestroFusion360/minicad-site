@@ -36,7 +36,7 @@ In **Setup**, click **Edit** beside **Postprocessor** to open the **Postprocesso
 
 The right-hand pane previews the NC program and updates when the settings change. Generate CAM operations first so that the preview has toolpaths to export. Compare the output before and after changing a setting, such as decimal places or block numbering.
 
-[![Postprocessor Editor with output formatting settings and an NC program preview](/assets/images/postprocessor_editor.png)](/assets/images/postprocessor_editor.png)
+[![Postprocessor Editor with output formatting settings and an NC program preview](/assets/images/postprocessor_editor.webp)](/assets/images/postprocessor_editor.webp)
 
 Use **Restore defaults** to reset the selected profile. **Import JSON** and **Export JSON** let you transfer formatting profiles. Click **Save** in the editor, then **Apply** in Setup to accept the changes. The preview does not write an NC file; export the program separately through the CAM panel.
 

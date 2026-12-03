@@ -16,14 +16,14 @@
   <meta property="og:description" content="The Setup links stock, the work coordinate system, the program number and the postprocessor to the operations. Start with it if you plan to simulate the remaining…">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/en/milling/setup/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="930">
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Milling Setup · MiniCAD">
   <meta name="twitter:description" content="The Setup links stock, the work coordinate system, the program number and the postprocessor to the operations. Start with it if you plan to simulate the remaining…">
-  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
   <script src="../../../../docs.js"></script>
@@ -71,7 +71,7 @@
       </header>
       <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#stock">Defining Stock</a></li><li class="docs-toc-level-3"><a href="#stock-on-canvas">XY Bounds on the Drawing</a></li><li class="docs-toc-level-2"><a href="#wcs">Work Origin and G54–G59</a></li><li class="docs-toc-level-2"><a href="#tools">Tool and Order</a></li></ul></details></nav>
       <div class="docs-content"><p>The Setup links stock, the work coordinate system, the program number and the postprocessor to the operations. Start with it if you plan to simulate the remaining stock or send jobs to a simulator.</p>
-<p><img src="../../../../assets/images/contour-mill.png" alt="Contour milling in the MiniCAD CAM workspace" loading="lazy" decoding="async" /></p>
+<p><img src="../../../../assets/images/contour-mill.webp" alt="Contour milling in the MiniCAD CAM workspace" loading="lazy" decoding="async" /></p>
 <h2 id="stock">Defining Stock</h2>
 <ol>
 <li>Switch to CAM, click <strong>Setup</strong> in the operations panel and choose <strong>Milling</strong>.</li>
@@ -84,7 +84,7 @@
 <li>MiniCAD returns the setup window and fills <code>Xmin</code>, <code>Xmax</code>, <code>Ymin</code> and <code>Ymax</code> with coordinates from the world coordinate system. Enter <code>Zmin</code> and <code>Zmax</code> separately.</li>
 <li>Check the bounds, the work coordinate system and the NC type. Click <strong>Apply</strong>.</li>
 </ol>
-<p><a href="../../../../assets/images/setup.png"><img src="../../../../assets/images/setup.png" alt="The MiniCAD Setup window with X/Y/Z stock bounds and the Select on canvas button" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/setup.webp"><img src="../../../../assets/images/setup.webp" alt="The MiniCAD Setup window with X/Y/Z stock bounds and the Select on canvas button" loading="lazy" decoding="async" /></a></p>
 <p>For example, two clicks at <code>(0, 0)</code> and <code>(100, 60)</code> define <code>100 × 60 mm</code> stock. For a <code>10 mm</code> thick plate with zero on the top surface, set <code>Zmin = −10</code> and <code>Zmax = 0</code>.</p>
 <p><code>Esc</code> or a right click returns to Setup with the previous bounds. Set machining dimensions and safe distances in the operation parameters.</p>
 <h2 id="wcs">Work Origin and G54–G59</h2>

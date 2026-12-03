@@ -45,7 +45,7 @@ In the **Transform** operation, choose an action, specify its parameters and cli
 2. Open **Transform**, choose **Rotate**, set axis Z and angle `45°`, then click **Apply**.
 3. Check that the center remains `(25, 25, 25)`. The side lengths remain `50 mm`, but the cube is turned in the XY plane. A world-aligned bounding box becomes wider in X and Y; that is not a change to the cube's edge lengths.
 
-[![A 50 mm cube rotated 45° about the Z axis through its center](/assets/images/modeling-box-rotate.png)](/assets/images/modeling-box-rotate.png)
+[![A 50 mm cube rotated 45° about the Z axis through its center](/assets/images/modeling-box-rotate.webp)](/assets/images/modeling-box-rotate.webp)
 
 A `90°` rotation of a plain cube about its center can look unchanged because the body is symmetric. Use `45°`, or add an asymmetric feature, when checking the effect visually.
 
@@ -53,7 +53,7 @@ A `90°` rotation of a plain cube about its center can look unchanged because th
 
 Start with the original `50 mm` cube again. Choose **Center** as the base point, then **Transform → Scale**, enter `0.5` and apply. Each edge becomes `25 mm`, while the center stays at `(25, 25, 25)`. The resulting world bounds are `12.5–37.5 mm` on every axis. Scaling about the minimum corner instead would keep that corner fixed and give bounds `0–25 mm`.
 
-[![The Scale operation with factor 0.5 applied to the 50 mm cube about its center](/assets/images/modeling-box-scale.png)](/assets/images/modeling-box-scale.png)
+[![The Scale operation with factor 0.5 applied to the 50 mm cube about its center](/assets/images/modeling-box-scale.webp)](/assets/images/modeling-box-scale.webp)
 
 **Example: mirror about a world plane**
 

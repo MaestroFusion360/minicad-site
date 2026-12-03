@@ -12,7 +12,7 @@ Tables and requirement blocks are stored as editable drawing elements. They can 
 
 Row and column header sizes are minimums. The table expands to fit the text. Change a minimum by dragging the header boundary or by double-clicking and entering a number.
 
-[![Create table dialog with three rows, five columns and cell size settings](/assets/images/table_dialog.png)](/assets/images/table_dialog.png)
+[![Create table dialog with three rows, five columns and cell size settings](/assets/images/table_dialog.webp)](/assets/images/table_dialog.webp)
 
 ## CSV and TSV Exchange {#csv}
 

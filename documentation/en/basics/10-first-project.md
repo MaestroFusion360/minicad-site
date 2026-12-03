@@ -9,7 +9,7 @@ Create a rectangular blank in millimetres, check its dimensions and save the dra
 3. Open **View → Measure**. In distance mode, pick the ends of one horizontal side. Check the result `100 mm`.
 4. Save the file as `plate.dxf`. To exchange it with another editor, open the saved file and check the layers and overall dimensions.
 
-![Measuring the width of a rectangular blank in MiniCAD; the result is 100 mm](/assets/images/plate-example.png)
+![Measuring the width of a rectangular blank in MiniCAD; the result is 100 mm](/assets/images/plate-example.webp)
 
 ## What to Do with the Contour {#next}
 

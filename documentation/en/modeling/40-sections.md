@@ -21,7 +21,7 @@ Choose an axis and enter the plane coordinate in the world coordinate system. Fo
 
 The mode clips the displayed mesh while preserving the source body. After moving or transforming the object, set the section for its new position.
 
-[![A plate section in MiniCAD with the X axis selected and the positive side visible](/assets/images/modeling-section.png)](/assets/images/modeling-section.png)
+[![A plate section in MiniCAD with the X axis selected and the positive side visible](/assets/images/modeling-section.webp)](/assets/images/modeling-section.webp)
 
 ## Splitting a Body with a Plane {#split}
 

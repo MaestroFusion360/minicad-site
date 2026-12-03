@@ -16,14 +16,14 @@
   <meta property="og:description" content="In 3D View, select an object and choose an operation in the 3D Objects panel. The Position command moves the base point to the specified coordinates. Rotation,…">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/en/modeling/transforms/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="930">
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Moving and Transforming 3D Bodies · MiniCAD">
   <meta name="twitter:description" content="In 3D View, select an object and choose an operation in the 3D Objects panel. The Position command moves the base point to the specified coordinates. Rotation,…">
-  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
   <script src="../../../../docs.js"></script>
@@ -140,11 +140,11 @@
 <li>Open <strong>Transform</strong>, choose <strong>Rotate</strong>, set axis Z and angle <code>45°</code>, then click <strong>Apply</strong>.</li>
 <li>Check that the center remains <code>(25, 25, 25)</code>. The side lengths remain <code>50 mm</code>, but the cube is turned in the XY plane. A world-aligned bounding box becomes wider in X and Y; that is not a change to the cube's edge lengths.</li>
 </ol>
-<p><a href="../../../../assets/images/modeling-box-rotate.png"><img src="../../../../assets/images/modeling-box-rotate.png" alt="A 50 mm cube rotated 45° about the Z axis through its center" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-box-rotate.webp"><img src="../../../../assets/images/modeling-box-rotate.webp" alt="A 50 mm cube rotated 45° about the Z axis through its center" loading="lazy" decoding="async" /></a></p>
 <p>A <code>90°</code> rotation of a plain cube about its center can look unchanged because the body is symmetric. Use <code>45°</code>, or add an asymmetric feature, when checking the effect visually.</p>
 <p><strong>Example: scale the cube to 25 mm</strong></p>
 <p>Start with the original <code>50 mm</code> cube again. Choose <strong>Center</strong> as the base point, then <strong>Transform → Scale</strong>, enter <code>0.5</code> and apply. Each edge becomes <code>25 mm</code>, while the center stays at <code>(25, 25, 25)</code>. The resulting world bounds are <code>12.5–37.5 mm</code> on every axis. Scaling about the minimum corner instead would keep that corner fixed and give bounds <code>0–25 mm</code>.</p>
-<p><a href="../../../../assets/images/modeling-box-scale.png"><img src="../../../../assets/images/modeling-box-scale.png" alt="The Scale operation with factor 0.5 applied to the 50 mm cube about its center" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/modeling-box-scale.webp"><img src="../../../../assets/images/modeling-box-scale.webp" alt="The Scale operation with factor 0.5 applied to the 50 mm cube about its center" loading="lazy" decoding="async" /></a></p>
 <p><strong>Example: mirror about a world plane</strong></p>
 <p>For the original cube, choose <strong>Custom</strong> base point <code>(0, 0, 0)</code> and apply the point. In <strong>Transform → Mirror</strong>, select plane normal X and apply. This reflects the body across the YZ plane: X changes from <code>0–50 mm</code> to <code>−50–0 mm</code>; Y and Z stay unchanged.</p>
 <p>The plane passes through the selected base point, not necessarily through the world origin. Mirroring a plain cube about a plane through its center may leave the visible shape unchanged. Use an off-center base point or a body with an asymmetric feature to see which side was reflected.</p>

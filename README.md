@@ -14,7 +14,7 @@ PyQt6, ezdxf, OpenCascade (OCP) and Cavalier Contours.
 [![MiniCAD Website Checks](https://github.com/MaestroFusion360/minicad-site/actions/workflows/ci.yml/badge.svg)](https://github.com/MaestroFusion360/minicad-site/actions/workflows/ci.yml)
 
 <p align="center">
-  <a href="assets/images/hero.png"><img src="assets/images/hero.png" alt="MiniCAD main workspace"></a>
+  <a href="assets/images/hero.webp"><img src="assets/images/hero.webp" alt="MiniCAD main workspace"></a>
 </p>
 
 <details>
@@ -23,51 +23,51 @@ PyQt6, ezdxf, OpenCascade (OCP) and Cavalier Contours.
   <table>
     <tr>
       <td align="center" width="50%">
-        <a href="assets/images/cad.png"><img src="assets/images/cad.png" width="400" alt="2D CAD"></a><br>
+        <a href="assets/images/cad.webp"><img src="assets/images/cad.webp" width="400" alt="2D CAD"></a><br>
         2D CAD
       </td>
       <td align="center" width="50%">
-        <a href="assets/images/drawing.png"><img src="assets/images/drawing.png" width="400" alt="Technical drawings"></a><br>
+        <a href="assets/images/drawing.webp"><img src="assets/images/drawing.webp" width="400" alt="Technical drawings"></a><br>
         Technical drawings
       </td>
     </tr>
     <tr>
       <td align="center" width="50%">
-        <a href="assets/images/solid.png"><img src="assets/images/solid.png" width="400" alt="3D View"></a><br>
+        <a href="assets/images/solid.webp"><img src="assets/images/solid.webp" width="400" alt="3D View"></a><br>
         3D View
       </td>
       <td align="center" width="50%">
-        <a href="assets/images/cam.png"><img src="assets/images/cam.png" width="400" alt="CAM tools, NC and playback"></a><br>
+        <a href="assets/images/cam.webp"><img src="assets/images/cam.webp" width="400" alt="CAM tools, NC and playback"></a><br>
         CAM tools, NC and playback
       </td>
     </tr>
     <tr>
       <td align="center" width="50%">
-        <a href="assets/images/milling.png"><img src="assets/images/milling.png" width="400" alt="Milling CAM"></a><br>
+        <a href="assets/images/milling.webp"><img src="assets/images/milling.webp" width="400" alt="Milling CAM"></a><br>
         Milling CAM
       </td>
       <td align="center" width="50%">
-        <a href="assets/images/tool_library_turning.png"><img src="assets/images/tool_library_turning.png" width="400" alt="Turning tool library"></a><br>
+        <a href="assets/images/tool_library_turning.webp"><img src="assets/images/tool_library_turning.webp" width="400" alt="Turning tool library"></a><br>
         Turning tool library
       </td>
     </tr>
     <tr>
       <td align="center" width="50%">
-        <a href="assets/images/turning.png"><img src="assets/images/turning.png" width="400" alt="Turning CAM"></a><br>
+        <a href="assets/images/turning.webp"><img src="assets/images/turning.webp" width="400" alt="Turning CAM"></a><br>
         Turning CAM
       </td>
       <td align="center" width="50%">
-        <a href="assets/images/turning_sim.png"><img src="assets/images/turning_sim.png" width="400" alt="Turning simulation"></a><br>
+        <a href="assets/images/turning_sim.webp"><img src="assets/images/turning_sim.webp" width="400" alt="Turning simulation"></a><br>
         Turning simulation
       </td>
     </tr>
     <tr>
       <td align="center" width="50%">
-        <a href="assets/images/cutting.png"><img src="assets/images/cutting.png" width="400" alt="Cutting CAM"></a><br>
+        <a href="assets/images/cutting.webp"><img src="assets/images/cutting.webp" width="400" alt="Cutting CAM"></a><br>
         Cutting CAM
       </td>
       <td align="center" width="50%">
-        <a href="assets/images/cli.png"><img src="assets/images/cli.png" width="400" alt="Command-line interface"></a><br>
+        <a href="assets/images/cli.webp"><img src="assets/images/cli.webp" width="400" alt="Command-line interface"></a><br>
         Command-line interface
       </td>
     </tr>

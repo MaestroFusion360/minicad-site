@@ -2,7 +2,7 @@
 
 The **Annotations** tab sets default values for new dimensions, arrows and annotations. For an exception on a specific sheet, edit the individual element.
 
-[![The Annotations tab with dimension and tolerance parameters](/assets/images/docs-options-annotations.png)](/assets/images/docs-options-annotations.png)
+[![The Annotations tab with dimension and tolerance parameters](/assets/images/docs-options-annotations.webp)](/assets/images/docs-options-annotations.webp)
 
 ## Dimensions and Fits {#dimensions}
 

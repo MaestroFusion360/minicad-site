@@ -23,7 +23,7 @@ Create precise 3D bodies, cut holes, combine solids and repeat bodies or feature
 3. Use the XY base plane and leave all three **Offsets** at `0`. If another support is active, enable **Show planes** and select XY before creating the body.
 4. Click **Create**. The new box spans `0–50 mm` along X, Y and Z and appears as a body row in **Objects**.
 
-[![A 50 × 50 × 50 mm box with its dimensions and zero offsets in the Primitives panel](/assets/images/modeling-box-50.png)](/assets/images/modeling-box-50.png)
+[![A 50 × 50 × 50 mm box with its dimensions and zero offsets in the Primitives panel](/assets/images/modeling-box-50.webp)](/assets/images/modeling-box-50.webp)
 
 For another orientation, choose XZ or YZ, or select a planar face as the support. Offsets follow that support's coordinate frame; when using a face, its center is the local origin and its normal points outward. For primitives with a height, a negative height builds in the opposite direction to the support normal. Check the support and offsets before clicking **Create**.
 
@@ -49,7 +49,7 @@ The **Thread** list is a metric thread catalogue for choosing the tap-drill diam
 
 In the cube example, select its top face, enter Position X = `25` and Y = `25`, choose **M8 × 1.25** and **Through all**, then click **Apply**. The catalogue sets the drill diameter to `6.7 mm`. The result is a centered smooth-walled hole through the cube, ready for a later tapping operation.
 
-[![The Holes panel showing a metric thread catalogue selection and its read-only drill diameter](/assets/images/modeling-hole-catalog.png)](/assets/images/modeling-hole-catalog.png)
+[![The Holes panel showing a metric thread catalogue selection and its read-only drill diameter](/assets/images/modeling-hole-catalog.webp)](/assets/images/modeling-hole-catalog.webp)
 
 > [!IMPORTANT]
 > This creates the hole prepared for tapping. It does not model helical thread geometry or draw a conventional thread representation on the 3D body. The designation and drilling diameter do not make the hole a modeled thread. Drawing thread symbols are a separate [2D annotation command](doc:drawings/hardware#thread).
@@ -68,7 +68,7 @@ For a fillet or chamfer, select the body edges. The two-distance chamfer mode al
 2. Choose the XY plane, counts `3` and `2`, steps `70 mm` and `70 mm`, and grid angle `0°`.
 3. Apply the array. The result has six bodies, including the original: three along X and two along Y. Each step is the displacement between corresponding points on adjacent bodies, so the `50 mm` cubes have `20 mm` gaps.
 
-[![Six 50 mm cubes in a 3 × 2 rectangular body array with 70 mm steps](/assets/images/modeling-array-rectangular.png)](/assets/images/modeling-array-rectangular.png)
+[![Six 50 mm cubes in a 3 × 2 rectangular body array with 70 mm steps](/assets/images/modeling-array-rectangular.webp)](/assets/images/modeling-array-rectangular.webp)
 
 Both counts include the original position; the total number of placements is their product. The plane defines the two array directions. The grid angle rotates those directions within that plane without rotating the bodies themselves. To make a single row, set the second count to `1`.
 
@@ -78,7 +78,7 @@ Both counts include the original position; the total number of placements is the
 2. Select the box body row and choose **Circular array**. Set count `6`, total angle `360°`, axis Z and center `(0, 0, 0)`.
 3. Enable **Rotate copies** and apply. Six cubes, including the original, are placed at `60°` intervals around Z, with their orientations rotating around the array center.
 
-[![Six cubes arranged around the world Z axis in a full circular array](/assets/images/modeling-array-circular.png)](/assets/images/modeling-array-circular.png)
+[![Six cubes arranged around the world Z axis in a full circular array](/assets/images/modeling-array-circular.webp)](/assets/images/modeling-array-circular.webp)
 
 A full `360°` array does not add another copy at the endpoint. For a partial arc with more than one placement, the total angle spans the first and last positions: for example, count `3` and `180°` give `90°` intervals. With **Rotate copies** off, each body's orientation stays unchanged while its base point follows the circle. Move the source away from the array axis before creating the array so the copies do not overlap at the center.
 

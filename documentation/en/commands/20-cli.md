@@ -2,7 +2,7 @@
 
 The CLI runs drawing and CAM commands from input files and JSON recipes. It is suitable for repeatable checks, batch calculation and export without the graphical application.
 
-![A MiniCAD command-line session](/assets/images/cli.png)
+![A MiniCAD command-line session](/assets/images/cli.webp)
 
 ## Starting the CLI {#launch}
 

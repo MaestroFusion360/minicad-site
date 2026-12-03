@@ -2,7 +2,7 @@
 
 The CAD, CAM and 3D View modes work on the active document. When you switch between them, different commands, panels and views become available.
 
-![The main MiniCAD window with the work area, panels and tools](/assets/images/hero.png)
+![The main MiniCAD window with the work area, panels and tools](/assets/images/hero.webp)
 
 ## Landmarks in the Window {#panels}
 

@@ -2,7 +2,7 @@
 
 The Setup links stock, the work coordinate system, the program number and the postprocessor to the operations. Start with it if you plan to simulate the remaining stock or send jobs to a simulator.
 
-![Contour milling in the MiniCAD CAM workspace](/assets/images/contour-mill.png)
+![Contour milling in the MiniCAD CAM workspace](/assets/images/contour-mill.webp)
 
 ## Defining Stock {#stock}
 
@@ -16,7 +16,7 @@ The Setup links stock, the work coordinate system, the program number and the po
 3. MiniCAD returns the setup window and fills `Xmin`, `Xmax`, `Ymin` and `Ymax` with coordinates from the world coordinate system. Enter `Zmin` and `Zmax` separately.
 4. Check the bounds, the work coordinate system and the NC type. Click **Apply**.
 
-[![The MiniCAD Setup window with X/Y/Z stock bounds and the Select on canvas button](/assets/images/setup.png)](/assets/images/setup.png)
+[![The MiniCAD Setup window with X/Y/Z stock bounds and the Select on canvas button](/assets/images/setup.webp)](/assets/images/setup.webp)
 
 For example, two clicks at `(0, 0)` and `(100, 60)` define `100 × 60 mm` stock. For a `10 mm` thick plate with zero on the top surface, set `Zmin = −10` and `Zmax = 0`.
 

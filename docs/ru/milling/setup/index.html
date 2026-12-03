@@ -16,14 +16,14 @@
   <meta property="og:description" content="Наладка связывает заготовку, рабочую систему координат, номер программы и постпроцессор с операциями. Начните с неё, если планируете моделировать остаток материала…">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/ru/milling/setup/">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="930">
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Наладка фрезерной обработки · MiniCAD">
   <meta name="twitter:description" content="Наладка связывает заготовку, рабочую систему координат, номер программы и постпроцессор с операциями. Начните с неё, если планируете моделировать остаток материала…">
-  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.png">
+  <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
   <script src="../../../../docs.js"></script>
@@ -71,7 +71,7 @@
       </header>
       <nav class="docs-toc" aria-label="На этой странице"><details open><summary>На этой странице</summary><ul><li class="docs-toc-level-2"><a href="#stock">Задать заготовку</a></li><li class="docs-toc-level-3"><a href="#stock-on-canvas">Границы XY на чертеже</a></li><li class="docs-toc-level-2"><a href="#wcs">Рабочее начало и G54–G59</a></li><li class="docs-toc-level-2"><a href="#tools">Инструмент и порядок</a></li></ul></details></nav>
       <div class="docs-content"><p>Наладка связывает заготовку, рабочую систему координат, номер программы и постпроцессор с операциями. Начните с неё, если планируете моделировать остаток материала или передавать задачи в симулятор.</p>
-<p><img src="../../../../assets/images/contour-mill.png" alt="Контурное фрезерование в рабочем пространстве CAM MiniCAD" loading="lazy" decoding="async" /></p>
+<p><img src="../../../../assets/images/contour-mill.webp" alt="Контурное фрезерование в рабочем пространстве CAM MiniCAD" loading="lazy" decoding="async" /></p>
 <h2 id="stock">Задать заготовку</h2>
 <ol>
 <li>Перейдите в CAM, нажмите <strong>Наладка</strong> в панели операций и выберите <strong>Фрезерование</strong>.</li>
@@ -84,7 +84,7 @@
 <li>MiniCAD вернёт окно наладки и заполнит <code>Xmin</code>, <code>Xmax</code>, <code>Ymin</code> и <code>Ymax</code> координатами из мировой системы координат. Введите <code>Zmin</code> и <code>Zmax</code> отдельно.</li>
 <li>Проверьте границы, рабочую систему координат и тип УП. Нажмите <strong>Применить</strong>.</li>
 </ol>
-<p><a href="../../../../assets/images/setup.png"><img src="../../../../assets/images/setup.png" alt="Окно Setup MiniCAD с границами заготовки X/Y/Z и кнопкой Select on canvas" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/setup.webp"><img src="../../../../assets/images/setup.webp" alt="Окно Setup MiniCAD с границами заготовки X/Y/Z и кнопкой Select on canvas" loading="lazy" decoding="async" /></a></p>
 <p>Например, два щелчка в точках <code>(0, 0)</code> и <code>(100, 60)</code> зададут заготовку <code>100 × 60 мм</code>. Для плиты толщиной <code>10 мм</code> с нулём на верхней поверхности задайте <code>Zmin = −10</code> и <code>Zmax = 0</code>.</p>
 <p><code>Esc</code> или щелчок правой кнопкой возвращает в наладку с прежними границами. Размеры обработки и безопасные расстояния задайте в параметрах операции.</p>
 <h2 id="wcs">Рабочее начало и G54–G59</h2>

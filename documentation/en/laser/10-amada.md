@@ -2,7 +2,7 @@
 
 Cutting creates a single through pass along source DXF lines and arcs. It has a dedicated Setup and the AMADA Laser postprocessor.
 
-![Cutting geometry on a drawing in the CAM workspace](/assets/images/cutting.png)
+![Cutting geometry on a drawing in the CAM workspace](/assets/images/cutting.webp)
 
 ## Configuring Cutting {#setup}
 

@@ -2,7 +2,7 @@
 
 This tab sets paths to external programs and postprocessing parameters. The Setup, tool, depth and other operation parameters are stored in the project.
 
-[![The CAM tab with simulator paths, editor settings and NC export limits](/assets/images/docs-options-cam.png)](/assets/images/docs-options-cam.png)
+[![The CAM tab with simulator paths, editor settings and NC export limits](/assets/images/docs-options-cam.webp)](/assets/images/docs-options-cam.webp)
 
 ## Simulator and Stock File {#simulator}
 

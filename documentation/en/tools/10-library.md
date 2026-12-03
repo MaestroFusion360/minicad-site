@@ -6,13 +6,13 @@ The library stores milling and turning tools for reuse across projects. To open 
 
 On the **Milling** tab, select a tool by type, diameter and working length. When creating an entry, specify the geometry for the selected type and the spindle direction. In the project table, check the T number and the H length and D radius compensation registers if the postprocessor uses them.
 
-[![The Milling tab of the tool library with a preview of a 10 mm end mill](/assets/images/tool_library_milling.png)](/assets/images/tool_library_milling.png)
+[![The Milling tab of the tool library with a preview of a 10 mm end mill](/assets/images/tool_library_milling.webp)](/assets/images/tool_library_milling.webp)
 
 ## Turning Tools {#turning}
 
 On the **Turning** tab, specify the insert type, nose radius, orientation and application: **OD** for external or **ID** for internal machining. For a grooving insert, specify the width and the position of the reference edge. For an axial drill, specify the diameter and length. The red cross in the preview shows the trace point.
 
-[![The Turning tab of the tool library with a preview of an 80° rhombic insert](/assets/images/tool_library_turning.png)](/assets/images/tool_library_turning.png)
+[![The Turning tab of the tool library with a preview of an 80° rhombic insert](/assets/images/tool_library_turning.webp)](/assets/images/tool_library_turning.webp)
 
 ## Adding a Tool to a Project {#project}
 

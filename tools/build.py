@@ -20,8 +20,8 @@ try:
         absolute,
         build_documentation,
         head_meta,
+        image_size,
         page_url,
-        png_size,
         read_manuals,
         social_image,
         sync_documentation,
@@ -108,7 +108,7 @@ def screenshot(name: str, caption: str, *, hero: bool = False) -> str:
     )
     if path is not None:
         width, height = 1280, 800
-        size = png_size(path) if path.suffix.lower() == ".png" else None
+        size = image_size(path)
         if size is not None:
             width, height = size
         return (
@@ -318,7 +318,7 @@ def build(source: str, language: str, docs_language: str) -> str:
 </footer>
     <dialog
       id="image-viewer"
-      aria-label="Image or video preview"
+      aria-label="Image preview"
       aria-describedby="viewer-caption"
     >
       <div class="viewer-toolbar">
