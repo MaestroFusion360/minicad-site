@@ -36,7 +36,7 @@
         </div>
     </div>
 
-      <nav class="languages" aria-label="Documentation language"><a href="../../../ru/commands/cli/" lang="ru" hreflang="ru" aria-label="Русский" data-docs-article="true">RU</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" data-docs-article="true">EN</a></nav>
+      <nav class="languages" aria-label="Documentation language"><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" data-docs-article="true">EN</a><a href="../../../ru/commands/cli/" lang="ru" hreflang="ru" aria-label="Русский" data-docs-article="true">RU</a></nav>
     </div>
   </header>
   <div class="docs-layout">
@@ -101,7 +101,9 @@ minicad render $env:MINICAD_FILE --output plate.svg
 </table></div>
 <p>For the exact parameter list, open the subcommand help, for example <code>minicad cam postprocess --help</code>.</p>
 <h2 id="reports">Reproducible Checks</h2>
-<p>Numbers in recipes are specified in millimetres and angles in degrees. For a DXF without units, the <code>--units 4</code> parameter specifies millimetres. For automation, use <code>--json</code> and check the exit code: <code>0</code> for success, <code>1</code> for a processing error and <code>2</code> for an argument error. An output file is usually replaced only with an explicit <code>--overwrite</code>. Save intermediate results to separate paths.</p>
+<p>Numbers in recipes are specified in millimetres and angles in degrees. For a DXF without units, the <code>--units 4</code> parameter specifies millimetres.</p>
+<p>For automation, use <code>--json</code> and check the exit code: <code>0</code> for success, <code>1</code> for a processing error and <code>2</code> for an argument error.</p>
+<p>An output file is usually replaced only with an explicit <code>--overwrite</code>. Save intermediate results to separate paths.</p>
 </div>
       <nav class="docs-pagination" aria-label="Sections"><a class="docs-previous" href="../desktop/"><span>Previous article</span><strong>Menu Command Reference</strong></a><a class="docs-next" href="../../shortcuts/keyboard/"><span>Next article</span><strong>Keyboard Shortcuts and Mouse</strong></a></nav>
     </main>

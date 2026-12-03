@@ -36,7 +36,7 @@
         </div>
     </div>
 
-      <nav class="languages" aria-label="Язык справки"><a href="./" lang="ru" hreflang="ru" aria-label="Русский" aria-current="page" data-docs-article="true">RU</a><a href="../../../en/commands/cli/" lang="en" hreflang="en" aria-label="English" data-docs-article="true">EN</a></nav>
+      <nav class="languages" aria-label="Язык справки"><a href="../../../en/commands/cli/" lang="en" hreflang="en" aria-label="English" data-docs-article="true">EN</a><a href="./" lang="ru" hreflang="ru" aria-label="Русский" aria-current="page" data-docs-article="true">RU</a></nav>
     </div>
   </header>
   <div class="docs-layout">
@@ -101,7 +101,9 @@ minicad render $env:MINICAD_FILE --output plate.svg
 </table></div>
 <p>Для точного списка параметров откройте справку подкоманды, например <code>minicad cam postprocess --help</code>.</p>
 <h2 id="reports">Воспроизводимые проверки</h2>
-<p>Числа в рецептах задаются в миллиметрах, углы — в градусах. Для DXF без единиц параметр <code>--units 4</code> указывает миллиметры. Для автоматизации используйте <code>--json</code> и проверяйте код выхода <code>0</code> для успеха, <code>1</code> для ошибки обработки и <code>2</code> для ошибки аргументов. Выходной файл обычно заменяется только при явном <code>--overwrite</code>. Сохраняйте промежуточные результаты по отдельным путям.</p>
+<p>Числа в рецептах задаются в миллиметрах, углы — в градусах. Для DXF без единиц параметр <code>--units 4</code> указывает миллиметры.</p>
+<p>Для автоматизации используйте <code>--json</code> и проверяйте код выхода: <code>0</code> для успеха, <code>1</code> для ошибки обработки и <code>2</code> для ошибки аргументов.</p>
+<p>Выходной файл обычно заменяется только при явном <code>--overwrite</code>. Сохраняйте промежуточные результаты по отдельным путям.</p>
 </div>
       <nav class="docs-pagination" aria-label="Разделы"><a class="docs-previous" href="../desktop/"><span>Предыдущая статья</span><strong>Справочник команд меню</strong></a><a class="docs-next" href="../../shortcuts/keyboard/"><span>Следующая статья</span><strong>Горячие клавиши и мышь</strong></a></nav>
     </main>

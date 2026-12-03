@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Create precise 3D bodies on a standard plane or a planar face. The operations are available in the 3D Objects panel.">
+  <meta name="description" content="Create precise 3D bodies, cut holes, combine solids and repeat bodies or features. Switch to 3D View and use the operation selector in the 3D Objects panel. The…">
   <title>Primitives, Holes and B-Rep Operations · MiniCAD</title>
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
   <script src="../../../../docs.js"></script>
@@ -36,7 +36,7 @@
         </div>
     </div>
 
-      <nav class="languages" aria-label="Documentation language"><a href="../../../ru/modeling/solids/" lang="ru" hreflang="ru" aria-label="Русский" data-docs-article="true">RU</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" data-docs-article="true">EN</a></nav>
+      <nav class="languages" aria-label="Documentation language"><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" data-docs-article="true">EN</a><a href="../../../ru/modeling/solids/" lang="ru" hreflang="ru" aria-label="Русский" data-docs-article="true">RU</a></nav>
     </div>
   </header>
   <div class="docs-layout">
@@ -51,28 +51,103 @@
         
       </header>
       <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#primitives">Creating a Primitive</a></li><li class="docs-toc-level-2"><a href="#holes">Making a Hole</a></li><li class="docs-toc-level-2"><a href="#operations">Editing and Checking a Body</a></li></ul></details></nav>
-      <div class="docs-content"><p>Create precise 3D bodies on a standard plane or a planar face. The operations are available in the <strong>3D Objects</strong> panel.</p>
-<p><img src="../../../../assets/images/solid.png" alt="The 3D Objects panel and a solid model view" loading="lazy" decoding="async" /></p>
+      <div class="docs-content"><p>Create precise 3D bodies, cut holes, combine solids and repeat bodies or features. Switch to <strong>3D View</strong> and use the operation selector in the <strong>3D Objects</strong> panel. The examples below start with a <code>50 × 50 × 50 mm</code> box.</p>
 <h2 id="primitives">Creating a Primitive</h2>
+<p><strong>Available shapes</strong></p>
+<div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>Dimensions and options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Box</strong></td>
+<td>Width, length and height.</td>
+</tr>
+<tr>
+<td><strong>Cylinder</strong></td>
+<td>Radius and height.</td>
+</tr>
+<tr>
+<td><strong>Sphere</strong></td>
+<td>Radius.</td>
+</tr>
+<tr>
+<td><strong>Cone</strong></td>
+<td>Bottom radius, top radius and height.</td>
+</tr>
+<tr>
+<td><strong>Torus</strong></td>
+<td>Major radius and minor radius.</td>
+</tr>
+<tr>
+<td><strong>Prism</strong></td>
+<td>Radius and height; triangular, hexagonal or polygonal profile with a specified number of sides.</td>
+</tr>
+<tr>
+<td><strong>Pyramid</strong></td>
+<td>Number of sides, radius, top radius and height.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Example: create a 50 mm cube</strong></p>
 <ol>
-<li>In the <strong>3D Objects</strong> panel, choose <strong>Primitives</strong>.</li>
-<li>Specify the body type and dimensions. For a box, set width, length and height.</li>
-<li>Choose the XY, XZ or YZ support, or a planar face. X/Y/Z offsets are entered in the support frame. When a face is selected, its center is the local origin.</li>
-<li>Click <strong>Create</strong>. For example, on XY you can create a <code>100 × 60 × 10 mm</code> plate. For bodies with height, the sign sets the direction relative to the support normal.</li>
+<li>Start a new document, switch to <strong>3D View</strong> and choose <strong>Primitives → Box</strong> in the <strong>3D Objects</strong> panel.</li>
+<li>Set <strong>Width</strong>, <strong>Length</strong> and <strong>Height</strong> to <code>50 mm</code>.</li>
+<li>Use the XY base plane and leave all three <strong>Offsets</strong> at <code>0</code>. If another support is active, enable <strong>Show planes</strong> and select XY before creating the body.</li>
+<li>Click <strong>Create</strong>. The new box spans <code>0–50 mm</code> along X, Y and Z and appears as a body row in <strong>Objects</strong>.</li>
 </ol>
+<p><a href="../../../../assets/images/modeling-box-50.png"><img src="../../../../assets/images/modeling-box-50.png" alt="A 50 × 50 × 50 mm box with its dimensions and zero offsets in the Primitives panel" loading="lazy" decoding="async" /></a></p>
+<p>For another orientation, choose XZ or YZ, or select a planar face as the support. Offsets follow that support's coordinate frame; when using a face, its center is the local origin and its normal points outward. For primitives with a height, a negative height builds in the opposite direction to the support normal. Check the support and offsets before clicking <strong>Create</strong>.</p>
 <p>Each primitive becomes an independent body. Union, subtraction and intersection are performed by a separate boolean command that selects a base body and a tool body.</p>
 <h2 id="holes">Making a Hole</h2>
-<p>In the <strong>Holes</strong> operation, select one planar face of the plate. Specify the center coordinates relative to the face, the diameter and the depth mode. A plain hole, an entry chamfer, a counterbore and a countersink are available. For example, specify a diameter of <code>6 mm</code>, the face center and the <strong>Through</strong> mode.</p>
+<p><strong>Plain and stepped holes</strong></p>
+<ol>
+<li>Select the box and choose <strong>Holes</strong>. Use <strong>Select</strong> beside <strong>Face</strong> to choose one planar face.</li>
+<li>Enter the hole center in <strong>Position</strong>. These coordinates follow the selected face's X/Y axes, measured from the scene origin projected onto that face. They are not automatically measured from the face center; check the preview before applying the cut.</li>
+<li>Choose <strong>Plain</strong>, <strong>Entry chamfer</strong>, <strong>Counterbore</strong> or <strong>Countersink</strong>. Set the diameter and the additional entry or head dimensions shown for that type.</li>
+<li>Choose <strong>Blind</strong> and enter a depth, or choose <strong>Through all</strong>. For a blind hole, also choose the drill point or enter a custom drill angle. Click <strong>Apply</strong>.</li>
+</ol>
+<p>For a first cut in the cube, use a plain <code>6 mm</code> hole in <strong>Through all</strong> mode, positioned inside the top face. Use a <a href="../sections/#display">display section</a> to inspect a blind hole and its bottom geometry.</p>
 <blockquote class="docs-admonition docs-admonition-note">
-<p><strong>Note.</strong> The depth of a blind hole refers to the cylindrical part. To check part thickness, allow for the drill point cone. When a thread is selected, MiniCAD takes the drilling diameter from the catalogue and keeps the designation. The helical surface is not built.</p>
+<p><strong>Note.</strong> The depth of a blind hole ends at the full-diameter shoulder. The drill point cone extends beyond it. Allow for that extra depth when checking the remaining wall thickness; a custom drill angle of <code>0°</code> gives a flat bottom.</p>
+</blockquote>
+<p><strong>Holes prepared for tapping</strong></p>
+<p>The <strong>Thread</strong> list is a metric thread catalogue for choosing the tap-drill diameter. Select the required nominal diameter and pitch. MiniCAD fills the read-only <strong>Drill diameter</strong> field from the catalogue and retains the thread designation with the hole. Choose <strong>No thread</strong> to return to a freely entered plain-hole diameter.</p>
+<p>In the cube example, select its top face, enter Position X = <code>25</code> and Y = <code>25</code>, choose <strong>M8 × 1.25</strong> and <strong>Through all</strong>, then click <strong>Apply</strong>. The catalogue sets the drill diameter to <code>6.7 mm</code>. The result is a centered smooth-walled hole through the cube, ready for a later tapping operation.</p>
+<p><a href="../../../../assets/images/modeling-hole-catalog.png"><img src="../../../../assets/images/modeling-hole-catalog.png" alt="The Holes panel showing a metric thread catalogue selection and its read-only drill diameter" loading="lazy" decoding="async" /></a></p>
+<blockquote class="docs-admonition docs-admonition-important">
+<p><strong>Important.</strong> This creates the hole prepared for tapping. It does not model helical thread geometry or draw a conventional thread representation on the 3D body. The designation and drilling diameter do not make the hole a modeled thread. Drawing thread symbols are a separate <a href="../../drawings/hardware/#thread">2D annotation command</a>.</p>
 </blockquote>
 <h2 id="operations">Editing and Checking a Body</h2>
+<p><strong>Boolean and edge operations</strong></p>
+<p>Use <strong>Boolean</strong> to combine two exact bodies: <strong>Union</strong> joins their volumes, subtraction removes the tool body from the base body, and intersection keeps their shared volume. Check which body is the base and which is the tool before applying the operation.</p>
+<p>For a fillet or chamfer, select the body edges. The two-distance chamfer mode also needs a reference face that contains the selected edges.</p>
+<p><strong>Rectangular body array: six cubes</strong></p>
+<ol>
+<li>Start from the original untransformed <code>50 × 50 × 50 mm</code> box. Select its top-level body row in <strong>Objects</strong> and choose <strong>Rectangular array</strong>.</li>
+<li>Choose the XY plane, counts <code>3</code> and <code>2</code>, steps <code>70 mm</code> and <code>70 mm</code>, and grid angle <code>0°</code>.</li>
+<li>Apply the array. The result has six bodies, including the original: three along X and two along Y. Each step is the displacement between corresponding points on adjacent bodies, so the <code>50 mm</code> cubes have <code>20 mm</code> gaps.</li>
+</ol>
+<p><a href="../../../../assets/images/modeling-array-rectangular.png"><img src="../../../../assets/images/modeling-array-rectangular.png" alt="Six 50 mm cubes in a 3 × 2 rectangular body array with 70 mm steps" loading="lazy" decoding="async" /></a></p>
+<p>Both counts include the original position; the total number of placements is their product. The plane defines the two array directions. The grid angle rotates those directions within that plane without rotating the bodies themselves. To make a single row, set the second count to <code>1</code>.</p>
+<p><strong>Circular body array: six positions around Z</strong></p>
+<ol>
+<li>Start again with one untransformed box. Use <a href="../transforms/#move">Base point and Position</a> to move its minimum bounding-box corner to <code>(100, 0, 0)</code>.</li>
+<li>Select the box body row and choose <strong>Circular array</strong>. Set count <code>6</code>, total angle <code>360°</code>, axis Z and center <code>(0, 0, 0)</code>.</li>
+<li>Enable <strong>Rotate copies</strong> and apply. Six cubes, including the original, are placed at <code>60°</code> intervals around Z, with their orientations rotating around the array center.</li>
+</ol>
+<p><a href="../../../../assets/images/modeling-array-circular.png"><img src="../../../../assets/images/modeling-array-circular.png" alt="Six cubes arranged around the world Z axis in a full circular array" loading="lazy" decoding="async" /></a></p>
+<p>A full <code>360°</code> array does not add another copy at the endpoint. For a partial arc with more than one placement, the total angle spans the first and last positions: for example, count <code>3</code> and <code>180°</code> give <code>90°</code> intervals. With <strong>Rotate copies</strong> off, each body's orientation stays unchanged while its base point follows the circle. Move the source away from the array axis before creating the array so the copies do not overlap at the center.</p>
+<p><strong>Repeating a feature instead of a body</strong></p>
+<p>Selecting top-level body rows creates body copies. To repeat a supported recorded operation, such as a hole, select its single child row in <strong>Objects</strong> before choosing an array. That repeats the feature on its body rather than creating a set of whole cubes. Keep all repeated cuts within the intended body and inspect the result.</p>
+<p><strong>Checking and saving</strong></p>
 <ul>
-<li>For a fillet or chamfer, select the body edges. The two-distance chamfer mode also needs a reference face that contains the selected edges.</li>
-<li>For a circular or rectangular array, select bodies or a supported recorded operation, such as a hole.</li>
 <li>To place a body, use the <a href="../transforms/">base point, position and transformations</a>.</li>
-<li>To inspect internal geometry and cut a body, use <a href="../sections/">sections</a>.</li>
-<li>In the body properties, check the overall dimensions, area and volume. Mass calculation uses the assigned density.</li>
+<li>To inspect internal geometry or split a body, use <a href="../sections/">sections</a>.</li>
+<li>In the body properties, check the overall dimensions, area and volume. The original cube has a volume of <code>125000 mm³</code>; mass calculation uses the assigned density.</li>
 </ul>
 <p>These solid operations require an exact B-Rep, such as a primitive or a STEP body. Before closing the document, <a href="../exchange/#save">save the required geometry</a>.</p>
 </div>

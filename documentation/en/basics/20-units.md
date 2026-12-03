@@ -4,7 +4,7 @@ DXF coordinates are stored in millimetres. In CAD you can switch input and displ
 
 ## Precise Input {#units}
 
-Enter a length or angle in the command parameter panel. The unit is shown next to the field. Numeric fields accept both a period and a comma. A value you enter explicitly takes precedence over the pointer position in the current command. Enter the coordinate of each next vertex separately.
+Enter a length or angle in the command parameter panel. The unit is shown next to the field. Numeric fields accept both a period and a comma. A value you enter explicitly takes precedence over the pointer position in the current command. Enter coordinates separately for each successive vertex.
 
 CAM calculates geometry in millimetres and produces metric output. For a DXF with unknown units, confirm the units on import. In the CLI, `--units 4` can be specified for a unitless file.
 

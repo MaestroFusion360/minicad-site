@@ -36,7 +36,7 @@
         </div>
     </div>
 
-      <nav class="languages" aria-label="Documentation language"><a href="../../../ru/modeling/transforms/" lang="ru" hreflang="ru" aria-label="Русский" data-docs-article="true">RU</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" data-docs-article="true">EN</a></nav>
+      <nav class="languages" aria-label="Documentation language"><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" data-docs-article="true">EN</a><a href="../../../ru/modeling/transforms/" lang="ru" hreflang="ru" aria-label="Русский" data-docs-article="true">RU</a></nav>
     </div>
   </header>
   <div class="docs-layout">
@@ -54,6 +54,7 @@
       <div class="docs-content"><p>In 3D View, select an object and choose an operation in the <strong>3D Objects</strong> panel. The <strong>Position</strong> command moves the base point to the specified coordinates. Rotation, mirroring and scaling use this point as a reference.</p>
 <h2 id="base-point">Choosing a Base Point</h2>
 <p>In the operation list, open <strong>Base point</strong>. In this operation MiniCAD shows the point with a yellow marker.</p>
+<p>The examples on this page use the <a href="../solids/#primitives">50 mm box</a>, created on XY with zero offsets. Start each example from that original box so that earlier changes do not alter the next result.</p>
 <div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
 <thead>
 <tr>
@@ -80,6 +81,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>For the original cube, <strong>Center</strong> is <code>(25, 25, 25)</code> and the minimum <strong>Bounding-box corner</strong> is <code>(0, 0, 0)</code>. Changing the base point chooses the reference for subsequent placement and transformations; it does not itself move the body.</p>
 <h2 id="move">Moving a Body</h2>
 <ol>
 <li>Choose a suitable base point. To position a plate by its corner, the bounding-box corner is convenient.</li>
@@ -87,6 +89,8 @@
 <li>Click <strong>Apply</strong>. The base point moves to the specified position while the body orientation is preserved.</li>
 </ol>
 <p>For example, to shift a body by <code>30 mm</code> along X when its base point is currently at <code>(10, 20, 5)</code>, enter the target coordinates <code>(40, 20, 5)</code>.</p>
+<p><strong>Example: place the cube 100 mm along X</strong></p>
+<p>Select the original cube, choose <strong>Bounding-box corner</strong> in <strong>Base point</strong>, then open <strong>Position</strong> and enter <code>(100, 0, 0)</code>. After <strong>Apply</strong>, the cube spans X from <code>100</code> to <code>150 mm</code>, while Y and Z remain <code>0–50 mm</code>. Position fields are target coordinates, not a displacement: entering <code>100</code> again does not move the corner another <code>100 mm</code>.</p>
 <h2 id="transform">Rotating, Mirroring or Scaling</h2>
 <p>In the <strong>Transform</strong> operation, choose an action, specify its parameters and click <strong>Apply</strong>.</p>
 <div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -99,7 +103,7 @@
 <tbody>
 <tr>
 <td><strong>Rotate</strong></td>
-<td>Choose the world X, Y or Z axis and enter an angle in degrees. The axis passes through the base point. For example, a <code>90°</code> rotation about Z changes the part orientation in the XY plane.</td>
+<td>Choose the world X, Y or Z axis and enter an angle in degrees. The axis passes through the base point.</td>
 </tr>
 <tr>
 <td><strong>Mirror</strong></td>
@@ -111,7 +115,20 @@
 </tr>
 </tbody>
 </table></div>
-<p><a href="../../../../assets/images/modeling-transform.png"><img src="../../../../assets/images/modeling-transform.png" alt="The Transform panel with a 3D body rotated 90° about the Z axis" loading="lazy" decoding="async" /></a></p>
+<p><strong>Example: rotate the cube 45° about its center</strong></p>
+<ol>
+<li>Start with the original cube at zero offsets. In <strong>Base point</strong>, choose <strong>Center</strong>.</li>
+<li>Open <strong>Transform</strong>, choose <strong>Rotate</strong>, set axis Z and angle <code>45°</code>, then click <strong>Apply</strong>.</li>
+<li>Check that the center remains <code>(25, 25, 25)</code>. The side lengths remain <code>50 mm</code>, but the cube is turned in the XY plane. A world-aligned bounding box becomes wider in X and Y; that is not a change to the cube's edge lengths.</li>
+</ol>
+<p><a href="../../../../assets/images/modeling-box-rotate.png"><img src="../../../../assets/images/modeling-box-rotate.png" alt="A 50 mm cube rotated 45° about the Z axis through its center" loading="lazy" decoding="async" /></a></p>
+<p>A <code>90°</code> rotation of a plain cube about its center can look unchanged because the body is symmetric. Use <code>45°</code>, or add an asymmetric feature, when checking the effect visually.</p>
+<p><strong>Example: scale the cube to 25 mm</strong></p>
+<p>Start with the original <code>50 mm</code> cube again. Choose <strong>Center</strong> as the base point, then <strong>Transform → Scale</strong>, enter <code>0.5</code> and apply. Each edge becomes <code>25 mm</code>, while the center stays at <code>(25, 25, 25)</code>. The resulting world bounds are <code>12.5–37.5 mm</code> on every axis. Scaling about the minimum corner instead would keep that corner fixed and give bounds <code>0–25 mm</code>.</p>
+<p><a href="../../../../assets/images/modeling-box-scale.png"><img src="../../../../assets/images/modeling-box-scale.png" alt="The Scale operation with factor 0.5 applied to the 50 mm cube about its center" loading="lazy" decoding="async" /></a></p>
+<p><strong>Example: mirror about a world plane</strong></p>
+<p>For the original cube, choose <strong>Custom</strong> base point <code>(0, 0, 0)</code> and apply the point. In <strong>Transform → Mirror</strong>, select plane normal X and apply. This reflects the body across the YZ plane: X changes from <code>0–50 mm</code> to <code>−50–0 mm</code>; Y and Z stay unchanged.</p>
+<p>The plane passes through the selected base point, not necessarily through the world origin. Mirroring a plain cube about a plane through its center may leave the visible shape unchanged. Use an off-center base point or a body with an asymmetric feature to see which side was reflected.</p>
 <p>To verify the result, choose a standard view on the ViewCube and measure the overall dimensions or the position of the required point. Undo and redo for these actions apply to the 3D scene. To preserve the result outside the session, <a href="../exchange/#save">export the body to STEP or STL</a>.</p>
 </div>
       <nav class="docs-pagination" aria-label="Sections"><a class="docs-previous" href="../exchange/"><span>Previous article</span><strong>STEP, STL and Handing a Model to CAD or CAM</strong></a><a class="docs-next" href="../sections/"><span>Next article</span><strong>3D Sections, Splitting a Body and DXF Outlines</strong></a></nav>

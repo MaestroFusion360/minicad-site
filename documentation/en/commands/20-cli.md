@@ -32,4 +32,8 @@ For the exact parameter list, open the subcommand help, for example `minicad cam
 
 ## Reproducible Checks {#reports}
 
-Numbers in recipes are specified in millimetres and angles in degrees. For a DXF without units, the `--units 4` parameter specifies millimetres. For automation, use `--json` and check the exit code: `0` for success, `1` for a processing error and `2` for an argument error. An output file is usually replaced only with an explicit `--overwrite`. Save intermediate results to separate paths.
+Numbers in recipes are specified in millimetres and angles in degrees. For a DXF without units, the `--units 4` parameter specifies millimetres.
+
+For automation, use `--json` and check the exit code: `0` for success, `1` for a processing error and `2` for an argument error.
+
+An output file is usually replaced only with an explicit `--overwrite`. Save intermediate results to separate paths.

@@ -391,7 +391,8 @@ def render_page(
     ui = UI[language]
     manual = manuals.get(language)
     selectors = []
-    for code, names in UI.items():
+    for code in ("en", "ru"):
+        names = UI[code]
         target = manuals.get(code)
         translated = (
             article_id

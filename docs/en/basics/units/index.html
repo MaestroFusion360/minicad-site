@@ -36,7 +36,7 @@
         </div>
     </div>
 
-      <nav class="languages" aria-label="Documentation language"><a href="../../../ru/basics/units/" lang="ru" hreflang="ru" aria-label="Русский" data-docs-article="true">RU</a><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" data-docs-article="true">EN</a></nav>
+      <nav class="languages" aria-label="Documentation language"><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" data-docs-article="true">EN</a><a href="../../../ru/basics/units/" lang="ru" hreflang="ru" aria-label="Русский" data-docs-article="true">RU</a></nav>
     </div>
   </header>
   <div class="docs-layout">
@@ -53,7 +53,7 @@
       <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#units">Precise Input</a></li><li class="docs-toc-level-2"><a href="#origins">World and Local Coordinate Systems</a></li><li class="docs-toc-level-2"><a href="#snapping">Choosing Snaps</a></li></ul></details></nav>
       <div class="docs-content"><p>DXF coordinates are stored in millimetres. In CAD you can switch input and display between millimetres and inches without scaling the geometry you have drawn.</p>
 <h2 id="units">Precise Input</h2>
-<p>Enter a length or angle in the command parameter panel. The unit is shown next to the field. Numeric fields accept both a period and a comma. A value you enter explicitly takes precedence over the pointer position in the current command. Enter the coordinate of each next vertex separately.</p>
+<p>Enter a length or angle in the command parameter panel. The unit is shown next to the field. Numeric fields accept both a period and a comma. A value you enter explicitly takes precedence over the pointer position in the current command. Enter coordinates separately for each successive vertex.</p>
 <p>CAM calculates geometry in millimetres and produces metric output. For a DXF with unknown units, confirm the units on import. In the CLI, <code>--units 4</code> can be specified for a unitless file.</p>
 <h2 id="origins">World and Local Coordinate Systems</h2>
 <p>The world coordinate system (WCS) has a fixed origin <code>(0, 0)</code>. A local coordinate system (LCS) lets you enter and display coordinates relative to a selected point in the drawing, for example a part corner. Create and select an LCS in the coordinate systems panel. The drawing geometry keeps its world coordinates. In CAM, the selected coordinate system can affect NC program coordinates. Check it in the <a href="../../milling/setup/#wcs">Setup</a>.</p>

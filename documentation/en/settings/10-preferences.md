@@ -25,6 +25,10 @@ Open **File → Options** or click the gear button on the file toolbar. The dial
 
 ## Profile and Project Files {#profile}
 
-Settings are stored in `~/.minicad/settings.ini` and logs in `~/.minicad/logs/`. Here `~` denotes the user's home folder. Setup and tool selection data are saved with the `.cnc` project or in `.cam.json` next to the DXF. Global CAM parameters can set the export directory or the editor, but the data of a specific operation determines the resulting toolpath.
+Settings are stored in `~/.minicad/settings.ini` and logs in `~/.minicad/logs/`. Here `~` denotes the user's home folder.
+
+Setup and tool selection data are saved with the `.cnc` project or in `.cam.json` next to the DXF.
+
+Global CAM parameters can set the export directory or the editor, but the data of a specific operation determines the resulting toolpath.
 
 If you share logs for diagnostics, review their contents first. To transfer your work, save the project itself and the related drawings.

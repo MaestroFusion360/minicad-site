@@ -61,7 +61,7 @@ Model and edit precise OpenCascade B-Rep solids, inspect STEP assemblies, view S
 | Boolean operations | Union, subtract, and intersect exact B-Rep solids. |
 | Edge operations | Exact B-Rep fillets and chamfers, including two-distance chamfers using a reference face. |
 | Holes | Blind and through holes; entrance chamfers, counterbores, countersinks, and drill-point geometry. |
-| Threaded holes | Catalogue-based thread-hole drill diameters with conventional, non-helical thread representation. |
+| Holes for tapping | Catalogue-based tap-drill diameters and thread designations; no helical geometry or conventional thread representation. |
 | Arrays | Circular and two-direction rectangular arrays of bodies and selected recorded operations. |
 | Sections | Display a planar section or split a B-Rep body using an X, Y, or Z plane. |
 | Operation editing | Edit or delete recorded solid operations and rebuild from saved inputs where those inputs remain available. |

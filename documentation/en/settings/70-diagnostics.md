@@ -16,10 +16,10 @@ Check that the folder is writable. The file group shows the current log, the cra
 
 Configure the maximum file size, the number of logs and the retention period. Cleaning removes confirmed archived logs. Active logs and `adaptive.log` are excluded from this cleanup.
 
-Example diagnostics for a STEP error.
+To diagnose a STEP import error:
 
 1. Save the drawing, enable the required logging level and repeat the import.
-2. Look at the result in the current log and the time of the error.
+2. Find the import result and error timestamp in the current log.
 3. If necessary, export a diagnostic ZIP. Review the archive before sending it.
 4. Restore your usual logging level.
 

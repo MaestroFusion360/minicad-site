@@ -34,6 +34,12 @@ test("manual indexes, language switch and permanent article routes", (t) => {
 
   for (const path of ["docs/", "docs/ru/"]) {
     const { document } = open(t, path).window;
+    assert.deepEqual(
+      [...document.querySelectorAll(".languages a")].map(
+        (link) => link.hreflang,
+      ),
+      ["en", "ru"],
+    );
     assert.equal(document.documentElement.lang, "ru");
     assert.ok(document.querySelector(".docs-workflows a"));
     assert.equal(
@@ -47,6 +53,12 @@ test("manual indexes, language switch and permanent article routes", (t) => {
   }
 
   const { document: englishIndex } = open(t, "docs/en/").window;
+  assert.deepEqual(
+    [...englishIndex.querySelectorAll(".languages a")].map(
+      (link) => link.hreflang,
+    ),
+    ["en", "ru"],
+  );
   assert.equal(englishIndex.documentElement.lang, "en");
   assert.ok(englishIndex.querySelector(".docs-workflows a"));
   assert.equal(
