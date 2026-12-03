@@ -15,9 +15,57 @@ Select a closed planar profile in CAD and use **File → Export STEP/STL**. For 
 
 ## Projections and Machining Geometry {#handoff}
 
-To transfer views, select the exact body and use the **To CAD** command. Check the scale and orientation of the created views on the drawing layers. For STEP profile sections, see [getting contours in DXF](doc:modeling/sections#dxf).
+**To CAD** converts the selected exact 3D object into editable 2D drawing entities in the active document. It works with STEP bodies and B-Rep primitives; an STL mesh cannot be transferred as exact views. The original 3D object remains in the scene.
 
-The handoff command to CAM uses an oriented auxiliary mesh. For exact bodies you can also get a top-view outline on the `CAM_REFERENCE` layer. Check the work origin and orientation before selecting the contour. The dimensions of the [Setup](doc:milling/setup) are specified separately.
+1. Open the STEP model through **File → Import STEP** in **3D View**. Select the required body in **3D Objects → Objects**.
+2. If necessary, use [Position and Transform](doc:modeling/transforms) to orient the body relative to the world axes. Orbiting the camera or choosing a face of the ViewCube changes the viewing direction, not the body's placement used by To CAD.
+3. Click **To CAD** at the bottom of the **3D Objects** panel. The **Views to CAD** dialog opens.
+4. Select the required views or sections and click **OK**. At least one checkbox must be selected. **Top**, **Front** and **Right** are checked by default; clear any you do not need.
+5. MiniCAD switches to CAD and adds the geometry on separate layers. Before editing, choose which layers to display as described below.
+
+[![Views to CAD dialog with Top, Front and Right selected and the available section options](/assets/images/to_cad_dialog.png)](/assets/images/to_cad_dialog.png)
+
+Standard views contain visible edges and silhouette outlines; hidden edges are omitted. A side projection therefore may not show an internal bore. Use a longitudinal section when you need the inside profile.
+
+## Views, Sections and Their Layers {#projection-layers}
+
+A layer is a named group of drawing objects. Each selected view is placed on its own layer, so you can display and edit it independently of the other views. The layer names below are literal names used in the drawing, regardless of interface language.
+
+| Dialog option | DXF layer | Projection or section |
+| --- | --- | --- |
+| **Top** | `3D_TOP` | View from +Z; horizontal model X, vertical model Y. |
+| **Bottom** | `3D_BOTTOM` | View from −Z; horizontal −X, vertical Y. |
+| **Front** | `3D_FRONT` | View from −Y; horizontal X, vertical Z. |
+| **Back** | `3D_BACK` | View from +Y; horizontal −X, vertical Z. |
+| **Left** | `3D_LEFT` | View from −X; horizontal −Y, vertical Z. |
+| **Right** | `3D_RIGHT` | View from +X; horizontal Y, vertical Z. |
+| **Section X** | `3D_SECTION_X` | Cut perpendicular to model X, flattened from Y/Z into the drawing. |
+| **Section Y** | `3D_SECTION_Y` | Cut perpendicular to model Y, flattened from X/Z into the drawing. |
+| **Section Z** | `3D_SECTION_Z` | Cut perpendicular to model Z, flattened from X/Y into the drawing. |
+
+Each section passes through the middle of the transformed body's bounding box along the named axis. To CAD creates section contours without hatching. These section planes are calculated independently of **3D Objects → Section → Display section**: the display section's coordinate does not set the To CAD section plane. For the separate STEP import workflow with repeated sections at a chosen Z step, see [section outlines](doc:modeling/sections#dxf).
+
+**Why several projections appear on top of each other**
+
+To CAD centers each view or section separately at drawing coordinate `(0, 0)`. It does not arrange a spaced set of views on a sheet. With the default three checkboxes, three different projections occupy the same drawing area. Newly created layers are visible, so their lines appear together. This is why a circular top view and a narrow side view can overlap.
+
+The drawing keeps the model's physical dimensions, but this independent centering does not preserve the projected world origin. Set the drawing or machining origin after the transfer. If you need views side by side, show one layer at a time and move its geometry in CAD. Running To CAD again appends entities to the same named layers; it does not replace the earlier transfer.
+
+## Showing Only the Geometry You Need {#layer-visibility}
+
+1. In CAD, find the **Layers** panel on the left. Locate the required layer, for example `3D_FRONT` or `3D_SECTION_Y`.
+2. Leave its **Show** checkbox checked. Clear **Show** for the other projection layers. Clearing this checkbox hides their objects without deleting them; checking it again restores their display.
+3. Hide any other reference geometry that overlaps the working view. If `CAM_REFERENCE` is present, it comes from the separate model-to-CAM handoff, not from the To CAD view list. Hide it too when it is not needed.
+4. Use **View → Fit drawing** if you need to fit the remaining visible geometry on screen.
+5. To draw new objects, use a visible, unlocked working layer. The **Status** checkbox makes a layer current for new objects. It is separate from **Show**: selecting a row or making a layer current does not hide the other layers. **Lock** prevents editing; it does not hide the layer.
+
+[![CAD after transfer with projection layers and their Show checkboxes in the Layers panel](/assets/images/to_cad_dialog2.png)](/assets/images/to_cad_dialog2.png)
+
+Before selecting a CAM profile, clear the previous selection and select only the required connected geometry. A visible projection can contain several separate loops or both sides of a part; a view layer is not automatically a ready-to-machine profile. Keep annotations and reference views separate from the working contour. See [layer controls](doc:cad/objects#layers) and the [bushing example for turning](doc:turning/setup#step-example).
+
+## Passing a Model to CAM {#to-cam}
+
+**To CAM** is a separate command. It passes an oriented auxiliary mesh to CAM. For exact bodies it can also create a top-view outline on `CAM_REFERENCE`. It does not perform the To CAD view selection or automatically prepare a turning profile. Check the work origin and orientation before selecting the contour. Define the stock in [Setup](doc:milling/setup) separately.
 
 ## Saving the Result {#save}
 

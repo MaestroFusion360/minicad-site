@@ -53,6 +53,7 @@
       <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#thread">Representing a Metric Thread</a></li><li class="docs-toc-level-2"><a href="#fasteners">Inserting a Fastener from the Catalogue</a></li></ul></details></nav>
       <div class="docs-content"><p>The <strong>Thread</strong> and <strong>Fasteners</strong> commands create editable drawing elements. To prepare a machining operation, use the separate <a href="../../turning/threading/">thread turning</a> or <a href="../../milling/holes/#helix">thread milling</a> commands.</p>
 <h2 id="thread">Representing a Metric Thread</h2>
+<p>The <strong>Thread</strong> drawing command currently supports metric threads only. Other thread types are not supported; entering a custom diameter and pitch still creates a metric thread representation.</p>
 <ol>
 <li>In <strong>Annotations</strong>, choose <strong>Thread</strong> and specify the location.</li>
 <li>Choose a catalogue nominal size and pitch, or enter your own parameters.</li>
@@ -61,6 +62,7 @@
 <li>Check the direction and preview, then create the object.</li>
 </ol>
 <p>For example, for a symbolic representation of an <code>M10×1.5</code> hole, choose the corresponding nominal size and pitch. For a blind hole, specify the depth taking the drill point into account.</p>
+<p><a href="../../../../assets/images/thread_dialog.png"><img src="../../../../assets/images/thread_dialog.png" alt="Metric M10 thread dialog with 1.5 mm pitch and both end and longitudinal views" loading="lazy" decoding="async" /></a></p>
 <h2 id="fasteners">Inserting a Fastener from the Catalogue</h2>
 <p>Choose <strong>Fasteners</strong>, specify the insertion point, the standard system, the standard and the size. The built-in catalogue contains ISO, DIN and GOST items. The available length, execution and pitch depend on the standard and size. Enter the angle and choose the front, side or both view.</p>
 <p><img src="../../../../assets/images/drawing.png" alt="The Fasteners dialog with a list of ISO standards on the drawing" loading="lazy" decoding="async" /></p>

@@ -4,7 +4,13 @@ Organize the drawing so that working geometry, marking and annotations can be se
 
 ## Layers {#layers}
 
-In the **Layers** panel, add a layer and make it current. The table shows the name, visibility, lock, freeze, color, linetype, lineweight and object count. A visible locked layer is suitable for reference geometry. For drawing and moving objects, choose an available unlocked layer.
+Use the **Layers** panel to organize the drawing. Objects on different layers may occupy the same coordinates; the visible drawing combines all layers whose visibility is enabled.
+
+- **Show** controls visibility. Clear it to hide all objects on that layer without deleting them; check it to display them again.
+- **Status** identifies the current layer. Check it for the layer where you want to create new objects. Selecting a row alone does not change the current layer or isolate its objects.
+- **Lock** prevents changes to the layer's geometry while leaving it visible. Use a visible locked layer for reference geometry and an unlocked layer for editing.
+
+Click **Add layer** (`+`), enter a name and make the new layer current with **Status**. The table also shows color, linetype, lineweight and object count. Double-click the layer name to open its properties. Hiding one layer does not switch off other layers or erase their geometry. For overlapping imported projections, see [To CAD layer visibility](doc:modeling/exchange#layer-visibility).
 
 In the layer context menu you can open properties, rename, copy or paste a layer, and move the selection to that layer. When deleting a layer, consider its objects. The `0` and `Defpoints` layers are protected from deletion, and CAM service layers have limited renaming and unlocking.
 

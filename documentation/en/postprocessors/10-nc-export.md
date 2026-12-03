@@ -23,6 +23,23 @@ Fanuc Milling and Fanuc Turn use different output modes. For a turning profile, 
 
 Changing only the milling postprocessor preserves the calculated toolpaths. After changes to the source, tool or working parameters, the calculation can become outdated. The postprocessor uses the saved result and can reject unsuitable or outdated geometry.
 
+## Formatting Editor and Preview {#format-editor}
+
+In **Setup**, click **Edit** beside **Postprocessor** to open the **Postprocessor Editor**. It configures the output format of the built-in milling and cutting postprocessors. The editor is not available for turning.
+
+| Settings | What you can change |
+| --- | --- |
+| File | Output extension and comments. |
+| Addresses | Spaces between addresses, decimal places, trailing zeros, positive signs, modal coordinates and modal feed. |
+| Circular moves | Centre or radius arc format, where supported by the selected postprocessor; timing of cutter compensation cancellation. |
+| Blocks | Block numbering, starting N number and increment. |
+
+The right-hand pane previews the NC program and updates when the settings change. Generate CAM operations first so that the preview has toolpaths to export. Compare the output before and after changing a setting, such as decimal places or block numbering.
+
+[![Postprocessor Editor with output formatting settings and an NC program preview](/assets/images/postprocessor_editor.png)](/assets/images/postprocessor_editor.png)
+
+Use **Restore defaults** to reset the selected profile. **Import JSON** and **Export JSON** let you transfer formatting profiles. Click **Save** in the editor, then **Apply** in Setup to accept the changes. The preview does not write an NC file; export the program separately through the CAM panel.
+
 ## Checking Before Use {#verification}
 
 For milling, Safe Z must be above the top of the source stock, including after NC rounding. The drilling R plane must be at or above its top. Export warnings can relate to feed, precision, arcs or controller settings. Address them before transferring the file.

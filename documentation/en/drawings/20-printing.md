@@ -21,3 +21,5 @@ For a two-sheet set, check the forms of the first and subsequent sheets, then re
 
 > [!NOTE]
 > MiniCAD stores inactive sheets in DXF blocks. Other editors usually show the active sheet. To hand over a set, it is convenient to attach a PDF.
+
+[![Title block dialog with drawing information, material, scale and signatures](/assets/images/title_block.png)](/assets/images/title_block.png)

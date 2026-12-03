@@ -4,6 +4,8 @@ Check the geometry, the process and the export result separately. Below are the 
 
 ## CAD, Drawings and 3D {#geometry}
 
+- Drawing frames currently follow GOST only. Frames based on other standards are not supported.
+- The **Thread** drawing command supports metric threads only; other thread types are not supported.
 - DWG is imported through conversion. Important dimensions and object types must be checked after opening.
 - MiniCAD saves a vector DXF drawing and editable annotations. The display of inactive sheets depends on whether another editor supports MiniCAD's sheet organization.
 - STL provides a mesh. For exact boolean operations and projections, use a STEP body or a B-Rep primitive.

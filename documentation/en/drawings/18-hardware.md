@@ -4,6 +4,8 @@ The **Thread** and **Fasteners** commands create editable drawing elements. To p
 
 ## Representing a Metric Thread {#thread}
 
+The **Thread** drawing command currently supports metric threads only. Other thread types are not supported; entering a custom diameter and pitch still creates a metric thread representation.
+
 1. In **Annotations**, choose **Thread** and specify the location.
 2. Choose a catalogue nominal size and pitch, or enter your own parameters.
 3. Specify an external, internal through or internal blind thread. Choose the longitudinal, end or both representation.
@@ -11,6 +13,8 @@ The **Thread** and **Fasteners** commands create editable drawing elements. To p
 5. Check the direction and preview, then create the object.
 
 For example, for a symbolic representation of an `M10×1.5` hole, choose the corresponding nominal size and pitch. For a blind hole, specify the depth taking the drill point into account.
+
+[![Metric M10 thread dialog with 1.5 mm pitch and both end and longitudinal views](/assets/images/thread_dialog.png)](/assets/images/thread_dialog.png)
 
 ## Inserting a Fastener from the Catalogue {#fasteners}
 

@@ -50,8 +50,30 @@
         <h1>Turning Setup and Tools</h1>
         
       </header>
-      <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#stock">Stock Dimensions</a></li><li class="docs-toc-level-2"><a href="#tools">Choosing a Tool</a></li></ul></details></nav>
+      <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#coordinates">How the XZ Profile Is Drawn in CAD</a></li><li class="docs-toc-level-2"><a href="#stock">Stock Dimensions</a></li><li class="docs-toc-level-2"><a href="#tools">Choosing a Tool</a></li><li class="docs-toc-level-2"><a href="#step-example">Example: Prepare a STEP Bushing for Turning</a></li></ul></details></nav>
       <div class="docs-content"><p>Turning CAM calculates two-axis XZ toolpaths for cylindrical stock. Turning Setup uses Fanuc Turn Type A.</p>
+<h2 id="coordinates">How the XZ Profile Is Drawn in CAD</h2>
+<p>The editable CAD drawing is stored in DXF XY coordinates. Turning interprets that drawing as an axial/radial sketch:</p>
+<div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Drawing coordinate, relative to the selected work origin</th>
+<th>Turning meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horizontal DXF X</td>
+<td>Machine Z: distance along the spindle axis.</td>
+</tr>
+<tr>
+<td>Vertical DXF Y</td>
+<td>Radius from the spindle axis. The NC program outputs twice this value as X diameter.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, drawing point <code>(-60, 20)</code> means <code>Z = −60 mm</code>, radius <code>20 mm</code>, or NC diameter <code>X = 40 mm</code>. Do not draw the vertical coordinate as diameter <code>40</code>, or the resulting diameter would be <code>80 mm</code>. For the usual front-face origin, the part extends left toward negative Z and its working outer profile lies above the horizontal axis at positive radius.</p>
+<p>Changing a CAM preview to <strong>XZ</strong> does not convert a drawing into this profile. Side previews hide DXF geometry and disable its picking; prepare and select the contour in CAD or the normal <strong>XY</strong> canvas. The turning operation interprets the selected 2D geometry using the mapping above.</p>
 <h2 id="stock">Stock Dimensions</h2>
 <ol>
 <li>In CAM, open <strong>Setup</strong> and choose the turning type.</li>
@@ -64,6 +86,24 @@
 <p>On the <strong>Tools</strong> tab, add an insert or an axial drill from the <a href="../../tools/library/#turning">tool library</a>. In the operation parameters, select the T number from the project table.</p>
 <p><img src="../../../../assets/images/turning.png" alt="The turning panel and a machining toolpath" loading="lazy" decoding="async" /></p>
 <p>For profile turning, keep an unambiguous chain of lines and arcs. In the drawing, the radial coordinate of the profile and the X diameter in the turning NC program have different scales. Check the output diameter in the <a href="../toolpaths/">toolpath and preview</a>.</p>
+<h2 id="step-example">Example: Prepare a STEP Bushing for Turning</h2>
+<p>Use a simple cylindrical bushing with an outside diameter of <code>40 mm</code>, a through bore of <code>20 mm</code> and a length of <code>60 mm</code>. The example prepares an outside profile; the internal profile is selected separately for boring. The screenshots in the <a href="../../modeling/exchange/#handoff">To CAD guide</a> show the view-selection and layer controls on another part; the same controls apply to this bushing.</p>
+<p><strong>1. Orient the actual body in 3D View</strong></p>
+<p>Open the STEP model in <strong>3D View</strong> through <strong>File → Import STEP</strong> and select the bushing in <strong>3D Objects → Objects</strong>. For this workflow, align its axis of revolution with the model's world X axis and choose the end toward +X as the front face. This model X direction will become horizontal in the longitudinal section; it is not the NC X diameter direction.</p>
+<p>If the imported bushing's axis initially follows model Z, choose <strong>Base point → Center</strong>, then <strong>Transform → Rotate</strong>, world axis Y, angle <code>90°</code>, and click <strong>Apply</strong>. Check its actual orientation with the ViewCube and measurements. Camera orbit alone does not rotate the body for export. For other starting orientations, choose the rotation that puts the spindle axis along world X rather than applying this angle blindly.</p>
+<p><strong>2. Transfer a longitudinal section</strong></p>
+<p>Click <strong>To CAD</strong>. Clear the default <strong>Top</strong>, <strong>Front</strong> and <strong>Right</strong> checkboxes and select only <strong>Section Y</strong>. Confirm with <strong>OK</strong>. With the bushing axis along model X, this central XZ section shows both the outer surface and the bore. An ordinary <strong>Front</strong> view also runs along the part, but omits hidden edges and may not reveal the bore. <strong>Right</strong> looks along the bushing axis and gives an end view, not a longitudinal turning profile.</p>
+<p><strong>3. Separate reference geometry from the working layer</strong></p>
+<p>In the CAD <strong>Layers</strong> panel, leave <strong>Show</strong> enabled for <code>3D_SECTION_Y</code>. Switch off any other <code>3D_*</code> projections and <code>CAM_REFERENCE</code> if they are present. Use <strong>View → Fit drawing</strong>. For this bushing, the centered section has horizontal bounds <code>−30…30 mm</code>, outer surfaces at vertical <code>±20 mm</code> and bore surfaces at <code>±10 mm</code>. It contains two wall outlines, not one automatically selected machining profile.</p>
+<p>Before locking the reference layer, move the section so that its right-hand front face lies at drawing X <code>0</code>. Select its geometry and use <strong>Modify → Move</strong> with base point <code>(30, 0)</code> and target <code>(0, 0)</code>, equivalent to displacement <code>(-30, 0)</code>. Leave <strong>Keep originals</strong> off. If using the Move panel's X/Y fields, enter displacement X = <code>−30</code>, Y = <code>0</code>, rather than the target point coordinates. The section now spans horizontal <code>−60…0 mm</code>, with its axis still at vertical <code>0</code>.</p>
+<p>Clear the selection. Click <strong>Add layer</strong> (<code>+</code>), name it <code>TURN_PROFILE</code>, enable <strong>Show</strong>, leave <strong>Lock</strong> off and check its <strong>Status</strong> to make it current. Lock <code>3D_SECTION_Y</code> as a reference while drawing the working contour.</p>
+<p><strong>4. Create only the required machining contour</strong></p>
+<p>For this simple outside cylinder, use <strong>Draw → Polyline</strong> on <code>TURN_PROFILE</code> and snap to the outer-front and outer-rear section endpoints at <code>(0, 20)</code> and <code>(-60, 20)</code>. Leave <strong>Closed</strong> off. With focus on the drawing canvas, press <code>Enter</code> after the two points to finish the polyline. This open axial line describes the outside diameter <code>40 mm</code> over the <code>60 mm</code> length. It is enough for the outside profile in this example; do not add the lower half of the section, the bore or the end-view circles to that selection.</p>
+<p>For a stepped bushing or flange, follow the required outside boundary with a connected line/arc chain, keeping the real radii and axial distances. A closed part outline is also supported where unambiguous, but selecting both disconnected walls of a hollow section together is not one connected profile. For boring, prepare a separate internal profile, such as <code>(0, 10)</code> to <code>(-60, 10)</code> for this bore, and use the appropriate ID operation.</p>
+<p>Turn off <strong>Show</strong> for the reference section when the working profile is ready. Keep only <code>TURN_PROFILE</code> visible, clear the previous selection and select the new polyline. Check its coordinates and length with <a href="../../cad/measure/">Measure</a>. The transfer preserves physical sizes; do not scale the radial coordinates to diameters.</p>
+<p><strong>5. Configure the stock and generate a checked operation</strong></p>
+<p>Switch to CAM, open <strong>Setup</strong>, choose <strong>Turning</strong>, and use WCS as the coordinate system for the drawing positioned above. Set <strong>Outer diameter</strong> to <code>44 mm</code>, <strong>Length</strong> to <code>64 mm</code>, <strong>Front Z</strong> to <code>0</code>, and <strong>Inner diameter / pilot bore</strong> to <code>20 mm</code> only if the real blank already has that through hole. These are stock dimensions, not the finished bushing dimensions. Click <strong>Apply</strong>.</p>
+<p>Add a suitable outside-turning insert in <strong>Tools</strong>. With the working polyline selected on the normal XY canvas, create <strong>Rough</strong>, choose <strong>OD (outside)</strong>, the tool, radial step and cutting data, and generate the operation. Check that the target cylinder is <code>X40</code>, the axial extent is <code>Z0…Z−60</code>, and the approaches stay outside the stock. Follow with <strong>Finish</strong> if required, then <a href="../../simulation/playback/">play back the toolpath</a> and <a href="../../postprocessors/nc-export/#verification">check the NC output</a>.</p>
 </div>
       <nav class="docs-pagination" aria-label="Sections"><a class="docs-previous" href="../../milling/holes/"><span>Previous article</span><strong>Drilling, Boring and Thread Milling</strong></a><a class="docs-next" href="../toolpaths/"><span>Next article</span><strong>Profile Turning, Grooving and Drilling</strong></a></nav>
     </main>

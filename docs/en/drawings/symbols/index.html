@@ -59,9 +59,35 @@
 <li>Specify the parameter and value. For example, for the surface finish <code>Ra 1.6</code> specified in the project, set <code>Ra</code> and <code>1.6</code> in the corresponding fields. If necessary, add text above the shelf.</li>
 <li>Check the preview and the position of the sign relative to the required surface.</li>
 </ol>
+<p>The <strong>Type</strong> field provides three forms of the sign:</p>
+<div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basic</strong></td>
+<td>Specifies surface texture without requiring or prohibiting material removal.</td>
+</tr>
+<tr>
+<td><strong>Removal required</strong></td>
+<td>The sign has an added bar; material removal is required.</td>
+</tr>
+<tr>
+<td><strong>Removal prohibited</strong></td>
+<td>The sign has an added circle; material removal is prohibited.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are forms of the annotation, not different roughness parameters. Set the parameter, such as <code>Ra</code>, and its value separately. <strong>Scale</strong> and <strong>Rotation</strong> change the sign's size and orientation on the drawing.</p>
 <p><strong>Unspecified roughness</strong> is inserted by a separate command. Configure it on the sheet according to the document requirements, then check the different surfaces that are marked separately.</p>
+<p><a href="../../../../assets/images/surface_finish.png"><img src="../../../../assets/images/surface_finish.png" alt="Surface Finish dialog with the Ra 1.6 parameter" loading="lazy" decoding="async" /></a></p>
 <h2 id="datum">Datum</h2>
 <p>Choose <strong>Datum</strong>, specify the location and enter the datum letter, for example <code>A</code>. Check that the sign refers to the required element and not to an adjacent edge. Use the same letter in the related tolerance frames.</p>
+<p><a href="../../../../assets/images/datum_dialog.png"><img src="../../../../assets/images/datum_dialog.png" alt="Datum A on the drawing and its letter, scale and rotation settings" loading="lazy" decoding="async" /></a></p>
 <h2 id="gdt">Geometric Tolerance</h2>
 <p>Choose <strong>Geometric Tolerance</strong>, specify the location of the frame and its type. The program catalogue provides form, profile, orientation, location and runout tolerances.</p>
 <div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -99,6 +125,7 @@
 <p><strong>Note.</strong> The annotation conveys a requirement specified by the engineer. Inserting it does not measure the model deviation and does not select a tolerance value.</p>
 </blockquote>
 <p>Predefined values can be set in the <a href="../../settings/annotation-defaults/#symbols">annotation settings</a>.</p>
+<p><a href="../../../../assets/images/geometric_tolerance.png"><img src="../../../../assets/images/geometric_tolerance.png" alt="Perpendicularity tolerance 0.02 relative to datum A and its settings" loading="lazy" decoding="async" /></a></p>
 </div>
       <nav class="docs-pagination" aria-label="Sections"><a class="docs-previous" href="../dimensions/"><span>Previous article</span><strong>Dimensions and Annotations</strong></a><a class="docs-next" href="../views/"><span>Next article</span><strong>Views, Sections, Detail Views and Position Callouts</strong></a></nav>
     </main>

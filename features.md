@@ -197,6 +197,8 @@ Use CAD, 3D geometry, CAM, and postprocessing without the graphical interface th
 
 ### CAD and technical drawings
 
+- Drawing frames currently follow GOST only; frames based on other standards are not supported.
+- The Thread drawing command supports metric threads only; other thread types are not supported.
 - DXF is supported natively; native DWG reading and writing are not included.
 - Standard fastener macros use six ISO catalogues. Studs, custom fastener catalogues, and a general sketch-constraint solver are not provided.
 - Automatic dimensions apply to recognized drawing geometry, rather than every possible drawing.

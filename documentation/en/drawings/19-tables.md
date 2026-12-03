@@ -12,6 +12,8 @@ Tables and requirement blocks are stored as editable drawing elements. They can 
 
 Row and column header sizes are minimums. The table expands to fit the text. Change a minimum by dragging the header boundary or by double-clicking and entering a number.
 
+[![Create table dialog with three rows, five columns and cell size settings](/assets/images/table_dialog.png)](/assets/images/table_dialog.png)
+
 ## CSV and TSV Exchange {#csv}
 
 CSV import replaces the table grid. Pasting through the context menu starts at the selected cell and can extend the table. To verify, paste a small data set and check the separator and line breaks. CSV and TSV transfer cell contents. Configure merging, sizes and visual formatting in MiniCAD.

@@ -54,6 +54,8 @@
       <div class="docs-content"><p>Check the geometry, the process and the export result separately. Below are the main implementation boundaries for engineering work.</p>
 <h2 id="geometry">CAD, Drawings and 3D</h2>
 <ul>
+<li>Drawing frames currently follow GOST only. Frames based on other standards are not supported.</li>
+<li>The <strong>Thread</strong> drawing command supports metric threads only; other thread types are not supported.</li>
 <li>DWG is imported through conversion. Important dimensions and object types must be checked after opening.</li>
 <li>MiniCAD saves a vector DXF drawing and editable annotations. The display of inactive sheets depends on whether another editor supports MiniCAD's sheet organization.</li>
 <li>STL provides a mesh. For exact boolean operations and projections, use a STEP body or a B-Rep primitive.</li>

@@ -17,6 +17,21 @@ There are two ways. Select a suitable closed boundary and open **Annotations →
 
 Ordinary patterns are represented by DXF hatching. Cross-section wood is built from circular arcs clipped to a supported boundary. Double-clicking an existing hatch opens its editor.
 
+**Available material patterns**
+
+The material list contains 15 patterns:
+
+- **Metal** and **Non-metal**.
+- **Natural stone**, **Artificial stone** and **Ceramics**.
+- **Concrete**, **Reinforced concrete** and **Prestressed concrete**.
+- **Glass**, **Liquid** and **Sand**.
+- **Natural soil** and **Fill soil**.
+- **Wood, longitudinal** for a longitudinal section and **Wood** for a cross-section with growth rings.
+
+Choose a material, adjust **Scale** and **Angle**, and check the preview before confirming. **Fill with color** switches to a solid fill instead of a material pattern.
+
+[![Hatch attributes dialog with the Metal pattern, scale, angle and preview](/assets/images/hatch_dialog.png)](/assets/images/hatch_dialog.png)
+
 > [!WARNING]
 > An open, self-intersecting or branching boundary may fail to define a region. Use end snapping and check the contour before inserting.
 

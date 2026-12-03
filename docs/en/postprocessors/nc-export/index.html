@@ -50,7 +50,7 @@
         <h1>Postprocessors and NC Export</h1>
         
       </header>
-      <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#controllers">Supported Output</a></li><li class="docs-toc-level-2"><a href="#export">Generating an NC Program</a></li><li class="docs-toc-level-2"><a href="#verification">Checking Before Use</a></li></ul></details></nav>
+      <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#controllers">Supported Output</a></li><li class="docs-toc-level-2"><a href="#export">Generating an NC Program</a></li><li class="docs-toc-level-2"><a href="#format-editor">Formatting Editor and Preview</a></li><li class="docs-toc-level-2"><a href="#verification">Checking Before Use</a></li></ul></details></nav>
       <div class="docs-content"><p>A postprocessor translates saved toolpaths into a controller dialect. Choose the controller for the Setup type and check the NC program before sending it to the machine.</p>
 <h2 id="controllers">Supported Output</h2>
 <div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
@@ -104,6 +104,37 @@
 <li>In the preview, check the units, order, coordinates, safe levels, compensation and tool changes. Save the NC file.</li>
 </ol>
 <p>Changing only the milling postprocessor preserves the calculated toolpaths. After changes to the source, tool or working parameters, the calculation can become outdated. The postprocessor uses the saved result and can reject unsuitable or outdated geometry.</p>
+<h2 id="format-editor">Formatting Editor and Preview</h2>
+<p>In <strong>Setup</strong>, click <strong>Edit</strong> beside <strong>Postprocessor</strong> to open the <strong>Postprocessor Editor</strong>. It configures the output format of the built-in milling and cutting postprocessors. The editor is not available for turning.</p>
+<div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Settings</th>
+<th>What you can change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td>Output extension and comments.</td>
+</tr>
+<tr>
+<td>Addresses</td>
+<td>Spaces between addresses, decimal places, trailing zeros, positive signs, modal coordinates and modal feed.</td>
+</tr>
+<tr>
+<td>Circular moves</td>
+<td>Centre or radius arc format, where supported by the selected postprocessor; timing of cutter compensation cancellation.</td>
+</tr>
+<tr>
+<td>Blocks</td>
+<td>Block numbering, starting N number and increment.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The right-hand pane previews the NC program and updates when the settings change. Generate CAM operations first so that the preview has toolpaths to export. Compare the output before and after changing a setting, such as decimal places or block numbering.</p>
+<p><a href="../../../../assets/images/postprocessor_editor.png"><img src="../../../../assets/images/postprocessor_editor.png" alt="Postprocessor Editor with output formatting settings and an NC program preview" loading="lazy" decoding="async" /></a></p>
+<p>Use <strong>Restore defaults</strong> to reset the selected profile. <strong>Import JSON</strong> and <strong>Export JSON</strong> let you transfer formatting profiles. Click <strong>Save</strong> in the editor, then <strong>Apply</strong> in Setup to accept the changes. The preview does not write an NC file; export the program separately through the CAM panel.</p>
 <h2 id="verification">Checking Before Use</h2>
 <p>For milling, Safe Z must be above the top of the source stock, including after NC rounding. The drilling R plane must be at or above its top. Export warnings can relate to feed, precision, arcs or controller settings. Address them before transferring the file.</p>
 <blockquote class="docs-admonition docs-admonition-warning">

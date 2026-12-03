@@ -31,6 +31,8 @@ Enable numeric deviations and choose a format. For a manual tolerance, specify t
 
 The display of the tolerance grade and numeric deviations is configured separately. If numeric deviations are disabled, the selected tolerance field is preserved. Watch the precision of the representation so that a non-zero deviation does not look like zero.
 
+[![Dimension text dialog with diameter, H7 fit and text preview](/assets/images/dimensions_dialog.png)](/assets/images/dimensions_dialog.png)
+
 ## Annotations and Notes {#annotations}
 
 The **Annotations** menu provides surface finish, datums, geometric tolerances, hatching, views and sections, leaders, threads, tables and technical requirements.

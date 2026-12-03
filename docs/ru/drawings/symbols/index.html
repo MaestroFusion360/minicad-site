@@ -59,9 +59,35 @@
 <li>Укажите параметр и значение. Например, для заданной в проекте шероховатости <code>Ra 1,6</code> задайте <code>Ra</code> и <code>1,6</code> в соответствующих полях. При необходимости добавьте надпись над полкой.</li>
 <li>Проверьте предпросмотр и положение знака относительно нужной поверхности.</li>
 </ol>
+<p>В поле <strong>Тип (Type)</strong> доступны три вида знака:</p>
+<div class="docs-table" role="region" aria-label="Прокручиваемая таблица" tabindex="0"><table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Базовый (Basic)</strong></td>
+<td>Задаёт шероховатость без требования или запрета снятия материала.</td>
+</tr>
+<tr>
+<td><strong>Со снятием материала (Removal required)</strong></td>
+<td>К знаку добавлена черта; снятие материала обязательно.</td>
+</tr>
+<tr>
+<td><strong>Без снятия материала (Removal prohibited)</strong></td>
+<td>К знаку добавлена окружность; снятие материала запрещено.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Это виды обозначения, а не разные параметры шероховатости. Параметр, например <code>Ra</code>, и его значение задаются отдельно. <strong>Масштаб (Scale)</strong> и <strong>Поворот (Rotation)</strong> меняют размер и ориентацию знака на чертеже.</p>
 <p><strong>Шероховатость неуказанных поверхностей</strong> вставляется отдельной командой. Настройте её на листе согласно требованиям документа, затем проверьте отличающиеся поверхности, обозначенные отдельно.</p>
+<p><a href="../../../../assets/images/surface_finish.png"><img src="../../../../assets/images/surface_finish.png" alt="Диалог шероховатости с параметром Ra 1.6" loading="lazy" decoding="async" /></a></p>
 <h2 id="datum">База</h2>
 <p>Выберите <strong>База</strong>, укажите расположение и введите букву базы, например <code>A</code>. Проверьте, что знак относится к нужному элементу, а не к соседней кромке. Используйте ту же букву в связанных рамках допусков.</p>
+<p><a href="../../../../assets/images/datum_dialog.png"><img src="../../../../assets/images/datum_dialog.png" alt="База A на чертеже и настройки буквы, масштаба и поворота" loading="lazy" decoding="async" /></a></p>
 <h2 id="gdt">Геометрический допуск</h2>
 <p>Выберите <strong>Геометрический допуск</strong>, укажите место рамки и тип. В программном каталоге доступны допуски формы, профиля, ориентации, расположения и биения.</p>
 <div class="docs-table" role="region" aria-label="Прокручиваемая таблица" tabindex="0"><table>
@@ -99,6 +125,7 @@
 <p><strong>Примечание.</strong> Обозначение передаёт заданное инженером требование. Его вставка не измеряет отклонение модели и не подбирает значение допуска.</p>
 </blockquote>
 <p>Предопределённые значения можно установить в <a href="../../settings/annotation-defaults/#symbols">настройках обозначений</a>.</p>
+<p><a href="../../../../assets/images/geometric_tolerance.png"><img src="../../../../assets/images/geometric_tolerance.png" alt="Допуск перпендикулярности 0,02 относительно базы A и его настройки" loading="lazy" decoding="async" /></a></p>
 </div>
       <nav class="docs-pagination" aria-label="Разделы"><a class="docs-previous" href="../dimensions/"><span>Предыдущая статья</span><strong>Размеры и обозначения</strong></a><a class="docs-next" href="../views/"><span>Следующая статья</span><strong>Виды, разрезы, выносные элементы и позиции</strong></a></nav>
     </main>
