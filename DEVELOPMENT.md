@@ -45,7 +45,7 @@ If a file is missing, the generator uses a screenshot placeholder. Run `npm run 
 
 ## Publishing
 
-Put `MiniCADvX.Y.Z-source.zip` and the portable `MiniCADvX.Y.Z.zip` in the Git-ignored `dist/` directory. The source archive must contain `pyproject.toml` and `scripts/ps1/build.ps1` at its project root. The installer build runs that script to compile the Windows x64 GUI and CLI. Install uv, the MSVC C++ Build Tools, and Inno Setup 6.3 or later. Rust and Cargo are needed if uv has to build the native Rust dependency on this machine. Pass `-InnoSetupPath` if `ISCC.exe` is in a custom location.
+Put `MiniCADvX.Y.Z-source.zip` and the Windows x64 portable `MiniCADvX.Y.Z.zip` in the Git-ignored `dist/` directory. The installer packages the GUI and CLI directly from the portable archive, so both downloads contain the same binaries. Building setup requires only Inno Setup 6.3 or later; Python, uv, compilers, and dependency downloads are not needed. Pass `-InnoSetupPath` if `ISCC.exe` is in a custom location.
 
 Update the version in `features.md`, `features_ru.md`, and `README.md`, then run `npm run build`. To check the site and build the installer without committing or publishing, run:
 

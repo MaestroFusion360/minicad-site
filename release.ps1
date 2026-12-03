@@ -77,8 +77,9 @@ try {
     $tagPush = "${tagRef}:$tagRef"
     $localTag = Invoke-Checked git tag --list $tag
     $changes = Invoke-Checked git status --porcelain
-    if ($localTag -and ($changes -or (Invoke-Checked git rev-parse "$tagRef^{commit}") -ne $commit)) {
-        throw "Local tag $tag already exists. Use its clean release commit to retry."
+    if ($localTag) {
+        if ($changes) { throw "Commit pending changes before retrying release $tag." }
+        Invoke-Checked git merge-base --is-ancestor "$tagRef^{commit}" $commit
     }
     if ($changes -and -not $DryRun -and [string]::IsNullOrWhiteSpace($Message)) {
         throw 'Pass -Message to commit the pending changes for the release.'
@@ -145,15 +146,19 @@ try {
     }
 
     Invoke-Checked git push --dry-run --atomic origin $branchPush $tagPush
-    Invoke-Checked git push origin $tagPush
+    # Publish the release commit and its tag together before creating the release.
+    Invoke-Checked git push --atomic origin $branchPush $tagPush
     if (-not $release) {
-        Invoke-Checked $gh release create $tag --repo $repository --verify-tag --draft --title "MiniCAD $Version" --notes-from-tag
+        Invoke-Checked $gh release create $tag --repo $repository --verify-tag --draft --title "MiniCAD $Version" --notes "Release $Version"
     }
     Invoke-Checked $gh release upload $tag @assets --repo $repository --clobber
     $release = Get-GitHubRelease
     if (-not $release -or -not $release.isDraft) { throw "Expected a draft release for $tag." }
     Assert-ReleaseAssets $release $files
     Invoke-Checked $gh release edit $tag --repo $repository --draft=false
-    Invoke-Checked git push origin $branchPush
+    $release = Get-GitHubRelease
+    if (-not $release -or $release.isDraft) { throw "Release $tag was not published." }
+    Assert-ReleaseAssets $release $files
+    Write-Host "Published $($release.url)"
 }
 finally { Pop-Location }
