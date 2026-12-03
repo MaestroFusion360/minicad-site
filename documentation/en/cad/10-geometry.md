@@ -1,6 +1,6 @@
 # Creating Geometry
 
-Commands in the **Draw** menu create precise DXF objects. Pick points in the drawing with snapping or enter numbers in the command parameter panel.
+Commands in the **Draw** menu create precise DXF objects. Pick points in the drawing with [snapping](doc:cad/snapping) or enter numbers in the command parameter panel.
 
 ## Choosing a Command {#commands}
 

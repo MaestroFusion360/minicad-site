@@ -68,7 +68,7 @@
         {
           "id": "panels",
           "heading": "Landmarks in the Window",
-          "text": "Where What is there Menus and toolbars File, editing, view and current workspace commands Command parameters in CAD Precise input of coordinates, sizes and settings for the selected operation Layers Visibility, locking and display of drawing objects by layer Document manager Sheets of the active drawing, formats and forms when decoration is enabled CAM panel Setup, operation list and tools for preparing machining 3D Objects Body list and scene operations Documents and sheets have their own cameras and edit histories. If a text editor or a CAM operation is open, finish it with the apply command or cancel it first. After that you can switch the document or sheet."
+          "text": "Where What is there Menus and toolbars File, editing, view and current workspace commands Command parameters in CAD Precise input of coordinates, sizes and settings for the selected operation Layers Visibility, locking and display of drawing objects by layer Document manager Sheets of the active drawing, formats and forms when decoration is enabled CAM panel Setup, operation list and tools for preparing machining 3D Objects Body list and scene operations Each document has its own edit history, shared by its sheets. Each sheet retains its own view. Undo and redo follow the document's edits and switch sheets when necessary. If a text editor or a CAM operation is open, finish it with the apply command or cancel it first. After that you can switch the document or sheet. File → Recent Files lists up to ten recently opened drawings and STEP/STL models together. Hover over an entry to see its full path."
         },
         {
           "id": "view",
@@ -122,7 +122,7 @@
         {
           "id": "snapping",
           "heading": "Choosing Snaps",
-          "text": "For precise drawing, enable only the snaps you need. Grid, points, centers, midpoints, ends, intersections and nearest points are available. For example, ends are useful for a dimension between faces, and centers are useful for marking a hole axis. The grid step is specified in world millimetres and is preserved when you zoom. Tip. To temporarily remove grid snapping, turn off the grid. Object snaps remain available."
+          "text": "For precise drawing, enable only the snaps you need. Grid, points, centers, midpoints, ends, intersections and nearest points are available. For example, ends are useful for a dimension between faces, and centers are useful for marking a hole axis. The grid step is specified in world millimetres and is preserved when you zoom. Tip. To temporarily remove grid snapping, turn off the grid. Object snaps remain available. See object and grid snapping for the Snap menu options and a drawing example."
         }
       ]
     },
@@ -155,6 +155,33 @@
           "id": "example",
           "heading": "Example: a Contour with Holes",
           "text": "Draw the outer rectangle on the contour layer. Make the holes layer current. Draw a circle at center (20, 15) with a radius of 2.5 mm. If needed, repeat the object with an array or copy. In Measure → Object mode, check the circle diameter. Save the drawing. For a pocket or an extrusion, the boundary must be closed. If the lines and arcs were drawn separately, make sure their end points really coincide."
+        }
+      ]
+    },
+    {
+      "path": "cad/snapping/",
+      "title": "Object and Grid Snapping",
+      "section": "2D Drafting",
+      "passages": [
+        {
+          "id": "",
+          "heading": "",
+          "text": "Use the Snap menu or toolbar in CAD to place a point on existing geometry or at a grid intersection. Each snap type can be enabled separately. The menu also has Enable All Snap Types and Disable All Snap Types."
+        },
+        {
+          "id": "snap-types",
+          "heading": "Snap Types",
+          "text": "Snap menu item Target Snap to Grid The nearest grid intersection, relative to the active coordinate system's origin. Snap to Points DXF POINT objects, construction-line base points and spline control points. Snap to Center Points Centers of circles, arcs and ellipses. Snap to Mid Points Midpoints of line and arc segments. For a circle, this mode also offers its center and four quadrant points. Snap to End Points Ends of lines, arcs and open curves, including segment ends in polylines. Snap to Intersections Intersections of supported drawing geometry, such as two lines or a line and an arc. Snap to Entity The closest point on supported geometry near the pointer, even between endpoints and midpoints."
+        },
+        {
+          "id": "pick-point",
+          "heading": "Picking a Point",
+          "text": "Enable the snap types you need and start a command that asks for a point, such as Draw → Line or Measure in two-point distance mode. Move the pointer near the target. A small circle marks the position MiniCAD will use. Click when the marker is on the intended point. If the marker lands on a nearby feature, turn off unrelated snap types or zoom in. MiniCAD checks enabled point targets and intersections first, then the closest point on an entity, then the grid. For example, to start a new line exactly where an arc ends, enable Snap to End Points, start Line, and hover near the arc end. Click when the circle marks the endpoint, then specify the second point."
+        },
+        {
+          "id": "grid-input",
+          "heading": "Grid and Numeric Input",
+          "text": "F9 toggles grid snapping. F7 or Ctrl+G shows or hides the grid. Hiding the grid turns off grid snapping. Change the spacing in the Grid field. To place a point by its coordinates, use numeric input."
         }
       ]
     },
@@ -204,6 +231,28 @@
           "id": "centerlines",
           "heading": "Rectangle Center Lines",
           "text": "When drawing a rectangle, enable Center lines if you need center lines together with the contour. For example, for a 100 × 60 mm rectangle from (0, 0) to (100, 60) they pass through (50, 30). Check the direction and display of the lines on the selected layer. The color of axes and related center lines is configured in Options → Colors. To position other geometry precisely, use snapping."
+        }
+      ]
+    },
+    {
+      "path": "cad/text/",
+      "title": "Adding and Moving Text",
+      "section": "2D Drafting",
+      "passages": [
+        {
+          "id": "",
+          "heading": "",
+          "text": "In CAD, confirm text in the Text dialog and then drag it directly on the drawing with the left mouse button to adjust its position."
+        },
+        {
+          "id": "insert",
+          "heading": "Insert Text and Symbols",
+          "text": "Choose Draw → Text and click two opposite corners of the text area. The second click opens the Text dialog. Enter the text. Set the font, character height, style and alignment. To insert a technical symbol at the cursor, open Symbols, choose a category and click the symbol. Click Apply to insert the text in the drawing and return to Select. The MiniCAD Text dialog with the Symbols menu open and the text area marked on the drawing"
+        },
+        {
+          "id": "drag",
+          "heading": "Drag Text to a New Position",
+          "text": "In Select, press and hold the left mouse button directly on the text. Drag the text across the drawing and release the button at the new position. No Move command is needed. This works for editable DXF TEXT and MTEXT objects on unlocked layers. Press Esc before releasing to cancel the drag, or Ctrl+Z to undo a completed move. To change the text or its formatting, double-click it to open the editor again."
         }
       ]
     },
@@ -284,7 +333,7 @@
         {
           "id": "properties",
           "heading": "Object Properties",
-          "text": "Double-click to open the properties of the selected object. The fields depend on its type. Object or property group What you can check or change Line Position and dimensions in the available line fields. Circle and arc Center, radius or diameter, and angular parameters for an arc. Polyline A vertex, its coordinates, bulge, closure and available dimensions. Spline A control point and its coordinates. TEXT / MTEXT Text, height, font, style and alignment. The dialog shows a preview. Display Layer, color, linetype and lineweight. Configure inheritance properties where they are available. When changing position by ordinary dragging, consider the available commands. Move arbitrary geometry with the Move tool. Text and permitted vertex markers have their own editing."
+          "text": "Double-click to open the properties of the selected object. The fields depend on its type. Object or property group What you can check or change Line Position and dimensions in the available line fields. Circle and arc Center, radius or diameter, and angular parameters for an arc. Polyline A vertex, its coordinates, bulge, closure and available dimensions. Spline A control point and its coordinates. TEXT / MTEXT Text, height, font, style and alignment. The dialog shows a preview. Display Layer, color, linetype and lineweight. Configure inheritance properties where they are available. Move arbitrary geometry with the Move tool. You can drag text directly on the drawing with the left mouse button. Editable vertex markers also support dragging."
         },
         {
           "id": "selection",
@@ -348,7 +397,34 @@
         {
           "id": "operations",
           "heading": "Editing and Checking a Body",
-          "text": "Boolean and edge operations Use Boolean to combine two exact bodies: Union joins their volumes, subtraction removes the tool body from the base body, and intersection keeps their shared volume. Check which body is the base and which is the tool before applying the operation. For a fillet or chamfer, select the body edges. The two-distance chamfer mode also needs a reference face that contains the selected edges. Rectangular body array: six cubes Start from the original untransformed 50 × 50 × 50 mm box. Select its top-level body row in Objects and choose Rectangular array. Choose the XY plane, counts 3 and 2, steps 70 mm and 70 mm, and grid angle 0°. Apply the array. The result has six bodies, including the original: three along X and two along Y. Each step is the displacement between corresponding points on adjacent bodies, so the 50 mm cubes have 20 mm gaps. Six 50 mm cubes in a 3 × 2 rectangular body array with 70 mm steps Both counts include the original position; the total number of placements is their product. The plane defines the two array directions. The grid angle rotates those directions within that plane without rotating the bodies themselves. To make a single row, set the second count to 1. Circular body array: six positions around Z Start again with one untransformed box. Use Base point and Position to move its minimum bounding-box corner to (100, 0, 0). Select the box body row and choose Circular array. Set count 6, total angle 360°, axis Z and center (0, 0, 0). Enable Rotate copies and apply. Six cubes, including the original, are placed at 60° intervals around Z, with their orientations rotating around the array center. Six cubes arranged around the world Z axis in a full circular array A full 360° array does not add another copy at the endpoint. For a partial arc with more than one placement, the total angle spans the first and last positions: for example, count 3 and 180° give 90° intervals. With Rotate copies off, each body's orientation stays unchanged while its base point follows the circle. Move the source away from the array axis before creating the array so the copies do not overlap at the center. Repeating a feature instead of a body Selecting top-level body rows creates body copies. To repeat a supported recorded operation, such as a hole, select its single child row in Objects before choosing an array. That repeats the feature on its body rather than creating a set of whole cubes. Keep all repeated cuts within the intended body and inspect the result. Checking and saving To place a body, use the base point, position and transformations. To inspect internal geometry or split a body, use sections. In the body properties, check the overall dimensions, area and volume. The original cube has a volume of 125000 mm³; mass calculation uses the assigned density. These solid operations require an exact B-Rep, such as a primitive or a STEP body. Before closing the document, save the required geometry."
+          "text": "Boolean and edge operations Use Boolean to combine two exact bodies: Union joins their volumes, subtraction removes the tool body from the base body, and intersection keeps their shared volume. Check which body is the base and which is the tool before applying the operation. For a fillet or chamfer, select the body edges. The two-distance chamfer mode also needs a reference face that contains the selected edges. See selecting bodies, faces, edges and points for the selection controls in 3D View. Rectangular body array: six cubes Start from the original untransformed 50 × 50 × 50 mm box. Select its top-level body row in Objects and choose Rectangular array. Choose the XY plane, counts 3 and 2, steps 70 mm and 70 mm, and grid angle 0°. Apply the array. The result has six bodies, including the original: three along X and two along Y. Each step is the displacement between corresponding points on adjacent bodies, so the 50 mm cubes have 20 mm gaps. Six 50 mm cubes in a 3 × 2 rectangular body array with 70 mm steps Both counts include the original position; the total number of placements is their product. The plane defines the two array directions. The grid angle rotates those directions within that plane without rotating the bodies themselves. To make a single row, set the second count to 1. Circular body array: six positions around Z Start again with one untransformed box. Use Base point and Position to move its minimum bounding-box corner to (100, 0, 0). Select the box body row and choose Circular array. Set count 6, total angle 360°, axis Z and center (0, 0, 0). Enable Rotate copies and apply. Six cubes, including the original, are placed at 60° intervals around Z, with their orientations rotating around the array center. Six cubes arranged around the world Z axis in a full circular array A full 360° array does not add another copy at the endpoint. For a partial arc with more than one placement, the total angle spans the first and last positions: for example, count 3 and 180° give 90° intervals. With Rotate copies off, each body's orientation stays unchanged while its base point follows the circle. Move the source away from the array axis before creating the array so the copies do not overlap at the center. Repeating a feature instead of a body Selecting top-level body rows creates body copies. To repeat a supported recorded operation, such as a hole, select its single child row in Objects before choosing an array. That repeats the feature on its body rather than creating a set of whole cubes. Keep all repeated cuts within the intended body and inspect the result. Checking and saving To place a body, use the base point, position and transformations. To inspect internal geometry or split a body, use sections. In the body properties, check the overall dimensions, area and volume. The original cube has a volume of 125000 mm³; mass calculation uses the assigned density. These solid operations require an exact B-Rep, such as a primitive or a STEP body. Before closing the document, save the required geometry."
+        }
+      ]
+    },
+    {
+      "path": "modeling/selection/",
+      "title": "Selecting Bodies, Faces, Edges and Points",
+      "section": "3D View",
+      "passages": [
+        {
+          "id": "",
+          "heading": "",
+          "text": "In 3D View, choose a whole body in the Objects list or on the model. In the 3D Objects panel, the Selection filter controls how you pick geometry for the active operation or Measure. Its options are Auto, Points, Edges and Faces."
+        },
+        {
+          "id": "bodies",
+          "heading": "Select a Body",
+          "text": "Click a top-level row in Objects to select the whole body. Child rows are recorded operations, such as a hole. To select directly on the model, use Auto with a body operation such as Transform, then click the body. Ctrl + click adds a body to the selection or removes it. Click empty space to clear the selection. To select multiple bodies with a window, hold Shift and drag with the left mouse button in body selection mode. Drag left to right to select bodies fully inside the window, or right to left to also select bodies that cross it. Hold Ctrl as well to add the results to the current selection."
+        },
+        {
+          "id": "faces-edges",
+          "heading": "Select a Face or Edge",
+          "text": "Select one visible B-Rep body in Objects, such as a STEP body or a primitive. Choose Faces or Edges under Selection. Move the pointer over the required face or edge to highlight it, then click it. For Fillet / Chamfer, selecting a face adds its boundary edges. Auto on that operation picks edges. For an operation that needs a planar reference, such as Holes, use its Select button and click the required planar face. For distance measurements between surface points on an STL mesh, use Measure with Auto."
+        },
+        {
+          "id": "points",
+          "heading": "Pick a Point",
+          "text": "Choose Points and hover near the feature until a marker and X, Y, Z coordinates appear. Available snaps include solid vertices, midpoints of straight and circular edges, circle centers, and centers of planar faces when the center falls on the face. You can also pick the world origin or the center of a body's bounding box. For example, select the body, open Base point, choose Points, and click a highlighted vertex. MiniCAD enters its coordinates as a Custom base point. Click Apply to set it. See base point and positioning for the next steps. For measurements, open Measure and pick the elements in the view. Choose Points for a midpoint or center. In Auto, measurement tries a vertex first, then an edge, then a face."
         }
       ]
     },
@@ -365,7 +441,7 @@
         {
           "id": "formats",
           "heading": "Choosing a Format",
-          "text": "Format Purpose STEP Exact bodies and assemblies. MiniCAD reads components and uses B-Rep geometry for solid operations and exact projections. STL A triangle mesh for viewing and auxiliary use in CAM. The mesh resolution is already defined by the source file."
+          "text": "Format Purpose STEP Exact bodies and assemblies. MiniCAD reads components and uses B-Rep geometry for solid operations and DXF projections. STL A triangle mesh for viewing and auxiliary use in CAM. The mesh resolution is already defined by the source file."
         },
         {
           "id": "profiles",
@@ -375,7 +451,7 @@
         {
           "id": "handoff",
           "heading": "Projections and Machining Geometry",
-          "text": "To CAD converts the selected exact 3D object into editable 2D drawing entities in the active document. It works with STEP bodies and B-Rep primitives; an STL mesh cannot be transferred as exact views. The original 3D object remains in the scene. Open the STEP model through File → Import STEP in 3D View. Select the required body in 3D Objects → Objects. If necessary, use Position and Transform to orient the body relative to the world axes. Orbiting the camera or choosing a face of the ViewCube changes the viewing direction, not the body's placement used by To CAD. Click To CAD at the bottom of the 3D Objects panel. The Views to CAD dialog opens. Select the required views or sections and click OK. At least one checkbox must be selected. Top, Front and Right are checked by default; clear any you do not need. MiniCAD switches to CAD and adds the geometry on separate layers. Before editing, choose which layers to display as described below. Views to CAD dialog with Top, Front and Right selected and the available section options Standard views contain visible edges and silhouette outlines; hidden edges are omitted. A side projection therefore may not show an internal bore. Use a longitudinal section when you need the inside profile."
+          "text": "To CAD converts the selected exact 3D object into editable 2D drawing entities in the active document. It works with STEP bodies and B-Rep primitives; an STL mesh cannot be transferred as exact views. The original 3D object remains in the scene. Open the STEP model through File → Import STEP in 3D View. Select the required body in 3D Objects → Objects. If necessary, use Position and Transform to orient the body relative to the world axes. Orbiting the camera or choosing a face of the ViewCube changes the viewing direction, not the body's placement used by To CAD. Click To CAD at the bottom of the 3D Objects panel. The Views to CAD dialog opens. Select the required views or sections and click OK. At least one checkbox must be selected. Top, Front and Right are checked by default; clear any you do not need. MiniCAD switches to CAD and adds the geometry on separate layers. Before editing, choose which layers to display as described below. Views to CAD dialog with Top, Front and Right selected and the available section options Standard views contain visible edges and silhouette outlines. A side projection may omit an internal bore, so use a longitudinal section when you need the inside profile. In views and sections, lines, circles and circular arcs retain their native DXF types. MiniCAD samples other curves as polylines with a deflection setting of 0.02 mm. The same conversion applies to the CAM_REFERENCE outline."
         },
         {
           "id": "projection-layers",
@@ -395,7 +471,7 @@
         {
           "id": "save",
           "heading": "Saving the Result",
-          "text": "Ordinary saving of the active document writes DXF or CNC. The 3D scene itself lives in the session. Export the required bodies or the assembly to STEP if the geometry must be preserved outside the session. STEP preserves shapes and placement, but MiniCAD's own operation history is not transferred into it."
+          "text": "Ordinary saving of the active document writes DXF or CNC. To save 3D geometry outside the session, choose File → Export STEP/STL in 3D View. If the scene has several bodies, choose Active object or Entire scene. Active object writes the active body's geometry in its current placement. Entire scene exports the bodies together. In STEP, that option uses XCAF to preserve the assembly hierarchy, placements, colors, material metadata and repeated components. MiniCAD's editable operation history stays in the session."
         }
       ]
     },
@@ -577,7 +653,7 @@
         {
           "id": "text",
           "heading": "Inserting Text",
-          "text": "Choose Draw → Text and specify two opposite corners of the region. Enter the text, height, font, style and alignment. Check line wrapping and click Apply. To get started, set a two-line note and change the region width. Existing TEXT and MTEXT objects are edited by double-clicking."
+          "text": "Choose Draw → Text and specify two opposite corners of the region. Enter the text, height, font, style and alignment. Check line wrapping and click Apply. To get started, set a two-line note and change the region width. Existing TEXT and MTEXT objects are edited by double-clicking. See adding symbols and dragging text for the Text dialog and direct positioning on the drawing."
         }
       ]
     },
@@ -643,7 +719,7 @@
         {
           "id": "sheets",
           "heading": "Preparing Sheets",
-          "text": "Enable decoration in the Options dialog and open the Document manager. Add sheets to the active DXF. Choose the format and the form for the first or subsequent sheet. Fill in the title block fields as described below. Check the placement of views and dimensions on each sheet."
+          "text": "Enable decoration in the Options dialog and open the Document manager. Add sheets to the active DXF. Choose the format and the form for the first or subsequent sheet. Fill in the title block fields as described below. Check the placement of views and dimensions on each sheet. Undo and redo follow the shared document history. If a change belongs to another sheet, MiniCAD switches to that sheet."
         },
         {
           "id": "print",
@@ -665,7 +741,7 @@
         {
           "id": "",
           "heading": "",
-          "text": "The Setup links stock, the work coordinate system, the program number and the postprocessor to the operations. Start with it if you plan to simulate the remaining stock or send jobs to a simulator. Contour milling in the MiniCAD CAM workspace"
+          "text": "The Setup links stock, the work coordinate system, the program number and the postprocessor to the operations. Start with it if you plan to simulate the remaining stock or send jobs to a simulator. MiniCAD supports one CAM Setup per document, shared across all sheets. Multiple independent Setups in the same document are not supported. See CAM setup and toolpath limitations. Contour milling in the MiniCAD CAM workspace"
         },
         {
           "id": "stock",
@@ -702,7 +778,7 @@
         {
           "id": "strategies",
           "heading": "Choosing an Operation",
-          "text": "Strategy Input and result Contour2D An open or closed profile, side, direction, lead-in, lead-out and number of passes. The toolpath follows the profile. Pocket A closed boundary and islands, depth and stepover. The cutter fills the available region. Adaptive The region boundary, optimal load and geometric tolerance. A toolpath with leads and linked passes limits the load in supported geometry. Open Pocket An open wall and, when a Setup exists, the stock bounds. See the dedicated article. Face The machining boundary and the pass direction. Zigzag and one-way passes are available. Engrave Supported TEXT/MTEXT. The result follows the font outlines. Chamfer A profile and a chamfer mode with the working tool parameters. Drilling, boring and thread milling are described in hole machining."
+          "text": "Strategy Input and result Contour2D An open or closed profile, side, direction, lead-in, lead-out and number of passes. The toolpath follows the profile. Pocket A closed boundary and islands, depth and stepover. The cutter fills the available region. Adaptive The region boundary, optimal load and geometric tolerance. A toolpath with leads and linked passes limits the load in supported geometry. Adaptive Outside clears stock around a closed part profile and requires a Milling Setup with rectangular stock. Open Pocket An open wall and, when a Setup exists, the stock bounds. See the dedicated article. Face The stock bounds from Setup and the pass direction. Zigzag and one-way passes are available. Overrun adds travel on each end of a pass beyond the stock boundary and cutter radius. Engrave Supported TEXT/MTEXT. The result follows the font outlines. Chamfer A profile and a chamfer mode with the working tool parameters. Drilling, boring and thread milling are described in hole machining. Milling has no general Toolpath Extensions command for extending or widening a calculated path. Lead-in and Lead-out in supported operations, such as Contour2D, add approach and exit moves without extending the original path. Face uses the separate Overrun parameter described above. See CAM setup and toolpath limitations."
         },
         {
           "id": "example",
@@ -751,7 +827,7 @@
         {
           "id": "drilling",
           "heading": "Drilling Cycles",
-          "text": "Cycle What the mode specifies G81 Simple axial drilling G82 Drilling with a P dwell G83 Drilling with a Q peck step and retracts. The P dwell is set when required. G84 Tapping with feed and pitch parameters Choose Drilling, specify the holes and the drill, and check the top plane, depth, R plane and safe height. For example, you can select only circles with a 5 mm diameter and exclude holes of other sizes. Check the number of centers and their traversal order after calculation. Output of individual drilling moves is also supported. The cycle form and dwell units are determined by the postprocessor."
+          "text": "Cycle What the mode specifies G81 Simple axial drilling G82 Drilling with a P dwell G83 Drilling with a peck step and retracts. Fanuc uses Q for the step and P for dwell. G84 Tapping with feed and pitch parameters Choose Drilling, specify the holes and the drill, and check the top plane, depth, R plane and safe height. For example, you can select only circles with a 5 mm diameter and exclude holes of other sizes. Check the number of centers and their traversal order after calculation. Output of individual drilling moves is also supported. The postprocessor determines the controller syntax and dwell units. For G83, Heidenhain iTNC 530 emits Cycle 203 and Sinumerik 840D emits CYCLE83. Both carry the peck depth. Only Fanuc carries the entered peck dwell into the NC output."
         },
         {
           "id": "helix",
@@ -768,7 +844,7 @@
         {
           "id": "",
           "heading": "",
-          "text": "Turning CAM calculates two-axis XZ toolpaths for cylindrical stock. Turning Setup uses Fanuc Turn Type A."
+          "text": "Turning CAM calculates two-axis XZ toolpaths for cylindrical stock. Turning Setup uses Fanuc Turn Type A. Turning uses the document's single CAM Setup. Multiple independent Setups in the same document are not supported. See CAM setup and toolpath limitations."
         },
         {
           "id": "coordinates",
@@ -778,7 +854,7 @@
         {
           "id": "stock",
           "heading": "Stock Dimensions",
-          "text": "In CAM, open Setup and choose the turning type. Specify the outer diameter, the length and the Z coordinate of the front face. For boring, specify the pilot bore diameter. Check the work origin. When selecting on the drawing, two corners of the Z/radius rectangle are used. The radial dimension is converted to a diameter. Apply the parameters and move on to tool selection. For a sample stock, specify an outer diameter of 50 mm, a length of 70 mm and the front face at Z0. For internal machining, specify the existing hole and check that the cutting part enters it."
+          "text": "In CAM, open Setup and choose the turning type. Specify the outer diameter, the length and the Z coordinate of the front face. For boring or internal roughing (ID), specify the existing pilot bore diameter. Check the work origin. When selecting on the drawing, two corners of the Z/radius rectangle are used. The radial dimension is converted to a diameter. Apply the parameters and move on to tool selection. For a sample stock, specify an outer diameter of 50 mm, a length of 70 mm and the front face at Z0. For internal roughing, the selected insert must fit into the existing bore with the required clearance."
         },
         {
           "id": "tools",
@@ -805,12 +881,22 @@
         {
           "id": "operations",
           "heading": "Choosing an Operation",
-          "text": "Operation What to select Result Face The end face, the depth of cut and the approach Radial facing passes Rough The profile, OD or an available ID side, the radial step and the allowance A sequence of roughing passes Finish The profile, the insert and the cutting data A pass with tool nose radius compensation Groove An available groove profile, the side and the insert width Plunges from the selected entry Boring The internal profile and the pilot bore Passes in the available hole region Lathe Drilling The drill, the depth to the tip, the peck step and the safe clearance Moves along X0 along Z, with retracts when the peck step is non-zero For threading with a tool, see turning threads G32."
+          "text": "Operation What to select Result Face The target face Z, the axial depth per pass and the approach Radial facing passes at successive Z positions up to the target face Rough One open profile or a closed axial outline, OD or ID, the radial step and radial allowance A sequence of roughing passes Finish The profile, the insert and the cutting data A pass with tool nose radius compensation Groove An available groove profile, the side and the insert width Plunges from the selected entry Boring The internal profile and the pilot bore Passes in the available hole region Lathe Drilling The drill, the depth to the tip, the peck step and the safe clearance Moves along X0 along Z, with retracts when the peck step is non-zero In Face, use the Passes tab to set Z end and Depth of cut. The first is the target face coordinate. The second is the maximum axial depth removed per facing pass. For threading with a tool, see turning threads G32. Turning does not implement Toolpath Extensions. The selected turning operation determines the approach and retract moves. These moves do not extend the original toolpath. See CAM setup and toolpath limitations."
+        },
+        {
+          "id": "rough-profile",
+          "heading": "Roughing Profile and Tool Access",
+          "text": "Rough accepts an open profile made of a single line or arc, or a connected chain of lines and arcs. You can also select an unambiguous closed outline of the part's axial section. In a closed outline MiniCAD extracts the outer surface for OD or the inner surface at a positive radius for ID. For ID, enter the actual pilot bore diameter in Turning Setup. MiniCAD rejects generation if the stock has no bore or the selected insert cannot fit through it with the required clearance."
+        },
+        {
+          "id": "rough-allowance",
+          "heading": "Roughing Allowance",
+          "text": "Rough supports radial allowance only. When applying the allowance, MiniCAD offsets only the radial coordinate of the source profile. There is no separate axial allowance along Z for faces or shoulders. The target Z in Face controls the facing operation."
         },
         {
           "id": "example",
           "heading": "Roughing Pass Example",
-          "text": "Select an unambiguous chain of the outer profile. Check the direction arrows. In the Rough operation, choose OD, the insert and the radial step. Specify the allowance, feed, speed and spindle direction. Generate the toolpath. Make sure the approach sections stay outside the stock and the target diameters are correct. For comparison, create a finish operation on the same profile and run playback. When drilling, the depth refers to the drill tip. For a through hole of full diameter, account separately for the tip shape and the available exit. For a groove, the command assumes that the entry region is accessible. Check the conditions after the preceding operations."
+          "text": "Select the outer profile or the closed outline of the axial section. Check the direction arrows. In the Rough operation, choose OD, the insert and the radial step. Specify the radial allowance, feed, speed and spindle direction. Generate the toolpath. Make sure the approach sections stay outside the stock and the target diameters are correct. For comparison, create a finish operation on the same profile and run playback. When drilling, the depth refers to the drill tip. For a through hole of full diameter, account separately for the tip shape and the available exit. For a groove, the command assumes that the entry region is accessible. Check the conditions after the preceding operations."
         }
       ]
     },
@@ -876,17 +962,17 @@
         {
           "id": "",
           "heading": "",
-          "text": "Cutting creates a single through pass along source DXF lines and arcs. It has a dedicated Setup and the AMADA Laser postprocessor. Cutting geometry on a drawing in the CAM workspace"
+          "text": "Cutting creates a single through pass along source DXF lines and arcs. It uses the Cutting type of CAM Setup and the AMADA Laser postprocessor. Cutting geometry on a drawing in the CAM workspace"
         },
         {
           "id": "setup",
           "heading": "Configuring Cutting",
-          "text": "In CAM, open Setup, choose Cutting and check AMADA Laser. Specify the material code, the thickness code and the G92 coordinates. The thickness code comes from the AMADA database. The value .120 is a code string, so it should not be calculated from the stock thickness along Z. In the Cutting category, add an operation. Select planar lines or arcs, and specify the feed, levels and comment. Calculate the toolpath. In XY, check the order and direction of the cuts. In the NC preview, make sure the beam on and off events match the cuts and transitions."
+          "text": "Cutting uses the document's single CAM Setup. Multiple independent Setups in the same document are not supported. In CAM, open Setup, choose Cutting and check AMADA Laser. Enter the AMADA material and thickness codes manually and set the G92 coordinates. The postprocessor writes the codes together in M102. The value .120 is a code from the AMADA material database. The stock thickness along Z does not determine it. In the Cutting category, add an operation. Select planar lines or arcs, and specify the feed, levels and comment. Calculate the toolpath. In XY, check the order and direction of the cuts. In the NC preview, make sure the beam on and off events match the cuts and transitions."
         },
         {
           "id": "limits",
           "heading": "Limitations",
-          "text": "The toolpath follows the source geometry without kerf compensation. AMADA output uses XY and radius-format arcs. The command does not calculate cutting data from a material table, thermal effects, piercing or etching. CAM playback and Easy G-Code Plot are not available for this category. Important. Check that the selected codes and the manual feed suit the material and the controller. For another process, check the supported postprocessors."
+          "text": "The toolpath follows the source geometry without kerf compensation. AMADA output uses XY and radius-format arcs. The command does not calculate cutting data from a material table, thermal effects, piercing or etching. CAM playback and Easy G-Code Plot are not available for this category. Cutting does not implement Toolpath Extensions or provide Lead-in and Lead-out settings. See CAM setup and toolpath limitations. Important. Check that the selected codes and the manual feed suit the material and the controller. For another process, check the supported postprocessors."
         }
       ]
     },
@@ -974,12 +1060,12 @@
         {
           "id": "controllers",
           "heading": "Supported Output",
-          "text": "Setup Controller CLI identifier Default extension Milling Fanuc Milling fanuc .nc Milling Heidenhain iTNC 530 itnc530 .h Milling Sinumerik 840D sin840d .mpf Turning Fanuc Turn Type A fanuc .nc Cutting AMADA Laser amada_laser .nc Fanuc Milling and Fanuc Turn use different output modes. For a turning profile, the G18 plane and X diameters are used. Cutting sets the beam commands and planar XY motion."
+          "text": "Setup Controller CLI identifier Default extension Milling Fanuc Milling fanuc .nc Milling Heidenhain iTNC 530 itnc530 .h Milling Sinumerik 840D sin840d .mpf Turning Fanuc Turn Type A fanuc .nc Cutting AMADA Laser amada_laser .nc Fanuc Milling and Fanuc Turn use different output modes. Turning uses the G18 plane and X diameters. Turning arcs use I/K by default, or R if the saved Fanuc profile uses radius format. Before changing to the next turning tool, the program outputs M05, M09, G28 U0 W0 and M01 in that order. Cutting sets the beam commands and planar XY motion."
         },
         {
           "id": "export",
           "heading": "Generating an NC Program",
-          "text": "In Setup, specify the controller, the program identifier and the work offset. Open the format settings if necessary. Calculate the operations, check their status and arrange them in manufacturing order. Select the operations to export and run the postprocessor in the CAM panel. In the preview, check the units, order, coordinates, safe levels, compensation and tool changes. Save the NC file. Changing only the milling postprocessor preserves the calculated toolpaths. After changes to the source, tool or working parameters, the calculation can become outdated. The postprocessor uses the saved result and can reject unsuitable or outdated geometry."
+          "text": "In Setup, specify the controller, the program identifier and the work offset. Open the format settings if necessary. Calculate the operations, check their status and arrange them in manufacturing order. Select the operations to export and run the postprocessor in the CAM panel. In the preview, check the units, order, coordinates, safe levels, compensation and tool changes. Save the NC file. Changing only the milling postprocessor preserves the calculated toolpaths. After changes to the source, tool or working parameters, the calculation can become outdated. The postprocessor uses the saved result and can reject unsuitable or outdated geometry. GUI and CLI export check the status of the saved toolpaths and validate events and output coordinates during serialization. The independent validator for the finished NC text is not part of ordinary file export. It runs when MiniCAD generates a program for Easy G-Code Plot."
         },
         {
           "id": "format-editor",
@@ -1087,7 +1173,7 @@
         {
           "id": "commands",
           "heading": "Commands by Task",
-          "text": "Command Purpose inspect, render Check geometry and export SVG cad apply, cad validate Apply or validate a CAD recipe cad fasteners List the available fastener standards and sizes cam generate, cam regenerate Build operations from a recipe or recalculate saved ones cam list, cam stock-removal Read operations and calculate the remainder for a supported milling case cam postprocess Export an NC program from saved operations batch Process a folder from a recipe For the exact parameter list, open the subcommand help, for example minicad cam postprocess --help."
+          "text": "Command Purpose inspect, render Check geometry and export SVG cad apply, cad validate Apply or validate a CAD recipe cad fasteners List the available fastener standards and sizes cam generate, cam regenerate Build operations from a recipe or recalculate saved ones cam validate Calculate operations from a recipe on a private copy without writing an output project cam list, cam stock-removal List operations or calculate the milling stock remainder through an operation on the active sheet. The remainder can be saved as STEP or STL cam postprocess Export an NC program from saved operations 3d extrude, 3d revolve Build STEP or STL bodies from closed DXF profiles, including nested holes and islands batch Process a folder from a recipe For the exact parameter list, open the subcommand help, for example minicad cam postprocess --help."
         },
         {
           "id": "reports",
@@ -1300,17 +1386,42 @@
         {
           "id": "",
           "heading": "",
-          "text": "Check the geometry, the process and the export result separately. Below are the main implementation boundaries for engineering work."
+          "text": "Check the geometry, the machining process and the export result separately."
         },
         {
           "id": "geometry",
           "heading": "CAD, Drawings and 3D",
-          "text": "Drawing frames currently follow GOST only. Frames based on other standards are not supported. The Thread drawing command supports metric threads only; other thread types are not supported. DWG is imported through conversion. Important dimensions and object types must be checked after opening. MiniCAD saves a vector DXF drawing and editable annotations. The display of inactive sheets depends on whether another editor supports MiniCAD's sheet organization. STL provides a mesh. For exact boolean operations and projections, use a STEP body or a B-Rep primitive. The 3D scene belongs to the session of the active document. To preserve geometry for the future, export the bodies separately."
+          "text": ""
+        },
+        {
+          "id": "cad-drawings",
+          "heading": "CAD and technical drawings",
+          "text": "Drawing frames currently follow GOST only; frames based on other standards are not supported. The Thread drawing command supports metric threads only; other thread types are not supported. DXF is supported natively. DWG can be imported through conversion to DXF. Native DWG reading and writing are not supported. Standard fastener macros are limited to built-in catalogues, including six ISO standards, selected GOST standards, and studs under DIN 938 and GOST 22032-76. Custom fastener catalogues and a general sketch-constraint solver are not provided. Automatic dimensions apply to recognized drawing geometry, rather than every possible drawing. CAD can display inches, but CAM and generated NC calculations use millimetres; G20 output is not provided. After importing DWG, check important dimensions and object types. MiniCAD saves vector DXF drawings with editable annotations. Other editors can display inactive sheets only if they support MiniCAD's sheet organization."
+        },
+        {
+          "id": "modeling-3d",
+          "heading": "3D modeling and projects",
+          "text": "3D View is direct B-Rep modeling, not a complete parametric CAD system with a persistent feature tree or constrained 3D sketcher. Editable 3D scenes are session-based. DXF and .cnc do not save the full editable scene; crash-recovery snapshots are not a user-facing project format. Boolean operations, fillets, chamfers, and holes require exact B-Rep bodies; arbitrary STL meshes are not converted into analytical solids. Face-based construction and holes require bounded planar faces, not arbitrary curved faces. Threaded holes do not contain helical thread geometry. Topology references track recorded operations and are not guaranteed stable after independent STEP reimport or model recreation. Body integrity diagnosis is available in the core/CLI; automatic B-Rep repair is not provided. There is no full 3D surface-machining CAM. Sending a 3D model to CAM supplies reference geometry rather than arbitrary-surface toolpaths. DXF views, sections and the CAM_REFERENCE outline preserve lines, circular arcs and circles as native entities. Other curves are sampled as polylines with a deflection setting of 0.02 mm. Use a STEP body or B-Rep primitive for exact boolean operations and for projecting the model into DXF. To preserve 3D geometry beyond the current session, export it to STEP or STL."
         },
         {
           "id": "machining",
           "heading": "CAM and the Machine",
-          "text": "Milling strategies work with supported 2.5D geometry. Inaccessible narrow zones, open chains or incorrect islands require a check of the boundary and the tool. Turning operations are designed for two-axis machining with supported orientations. A toolpath map does not prove the absence of a holder or chuck collision. Cutting follows source lines and arcs. The calculation does not confirm the kerf or the piercing mode. The stock remainder can be partial for unsupported cutting geometry. Compare the source stock, the real tool and the calculated result."
+          "text": ""
+        },
+        {
+          "id": "cam-setup-toolpaths",
+          "heading": "CAM setup and toolpaths",
+          "text": "MiniCAD supports one CAM Setup per document. Multiple independent Setups in the same document are not supported. Milling, Turning and Cutting have no general Toolpath Extensions command for extending or widening a calculated path. Lead-in and Lead-out are available only in supporting operations. They add approach and exit moves without extending the original path. Face milling has its own Overrun parameter for extending passes beyond the stock boundary."
+        },
+        {
+          "id": "milling-cutting-simulation",
+          "heading": "Milling, cutting and simulation",
+          "text": "Without Setup, Open Pocket accepts one simple U-shaped wall without islands. With Setup, wall endpoints must meet stock boundaries and the selected Left/Right side must identify one unambiguous region. Adaptive 2D is experimental for complex geometry. Adaptive Outside requires a Milling Setup with rectangular stock. Rest Milling uses geometric remaining-area estimates; it does not simulate actual stock removal. Cutting follows original geometry with no tool offset; holding tabs and automatic nesting are not provided. AMADA Laser supports manual-feed through cutting. Automatic material-table feeds, etching, pierce timing, and separate files per contour are not implemented. AMADA export rejects helices, non-XY arcs, sloped cuts, and multiple cutting planes within one operation. Laser kerf, thermal effects, piercing, and actual material removal are not verified. AMADA stock Z and operation heights do not set the thickness database code or produce Z commands. Cutting Play and EGP Simulate are disabled. The Fanuc postprocessor outputs G83 peck dwell P. The native Heidenhain iTNC 530 and Sinumerik 840D peck cycles omit the entered dwell. Built-in 3D Play displays paths and reference models. It does not simulate stock removal or fixture collisions. Show stock calculates the milling stock remainder separately. Material-removal simulation from NC output requires a compatible EGP workflow. EGP manifest compatibility and simulation capabilities depend on the corresponding EGP version and supported tool types. The selected operations must have a zero work origin for the MiniCAD handoff. Milling strategies work with supported 2.5D geometry. Check the boundary and tool when a region is too narrow, a chain is open or an island is invalid. For cutting, inspect the selected source lines and arcs. The Stock View result can be partial for unsupported cutting geometry. Compare the source stock, the real tool and the calculated result."
+        },
+        {
+          "id": "turning-nc",
+          "heading": "Turning and NC",
+          "text": "Turning supports two-axis XZ geometry and the Fanuc Turn Type A dialect; live tooling, C/Y axes, and general lathe controller support are not provided. Turning uses explicit moves, including G32 for straight threads. Automatic G70–G76 canned turning cycles are not generated. Thread Turn accepts one straight axial segment and cuts toward decreasing Z (180°), with start Z greater than end Z. Tapers, arcs, and multiple source lines are rejected. Thread-form geometry and material removal are not verified. Turning roughing, finishing, and boring require supported, accessible profiles. Full stock removal and insert-holder/chuck collisions are not verified. Internal roughing (ID) requires an existing pilot bore in the stock. MiniCAD rejects generation if the stock has no bore or the selected insert cannot fit through the bore with the required clearance. Rough supports radial allowance only. A separate axial allowance along Z cannot be set for faces or shoulders. Lathe Drilling depth ends at the drill tip. Core/CLI reports check axial paths and bounds, not complete material removal or holder/chuck clearance. EGP uses its existing drill-point stock model. Groove approaches the selected local opening plus clearance, assuming earlier machining has exposed it; floor-only geometry uses the Setup surface as the missing opening reference. Prior stock removal is not verified. Saved groove toolpaths created with the former edge convention and other outdated toolpaths require regeneration. Built-in postprocessor dialects and formatting profiles are provided, but arbitrary user-defined controllers (for example, dedicated Haas or Okuma profiles) are not built in. Normal GUI and CLI export does not run the independent validator on the finished NC text. It checks saved toolpath status and applies the postprocessor's event and output checks. EGP bundle generation also validates the finished text. CAM JSON v3 is used; full compatibility with legacy v1/v2 files is not provided."
         },
         {
           "id": "checklist",

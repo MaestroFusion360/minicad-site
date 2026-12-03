@@ -12,6 +12,8 @@
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/cad/measure/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/cad/objects/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/cad/reference-lines/</loc></url>
+  <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/cad/snapping/</loc></url>
+  <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/cad/text/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/commands/cli/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/commands/desktop/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/drawings/dimensions/</loc></url>
@@ -34,6 +36,7 @@
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/milling/toolpaths/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/modeling/exchange/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/modeling/sections/</loc></url>
+  <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/modeling/selection/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/modeling/solids/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/modeling/transforms/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/en/postprocessors/nc-export/</loc></url>
@@ -62,6 +65,8 @@
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/cad/measure/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/cad/objects/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/cad/reference-lines/</loc></url>
+  <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/cad/snapping/</loc></url>
+  <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/cad/text/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/commands/cli/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/commands/desktop/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/drawings/dimensions/</loc></url>
@@ -84,6 +89,7 @@
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/milling/toolpaths/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/modeling/exchange/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/modeling/sections/</loc></url>
+  <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/modeling/selection/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/modeling/solids/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/modeling/transforms/</loc></url>
   <url><loc>https://maestrofusion360.github.io/minicad-site/docs/ru/postprocessors/nc-export/</loc></url>

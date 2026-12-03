@@ -62,6 +62,8 @@ Use **Boolean** to combine two exact bodies: **Union** joins their volumes, subt
 
 For a fillet or chamfer, select the body edges. The two-distance chamfer mode also needs a reference face that contains the selected edges.
 
+See [selecting bodies, faces, edges and points](doc:modeling/selection) for the selection controls in 3D View.
+
 **Rectangular body array: six cubes**
 
 1. Start from the original untransformed `50 × 50 × 50 mm` box. Select its top-level body row in **Objects** and choose **Rectangular array**.

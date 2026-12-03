@@ -18,3 +18,5 @@ For precise drawing, enable only the snaps you need. Grid, points, centers, midp
 
 > [!TIP]
 > To temporarily remove grid snapping, turn off the grid. Object snaps remain available.
+
+See [object and grid snapping](doc:cad/snapping) for the Snap menu options and a drawing example.

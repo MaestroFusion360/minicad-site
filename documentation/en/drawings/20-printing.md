@@ -9,6 +9,8 @@ Use sheet decoration to prepare a multi-sheet set with frames, title blocks and 
 3. Fill in the title block fields as described below.
 4. Check the placement of views and dimensions on each sheet.
 
+Undo and redo follow the shared document history. If a change belongs to another sheet, MiniCAD switches to that sheet.
+
 ## Vector Printing {#print}
 
 Press `Ctrl+P` to open printing of the set. The output excludes the grid, markers and selection. When printing to PDF, the set can preserve different page sizes. For a physical printer, the available formats depend on the driver.

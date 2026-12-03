@@ -12,7 +12,7 @@ A postprocessor translates saved toolpaths into a controller dialect. Choose the
 | Turning | Fanuc Turn Type A | `fanuc` | `.nc` |
 | Cutting | AMADA Laser | `amada_laser` | `.nc` |
 
-Fanuc Milling and Fanuc Turn use different output modes. For a turning profile, the `G18` plane and X diameters are used. Cutting sets the beam commands and planar XY motion.
+Fanuc Milling and Fanuc Turn use different output modes. Turning uses the `G18` plane and X diameters. Turning arcs use `I/K` by default, or `R` if the saved Fanuc profile uses radius format. Before changing to the next turning tool, the program outputs `M05`, `M09`, `G28 U0 W0` and `M01` in that order. Cutting sets the beam commands and planar XY motion.
 
 ## Generating an NC Program {#export}
 
@@ -22,6 +22,8 @@ Fanuc Milling and Fanuc Turn use different output modes. For a turning profile, 
 4. In the preview, check the units, order, coordinates, safe levels, compensation and tool changes. Save the NC file.
 
 Changing only the milling postprocessor preserves the calculated toolpaths. After changes to the source, tool or working parameters, the calculation can become outdated. The postprocessor uses the saved result and can reject unsuitable or outdated geometry.
+
+GUI and CLI export check the status of the saved toolpaths and validate events and output coordinates during serialization. The independent validator for the finished NC text is not part of ordinary file export. It runs when MiniCAD generates a program for [Easy G-Code Plot](doc:simulation/egp).
 
 ## Formatting Editor and Preview {#format-editor}
 

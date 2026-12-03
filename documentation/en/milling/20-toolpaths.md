@@ -10,13 +10,15 @@ The strategy determines how the tool motion is derived from DXF geometry. First 
 | --- | --- |
 | Contour2D | An open or closed profile, side, direction, lead-in, lead-out and number of passes. The toolpath follows the profile. |
 | Pocket | A closed boundary and islands, depth and stepover. The cutter fills the available region. |
-| Adaptive | The region boundary, optimal load and geometric tolerance. A toolpath with leads and linked passes limits the load in supported geometry. |
+| Adaptive | The region boundary, optimal load and geometric tolerance. A toolpath with leads and linked passes limits the load in supported geometry. Adaptive Outside clears stock around a closed part profile and requires a Milling Setup with rectangular stock. |
 | Open Pocket | An open wall and, when a Setup exists, the stock bounds. See the [dedicated article](doc:milling/open-pocket). |
-| Face | The machining boundary and the pass direction. Zigzag and one-way passes are available. |
+| Face | The stock bounds from Setup and the pass direction. Zigzag and one-way passes are available. Overrun adds travel on each end of a pass beyond the stock boundary and cutter radius. |
 | Engrave | Supported TEXT/MTEXT. The result follows the font outlines. |
 | Chamfer | A profile and a chamfer mode with the working tool parameters. |
 
 Drilling, boring and thread milling are described in [hole machining](doc:milling/holes).
+
+Milling has no general Toolpath Extensions command for extending or widening a calculated path. Lead-in and Lead-out in supported operations, such as Contour2D, add approach and exit moves without extending the original path. Face uses the separate **Overrun** parameter described above. See [CAM setup and toolpath limitations](doc:limits/scope#cam-setup-toolpaths).
 
 ## Calculating an Outer Contour {#example}
 

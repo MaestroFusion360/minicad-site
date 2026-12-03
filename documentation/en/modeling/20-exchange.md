@@ -6,7 +6,7 @@ Open STEP or STL through the **File** menu. The model is added to the 3D scene o
 
 | Format | Purpose |
 | --- | --- |
-| STEP | Exact bodies and assemblies. MiniCAD reads components and uses B-Rep geometry for solid operations and exact projections. |
+| STEP | Exact bodies and assemblies. MiniCAD reads components and uses B-Rep geometry for solid operations and DXF projections. |
 | STL | A triangle mesh for viewing and auxiliary use in CAM. The mesh resolution is already defined by the source file. |
 
 ## Body from a DXF Profile {#profiles}
@@ -25,7 +25,7 @@ Select a closed planar profile in CAD and use **File → Export STEP/STL**. For 
 
 [![Views to CAD dialog with Top, Front and Right selected and the available section options](/assets/images/to_cad_dialog.webp)](/assets/images/to_cad_dialog.webp)
 
-Standard views contain visible edges and silhouette outlines; hidden edges are omitted. A side projection therefore may not show an internal bore. Use a longitudinal section when you need the inside profile.
+Standard views contain visible edges and silhouette outlines. A side projection may omit an internal bore, so use a longitudinal section when you need the inside profile. In views and sections, lines, circles and circular arcs retain their native DXF types. MiniCAD samples other curves as polylines with a deflection setting of `0.02 mm`. The same conversion applies to the `CAM_REFERENCE` outline.
 
 ## Views, Sections and Their Layers {#projection-layers}
 
@@ -69,4 +69,4 @@ Before selecting a CAM profile, clear the previous selection and select only the
 
 ## Saving the Result {#save}
 
-Ordinary saving of the active document writes DXF or CNC. The 3D scene itself lives in the session. Export the required bodies or the assembly to STEP if the geometry must be preserved outside the session. STEP preserves shapes and placement, but MiniCAD's own operation history is not transferred into it.
+Ordinary saving of the active document writes DXF or CNC. To save 3D geometry outside the session, choose **File → Export STEP/STL** in **3D View**. If the scene has several bodies, choose **Active object** or **Entire scene**. **Active object** writes the active body's geometry in its current placement. **Entire scene** exports the bodies together. In STEP, that option uses XCAF to preserve the assembly hierarchy, placements, colors, material metadata and repeated components. MiniCAD's editable operation history stays in the session.

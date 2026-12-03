@@ -8,12 +8,12 @@ The operations work with selected holes or their centers. For each one, specify 
 | --- | --- |
 | `G81` | Simple axial drilling |
 | `G82` | Drilling with a `P` dwell |
-| `G83` | Drilling with a `Q` peck step and retracts. The `P` dwell is set when required. |
+| `G83` | Drilling with a peck step and retracts. Fanuc uses `Q` for the step and `P` for dwell. |
 | `G84` | Tapping with feed and pitch parameters |
 
 Choose **Drilling**, specify the holes and the drill, and check the top plane, depth, R plane and safe height. For example, you can select only circles with a `5 mm` diameter and exclude holes of other sizes. Check the number of centers and their traversal order after calculation.
 
-Output of individual drilling moves is also supported. The cycle form and dwell units are determined by the [postprocessor](doc:postprocessors/nc-export).
+Output of individual drilling moves is also supported. The [postprocessor](doc:postprocessors/nc-export) determines the controller syntax and dwell units. For `G83`, Heidenhain iTNC 530 emits Cycle 203 and Sinumerik 840D emits `CYCLE83`. Both carry the peck depth. Only Fanuc carries the entered peck dwell into the NC output.
 
 ## Boring and Threading {#helix}
 

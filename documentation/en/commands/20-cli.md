@@ -24,8 +24,10 @@ You can also run `minicad_cli.exe` explicitly from the ready-made build. From so
 | `cad apply`, `cad validate` | Apply or validate a CAD recipe |
 | `cad fasteners` | List the available fastener standards and sizes |
 | `cam generate`, `cam regenerate` | Build operations from a recipe or recalculate saved ones |
-| `cam list`, `cam stock-removal` | Read operations and calculate the remainder for a supported milling case |
+| `cam validate` | Calculate operations from a recipe on a private copy without writing an output project |
+| `cam list`, `cam stock-removal` | List operations or calculate the milling stock remainder through an operation on the active sheet. The remainder can be saved as STEP or STL |
 | `cam postprocess` | Export an NC program from saved operations |
+| `3d extrude`, `3d revolve` | Build STEP or STL bodies from closed DXF profiles, including nested holes and islands |
 | `batch` | Process a folder from a recipe |
 
 For the exact parameter list, open the subcommand help, for example `minicad cam postprocess --help`.

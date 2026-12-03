@@ -2,6 +2,8 @@
 
 Turning CAM calculates two-axis XZ toolpaths for cylindrical stock. Turning Setup uses Fanuc Turn Type A.
 
+Turning uses the document's single CAM Setup. Multiple independent Setups in the same document are not supported. See [CAM setup and toolpath limitations](doc:limits/scope#cam-setup-toolpaths).
+
 ## How the XZ Profile Is Drawn in CAD {#coordinates}
 
 The editable CAD drawing is stored in DXF XY coordinates. Turning interprets that drawing as an axial/radial sketch:
@@ -18,11 +20,11 @@ Changing a CAM preview to **XZ** does not convert a drawing into this profile. S
 ## Stock Dimensions {#stock}
 
 1. In CAM, open **Setup** and choose the turning type.
-2. Specify the outer diameter, the length and the Z coordinate of the front face. For boring, specify the pilot bore diameter.
+2. Specify the outer diameter, the length and the Z coordinate of the front face. For boring or internal roughing (ID), specify the existing pilot bore diameter.
 3. Check the work origin. When selecting on the drawing, two corners of the Z/radius rectangle are used. The radial dimension is converted to a diameter.
 4. Apply the parameters and move on to tool selection.
 
-For a sample stock, specify an outer diameter of `50 mm`, a length of `70 mm` and the front face at `Z0`. For internal machining, specify the existing hole and check that the cutting part enters it.
+For a sample stock, specify an outer diameter of `50 mm`, a length of `70 mm` and the front face at `Z0`. For [internal roughing](doc:turning/toolpaths#rough-profile), the selected insert must fit into the existing bore with the required clearance.
 
 ## Choosing a Tool {#tools}
 

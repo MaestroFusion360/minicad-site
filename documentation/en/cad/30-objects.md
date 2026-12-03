@@ -27,7 +27,7 @@ Double-click to open the properties of the selected object. The fields depend on
 | TEXT / MTEXT | Text, height, font, style and alignment. The dialog shows a preview. |
 | Display | Layer, color, linetype and lineweight. Configure inheritance properties where they are available. |
 
-When changing position by ordinary dragging, consider the available commands. Move arbitrary geometry with the **Move** tool. Text and permitted vertex markers have their own editing.
+Move arbitrary geometry with the **Move** tool. You can [drag text directly on the drawing](doc:cad/text#drag) with the left mouse button. Editable vertex markers also support dragging.
 
 ## Selection and Draw Order {#selection}
 

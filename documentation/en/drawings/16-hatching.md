@@ -38,3 +38,5 @@ Choose a material, adjust **Scale** and **Angle**, and check the preview before 
 ## Inserting Text {#text}
 
 Choose **Draw → Text** and specify two opposite corners of the region. Enter the text, height, font, style and alignment. Check line wrapping and click **Apply**. To get started, set a two-line note and change the region width. Existing TEXT and MTEXT objects are edited by double-clicking.
+
+See [adding symbols and dragging text](doc:cad/text) for the Text dialog and direct positioning on the drawing.

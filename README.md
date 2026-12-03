@@ -95,11 +95,11 @@ PyQt6, ezdxf, OpenCascade (OCP) and Cavalier Contours.
 - **3D View:** STEP assemblies and STL meshes, seven solid primitives, exact
   booleans, fillets and chamfers; geometric selection filters, edge/face/point
   measurements, placement, arrays, sections, body properties and scene Undo/Redo.
-  Full-turn orthographic navigation, ViewCube and exact projections into CAD.
+  Full-turn orthographic navigation, ViewCube and editable projections into CAD.
 - **CAM:** Setup, Contour, Pocket, Adaptive, Engrave, Cutting,
   Drilling (G81/G82/G83/G84/G1-G0), Face, Bore and ThreadMill; tool-radius offsets,
   depth passes, lead in/out, Toolpath Length and operation copy/paste between
-  drawings, with validated Fanuc, Heidenhain ITNC 530 and
+  drawings, with Fanuc, Heidenhain iTNC 530 and
   Sinumerik 840D NC output in a separate CAM workspace. Projects are saved in
   `.cnc` archives or as DXF with a per-drawing JSON sidecar; generated XY geometry
   stays in DXF. CAM calculations and NC output use millimetres, regardless of the
@@ -110,10 +110,11 @@ PyQt6, ezdxf, OpenCascade (OCP) and Cavalier Contours.
 - **Turning:** cylindrical Setup, Face, Rough, Finish, Groove, Boring, straight
   Thread Turn (G32) and axial Lathe Drilling with optional pecks,
   exact G18 arcs, insert nose offsets, saved operations and combined ISO G0–G3
-  programs through the GUI and CLI.
-- **Cutting:** separate zero-offset operation and Setup with AMADA Laser output,
-  material/thickness database codes and G92 coordinates. XY geometry/path
-  inspection remains available; Play and EGP simulation are disabled for Cutting.
+  programs through the GUI and CLI. Roughing supports radial allowance only.
+- **Cutting:** a zero-offset operation and a Cutting Setup type with AMADA Laser
+  output, manually entered material and thickness codes, and G92 coordinates.
+  XY geometry/path inspection remains available; Play and EGP simulation are
+  disabled for Cutting.
 
 ## 3D View
 
@@ -138,13 +139,15 @@ Torus, Prism or Pyramid.
 - **Placement and inspection:** move, rotate, mirror, scale, circular/rectangular
   arrays, display sections, body bounds, surface area, volume and material-based
   mass. Middle-drag orbits through full turns, right-drag pans and the wheel zooms.
-- **Drawing and CAM:** insert exact orthographic projections into CAD
+- **Drawing and CAM:** insert orthographic projections into CAD
   or send a body to CAM as a reference triangle mesh. Copy/paste bodies across drawings
   and windows; scene edits have their own Undo/Redo.
 
-Exact solid operations and projections require STEP or native primitives. STL
-remains a triangle mesh. Editable 3D scenes are session-based; DXF and CNC
-projects do not save the full editable 3D scene.
+Solid operations and DXF projections require STEP or native B-Rep bodies. DXF
+projections retain lines, circles and circular arcs. Other curves are sampled as
+polylines with a deflection setting of 0.02 mm. STL remains a triangle mesh.
+Editable 3D scenes are session-based; DXF and CNC projects do not save the full
+editable 3D scene.
 
 ## Documentation
 

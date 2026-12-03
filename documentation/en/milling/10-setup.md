@@ -2,6 +2,8 @@
 
 The Setup links stock, the work coordinate system, the program number and the postprocessor to the operations. Start with it if you plan to simulate the remaining stock or send jobs to a simulator.
 
+MiniCAD supports one CAM Setup per document, shared across all sheets. Multiple independent Setups in the same document are not supported. See [CAM setup and toolpath limitations](doc:limits/scope#cam-setup-toolpaths).
+
 ![Contour milling in the MiniCAD CAM workspace](/assets/images/contour-mill.webp)
 
 ## Defining Stock {#stock}

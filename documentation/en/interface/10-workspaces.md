@@ -15,7 +15,9 @@ The CAD, CAM and 3D View modes work on the active document. When you switch betw
 | CAM panel | Setup, operation list and tools for preparing machining |
 | 3D Objects | Body list and scene operations |
 
-Documents and sheets have their own cameras and edit histories. If a text editor or a CAM operation is open, finish it with the apply command or cancel it first. After that you can switch the document or sheet.
+Each document has its own edit history, shared by its sheets. Each sheet retains its own view. Undo and redo follow the document's edits and switch sheets when necessary. If a text editor or a CAM operation is open, finish it with the apply command or cancel it first. After that you can switch the document or sheet.
+
+**File → Recent Files** lists up to ten recently opened drawings and STEP/STL models together. Hover over an entry to see its full path.
 
 ## Controlling the View {#view}
 
