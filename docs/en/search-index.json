@@ -466,7 +466,7 @@
         {
           "id": "to-cam",
           "heading": "Passing a Model to CAM",
-          "text": "To CAM is a separate command. It passes an oriented auxiliary mesh to CAM. For exact bodies it can also create a top-view outline on CAM_REFERENCE. It does not perform the To CAD view selection or automatically prepare a turning profile. Check the work origin and orientation before selecting the contour. Define the stock in Setup separately."
+          "text": "To CAM passes the full transformed reference mesh to CAM. For STEP models and primitives, choose Top (XY), Front (XZ) or Right (YZ) to create an editable outline on CAM_REFERENCE. For a turning profile that needs the internal geometry, use a central section in To CAD. Check the work origin and orientation before selecting the contour, and define the stock in Setup."
         },
         {
           "id": "save",
@@ -658,7 +658,7 @@
         {
           "id": "leaders",
           "heading": "Leader and Position Callout",
-          "text": "Command Input Result Leader The point and shelf location, the elbow position, the text, the line end and the shelf direction A label connected to the element by a leader line Position callout The point, the position number and the shelf position A label that can be matched to a bill of materials row For example, place position callout 3 at a fastener. Compare it with the number in the table. Check the text, color and lineweight parameters in the dialog preview. Position callout dialog with leader geometry and a preview of position 1"
+          "text": "Command Input Result Leader The point and shelf location, the elbow position, the text, the line end and the shelf direction A label connected to the element by a leader line Position callout The point, the position number and the shelf position A label that can be matched to a bill of materials row For example, place position callout 3 at a fastener. Compare it with the number in the table. Check the text, color and lineweight parameters in the dialog preview. Leader dialog with grouped text and placement controls above the preview Position callout dialog with leader geometry and a preview of position 1"
         }
       ]
     },
@@ -713,13 +713,13 @@
     },
     {
       "path": "drawings/tables/",
-      "title": "Tables and Technical Requirements",
+      "title": "Tables",
       "section": "Technical Drawings",
       "passages": [
         {
           "id": "",
           "heading": "",
-          "text": "Tables and requirement blocks are stored as editable drawing elements. They can be changed and rebuilt with a single action."
+          "text": "Tables are stored as editable drawing elements and can be changed and rebuilt with a single action."
         },
         {
           "id": "table",
@@ -734,7 +734,29 @@
         {
           "id": "requirements",
           "heading": "Writing Technical Requirements",
-          "text": "Open Annotations → Technical requirements. Add numbered lines manually or from the catalogue of standard formulations. Move items up or down, set the width for automatic wrapping and enable multi-line input if necessary. Save a JSON template if the text and width will be needed in another drawing. After Create or Apply, check the numbering and the position on the sheet."
+          "text": "Use Technical requirements to place a separate block of notes on the drawing."
+        }
+      ]
+    },
+    {
+      "path": "drawings/technical-requirements/",
+      "title": "Technical Requirements",
+      "section": "Technical Drawings",
+      "passages": [
+        {
+          "id": "",
+          "heading": "",
+          "text": "Use Annotations → Technical requirements to place manufacturing notes in an editable block on the drawing."
+        },
+        {
+          "id": "placement",
+          "heading": "Create and place the block",
+          "text": "Set Text scale, Text width for automatic wrapping, and Left corner X/Y to position the block. Use Add to enter a requirement, or choose a standard phrase and click Insert. Use Multiline to edit a selected item in a larger text box. Use Move up and Move down to put items in the order they should appear. Click Create and check the numbering and position on the sheet. Double-click the block to edit it and click Apply to save the changes. Technical requirements dialog with placement settings, numbered items and template controls"
+        },
+        {
+          "id": "templates",
+          "heading": "Reuse a list",
+          "text": "Save template stores the current items and text width in a JSON file. Load template brings them into another drawing. Set the block position and text scale for the destination sheet."
         }
       ]
     },
@@ -918,7 +940,7 @@
         {
           "id": "operations",
           "heading": "Choosing an Operation",
-          "text": "Operation What to select Result Face The target face Z, the axial depth per pass and the approach Radial facing passes at successive Z positions up to the target face Rough One open profile or a closed axial outline, OD or ID, the radial step and radial allowance A sequence of roughing passes Finish The profile, the insert and the cutting data A pass with tool nose radius compensation Groove An available groove profile, the side and the insert width Plunges from the selected entry Boring The internal profile and the pilot bore Passes in the available hole region Lathe Drilling The drill, the depth to the tip, the peck step and the safe clearance Moves along X0 along Z, with retracts when the peck step is non-zero In Face, use the Passes tab to set Z end and Depth of cut. The first is the target face coordinate. The second is the maximum axial depth removed per facing pass. For threading with a tool, see turning threads G32. Turning does not implement Toolpath Extensions. The selected turning operation determines the approach and retract moves. These moves do not extend the original toolpath. See CAM setup and toolpath limitations."
+          "text": "Operation What to select Result Face The target face Z, the axial depth per pass and the approach Radial facing passes at successive Z positions up to the target face Rough An open profile or closed axial outline, OD or ID, step and allowances Passes along Z, or along X for OD, with an optional final profile pass Finish The profile, the insert, allowances and direction A pass with tool nose radius compensation that can traverse the same profile in reverse Groove The groove floor or wall outline, OD/ID/face, the insert and allowances Plunges from the selected opening. The groove dimensions come from the selected geometry. Boring The internal profile and the pilot bore Passes in the available hole region Lathe Drilling The drill, the depth to the tip, the peck step and the safe clearance Moves along X0 along Z, with retracts when the peck step is non-zero In Face → Passes, set Face Z to the target face coordinate in the work system. It defaults to Z0 in a new operation. Depth of cut sets the maximum axial depth removed per facing pass. For threading with a tool, see turning threads G32. Use Extension → Start/End to change the ends of a turning path. Positive values extend it and negative values trim it. On an open profile, Rough, Finish and Boring extend along the endpoint tangents. On a closed outline, Rough and Boring move the axial bounds. Finish extends along the endpoint tangents and trims by axial bounds. Face changes the radial endpoints, Thread Turn changes the axial run-in and run-out, and Groove changes the wall traces."
         },
         {
           "id": "rough-profile",
@@ -927,13 +949,13 @@
         },
         {
           "id": "rough-allowance",
-          "heading": "Roughing Allowance",
-          "text": "Rough supports radial allowance only. When applying the allowance, MiniCAD offsets only the radial coordinate of the source profile. There is no separate axial allowance along Z for faces or shoulders. The target Z in Face controls the facing operation."
+          "heading": "Allowance and the Faced Stock Front",
+          "text": "Use Allowance → Radial X to leave material in physical radius and Axial Z to leave material on faces and shoulders. Both fields are available in Rough, Finish, Boring and Groove. Rough, Boring and Finish approach from Face Z when an earlier full Face in the same work origin has cut the front. With no matching facing operation they use Front Z from Setup. The part allowances still apply independently."
         },
         {
           "id": "example",
           "heading": "Roughing Pass Example",
-          "text": "Select the outer profile or the closed outline of the axial section. Check the direction arrows. In the Rough operation, choose OD, the insert and the radial step. Specify the radial allowance, feed, speed and spindle direction. Generate the toolpath. Make sure the approach sections stay outside the stock and the target diameters are correct. For comparison, create a finish operation on the same profile and run playback. When drilling, the depth refers to the drill tip. For a through hole of full diameter, account separately for the tip shape and the available exit. For a groove, the command assumes that the entry region is accessible. Check the conditions after the preceding operations."
+          "text": "Select the outer profile or the closed outline of the axial section. Check the direction arrows. In Rough → Passes, choose OD, the insert and the depth step. Set Pass direction to Along Z for longitudinal passes or Along X for facewise passes. Set the allowances and cutting data, and choose whether to keep Final profile pass. Generate the toolpath. Make sure the approach sections stay outside the stock and the target diameters are correct. For comparison, create a Finish operation on the same profile and run playback. Use Reverse in the geometry controls to change the direction of the compensated pass. When drilling, the depth refers to the drill tip. For a through hole of full diameter, account separately for the tip shape and the available exit. For a groove, the command assumes that the entry region is accessible. Check the conditions after the preceding operations."
         }
       ]
     },
@@ -950,12 +972,12 @@
         {
           "id": "parameters",
           "heading": "Parameters",
-          "text": "Field What it specifies OD / ID The external or internal side Z start and Z end The axial thread section Pitch F The axial travel per revolution Thread depth P The radial thread depth Clearance R The approach and retract from the surface First pass, minimum pass and finish passes The distribution of material removal across passes The dialog also shows the threading insert, the spindle speed, Start extension and End extension, the coolant and the operation comment. The Turning — Thread Turn dialog with the selected line, the threading insert and the thread fields"
+          "text": "Field What it specifies OD / ID The external or internal side Z start and Z end The axial thread section Pitch F The axial travel per revolution Thread depth P The radial thread depth Clearance R The approach and retract from the surface First pass, minimum pass and finish passes The distribution of material removal across passes The dialog also shows the threading insert, the spindle speed, Extension → Start/End, the coolant and the operation comment. The Turning — Thread Turn dialog with the selected line, the threading insert and the thread fields"
         },
         {
           "id": "review",
           "heading": "Checking the Result",
-          "text": "Select exactly one axial line or a single-segment polyline. Specify a compatible insert and check that both Z coordinates lie on the selected section and within the stock. Working passes go toward smaller Z. Then open the Fanuc Turn preview and check the actual coordinates and G32 pitch. In the side view the passes stack along the section: check that they cover the whole Z range and do not pass beyond its end. The G32 thread passes stacked along the thread section in the side view Warning. Straight threads of the specified type are supported. Tapered and multi-start threads and the G70–G76 cycles are outside this operation. Check the tool exit clearance and whether the program suits the specific controller."
+          "text": "Select one axial line or a single-segment axial polyline and specify a compatible insert. Keep both thread coordinates on the selected segment. The end can lie beyond the rear of the stock. Working passes go toward smaller Z. Open the Fanuc Turn preview and check the actual coordinates and G32 pitch. In the side view, check the thread interval together with the programmed run-in and run-out. The G32 thread passes stacked along the thread section in the side view Warning. Straight threads of the specified type are supported. Tapered and multi-start threads and the G70–G76 cycles are outside this operation. Check the tool exit clearance and whether the program suits the specific controller."
         }
       ]
     },
@@ -1448,7 +1470,7 @@
         {
           "id": "cam-setup-toolpaths",
           "heading": "CAM setup and toolpaths",
-          "text": "MiniCAD supports one CAM Setup per document. Multiple independent Setups in the same document are not supported. Milling, Turning and Cutting have no general Toolpath Extensions command for extending or widening a calculated path. Lead-in and Lead-out are available only in supporting operations. They add approach and exit moves without extending the original path. Face milling has its own Overrun parameter for extending passes beyond the stock boundary."
+          "text": "MiniCAD supports one CAM Setup per document. Multiple independent Setups in the same document are not supported. Turning operations provide signed Start and End extensions. Supported milling operations have Lead-in and Lead-out, and face milling uses Overrun beyond the stock boundary."
         },
         {
           "id": "milling-cutting-simulation",
@@ -1458,7 +1480,7 @@
         {
           "id": "turning-nc",
           "heading": "Turning and NC",
-          "text": "Turning supports two-axis XZ geometry and the Fanuc Turn Type A dialect; live tooling, C/Y axes, and general lathe controller support are not provided. Turning uses explicit moves, including G32 for straight threads. Automatic G70–G76 canned turning cycles are not generated. Thread Turn accepts one straight axial segment and cuts toward decreasing Z (180°), with start Z greater than end Z. Tapers, arcs, and multiple source lines are rejected. Thread-form geometry and material removal are not verified. Turning roughing, finishing, and boring require supported, accessible profiles. Full stock removal and insert-holder/chuck collisions are not verified. Internal roughing (ID) requires an existing pilot bore in the stock. MiniCAD rejects generation if the stock has no bore or the selected insert cannot fit through the bore with the required clearance. Rough supports radial allowance only. A separate axial allowance along Z cannot be set for faces or shoulders. Lathe Drilling depth ends at the drill tip. Core/CLI reports check axial paths and bounds, not complete material removal or holder/chuck clearance. EGP uses its existing drill-point stock model. Groove approaches the selected local opening plus clearance, assuming earlier machining has exposed it; floor-only geometry uses the Setup surface as the missing opening reference. Prior stock removal is not verified. Saved groove toolpaths created with the former edge convention and other outdated toolpaths require regeneration. Built-in postprocessor dialects and formatting profiles are provided, but arbitrary user-defined controllers (for example, dedicated Haas or Okuma profiles) are not built in. Normal GUI and CLI export does not run the independent validator on the finished NC text. It checks saved toolpath status and applies the postprocessor's event and output checks. EGP bundle generation also validates the finished text. CAM JSON v3 is used; full compatibility with legacy v1/v2 files is not provided."
+          "text": "Turning supports two-axis XZ geometry and the Fanuc Turn Type A dialect; live tooling, C/Y axes, and general lathe controller support are not provided. Turning uses explicit moves, including G32 for straight threads. Automatic G70–G76 canned turning cycles are not generated. Thread Turn uses one straight axial segment and cuts toward decreasing Z. The selected interval stays on that segment and can reach behind the rear of the stock. Thread-form geometry and material removal are unverified. Turning paths can reach beyond the rear stock face. The stock diameter, original front-face and insert-access checks still apply. Full stock removal and insert-holder/chuck clearance are unverified. Internal roughing (ID) requires an existing pilot bore in the stock. MiniCAD rejects generation if the stock has no bore or the selected insert cannot fit through the bore with the required clearance. Lathe Drilling depth is measured to the drill tip and can exceed stock length within the tool's usable length. The reported tip depth does not establish a full-diameter breakthrough. Groove approaches the selected local opening plus clearance, assuming earlier machining has exposed it; floor-only geometry uses the Setup surface as the missing opening reference. Prior stock removal is not verified. Saved toolpaths flagged as stale require regeneration before export. Built-in postprocessor dialects and formatting profiles are provided, but arbitrary user-defined controllers (for example, dedicated Haas or Okuma profiles) are not built in. Normal GUI and CLI export does not run the independent validator on the finished NC text. It checks saved toolpath status and applies the postprocessor's event and output checks. EGP bundle generation also validates the finished text. CAM JSON v3 is used; full compatibility with legacy v1/v2 files is not provided."
         },
         {
           "id": "checklist",

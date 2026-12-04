@@ -13,15 +13,15 @@ The **Thread Turn** operation creates a straight external or internal thread wit
 | Clearance R | The approach and retract from the surface |
 | First pass, minimum pass and finish passes | The distribution of material removal across passes |
 
-The dialog also shows the threading insert, the spindle speed, **Start extension** and **End extension**, the coolant and the operation comment.
+The dialog also shows the threading insert, the spindle speed, **Extension → Start/End**, the coolant and the operation comment.
 
 [![The Turning — Thread Turn dialog with the selected line, the threading insert and the thread fields](/assets/images/thread_turn.webp)](/assets/images/thread_turn.webp)
 
 ## Checking the Result {#review}
 
-Select exactly one axial line or a single-segment polyline. Specify a compatible insert and check that both Z coordinates lie on the selected section and within the stock. Working passes go toward smaller Z. Then open the Fanuc Turn preview and check the actual coordinates and G32 pitch.
+Select one axial line or a single-segment axial polyline and specify a compatible insert. Keep both thread coordinates on the selected segment. The end can lie beyond the rear of the stock. Working passes go toward smaller Z. Open the Fanuc Turn preview and check the actual coordinates and G32 pitch.
 
-In the side view the passes stack along the section: check that they cover the whole Z range and do not pass beyond its end.
+In the side view, check the thread interval together with the programmed run-in and run-out.
 
 [![The G32 thread passes stacked along the thread section in the side view](/assets/images/thread_turn2.webp)](/assets/images/thread_turn2.webp)
 

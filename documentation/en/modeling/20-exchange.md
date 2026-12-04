@@ -65,7 +65,7 @@ Before selecting a CAM profile, clear the previous selection and select only the
 
 ## Passing a Model to CAM {#to-cam}
 
-**To CAM** is a separate command. It passes an oriented auxiliary mesh to CAM. For exact bodies it can also create a top-view outline on `CAM_REFERENCE`. It does not perform the To CAD view selection or automatically prepare a turning profile. Check the work origin and orientation before selecting the contour. Define the stock in [Setup](doc:milling/setup) separately.
+**To CAM** passes the full transformed reference mesh to CAM. For STEP models and primitives, choose **Top (XY)**, **Front (XZ)** or **Right (YZ)** to create an editable outline on `CAM_REFERENCE`. For a turning profile that needs the internal geometry, use a [central section](doc:turning/setup) in To CAD. Check the work origin and orientation before selecting the contour, and define the stock in [Setup](doc:milling/setup).
 
 ## Saving the Result {#save}
 

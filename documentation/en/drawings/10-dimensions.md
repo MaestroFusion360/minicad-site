@@ -39,7 +39,7 @@ The **Annotations** menu provides surface finish, datums, geometric tolerances, 
 
 - For hatching, select a closed region, a material pattern, scale and angle. For example, apply a metal hatch to a section while leaving holes inside the boundary empty.
 - For a table, specify the upper-left corner, fill the cells and set the minimum row and column sizes. CSV import replaces the grid contents.
-- For technical requirements, enter items in output order. The text width sets automatic wrapping, and a JSON template lets you reuse the list.
+- For [technical requirements](doc:drawings/technical-requirements), enter items in output order. The text width sets automatic wrapping, and a JSON template lets you reuse the list.
 - For fasteners, specify the insertion point, standard, size and view. The element parameters can be opened by double-clicking after insertion.
 
 Read more about [surface finish and datums](doc:drawings/symbols), [views and sections](doc:drawings/views), [hatching](doc:drawings/hatching), and [threads and fasteners](doc:drawings/hardware).

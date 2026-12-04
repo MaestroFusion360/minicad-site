@@ -614,7 +614,7 @@ def render_page(
         navigation=navigation(page, manual, article_id) if manual else "",
         breadcrumbs=crumbs,
         toc=toc_html,
-        intro=intro,
+        intro=f"        {intro}" if intro else "",
         content=content,
         pagination=pagination,
         body_modifier="" if article_id else " docs-index",

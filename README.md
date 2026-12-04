@@ -6,7 +6,7 @@ A compact CAD/CAM application for 2D DXF drafting, exact 3D solid editing and
 CNC toolpaths, with a desktop interface and headless CLI. Built with Python,
 PyQt6, ezdxf, OpenCascade (OCP) and Cavalier Contours.
 
-**Current version: 0.9.30**
+**Current version: 0.9.33**
 
 **Project site:** [English](https://maestrofusion360.github.io/minicad-site/) ·
 [Русский](https://maestrofusion360.github.io/minicad-site/ru/)
@@ -81,7 +81,7 @@ PyQt6, ezdxf, OpenCascade (OCP) and Cavalier Contours.
 - **CAD:** geometric construction, numeric input, object/grid snaps and exact
   line/arc offsets; Move, Rotate, Scale, Mirror, Trim, Join, Fillet and Chamfer.
 - **Drafting:** dimensions, fits and deviations, hatches, threads, geometric
-  tolerances, section/view designations, leaders, tables and title blocks.
+  tolerances, section/view designations, leaders, technical requirements, tables and title blocks.
   Tables support merged cells, individual row and column sizes, and CSV exchange.
   Catalogue fasteners (ISO 4017, 4032, 7089, 4762, 1207 and 7380) with front/side
   2D views, editable DXF macros and headless generation.
@@ -110,7 +110,10 @@ PyQt6, ezdxf, OpenCascade (OCP) and Cavalier Contours.
 - **Turning:** cylindrical Setup, Face, Rough, Finish, Groove, Boring, straight
   Thread Turn (G32) and axial Lathe Drilling with optional pecks,
   exact G18 arcs, insert nose offsets, saved operations and combined ISO G0–G3
-  programs through the GUI and CLI. Roughing supports radial allowance only.
+  programs through the GUI and CLI. Rough supports OD passes along X and OD/ID
+  passes along Z, with an optional final profile pass. Rough, Finish, Boring and
+  Groove support radial and axial allowances. Rough, Boring and Finish use the
+  faced stock front after an earlier full Face in the same work origin.
 - **Cutting:** a zero-offset operation and a Cutting Setup type with AMADA Laser
   output, manually entered material and thickness codes, and G92 coordinates.
   XY geometry/path inspection remains available; Play and EGP simulation are
@@ -140,7 +143,8 @@ Torus, Prism or Pyramid.
   arrays, display sections, body bounds, surface area, volume and material-based
   mass. Middle-drag orbits through full turns, right-drag pans and the wheel zooms.
 - **Drawing and CAM:** insert orthographic projections into CAD
-  or send a body to CAM as a reference triangle mesh. Copy/paste bodies across drawings
+  or send a body to CAM as a reference triangle mesh. For STEP and primitives, choose
+  Top, Front or Right for the editable CAM outline. Copy/paste bodies across drawings
   and windows; scene edits have their own Undo/Redo.
 
 Solid operations and DXF projections require STEP or native B-Rep bodies. DXF

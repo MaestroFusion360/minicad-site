@@ -29,4 +29,6 @@
 
 Например, разместите позицию `3` у крепёжного элемента. Сверьте её с номером в [таблице](doc:drawings/tables#table). Параметры текста, цвета и толщины проверяйте в предпросмотре диалога.
 
+[![Диалог выноски с группами оформления и размещения над предпросмотром](/assets/images/leader_dialog.webp)](/assets/images/leader_dialog.webp)
+
 [![Диалог позиции с параметрами выносной линии и предпросмотром позиции 1](/assets/images/position_dialog.webp)](/assets/images/position_dialog.webp)

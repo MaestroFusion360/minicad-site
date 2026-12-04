@@ -34,7 +34,7 @@ Use a STEP body or B-Rep primitive for exact boolean operations and for projecti
 ### CAM setup and toolpaths {#cam-setup-toolpaths}
 
 - MiniCAD supports one CAM Setup per document. Multiple independent Setups in the same document are not supported.
-- Milling, Turning and Cutting have no general Toolpath Extensions command for extending or widening a calculated path. Lead-in and Lead-out are available only in supporting operations. They add approach and exit moves without extending the original path. Face milling has its own Overrun parameter for extending passes beyond the stock boundary.
+- Turning operations provide [signed Start and End extensions](doc:turning/toolpaths#operations). Supported milling operations have Lead-in and Lead-out, and face milling uses Overrun beyond the stock boundary.
 
 ### Milling, cutting and simulation {#milling-cutting-simulation}
 
@@ -57,13 +57,12 @@ The [Stock View](doc:simulation/stock-view) result can be partial for unsupporte
 
 - Turning supports two-axis XZ geometry and the Fanuc Turn Type A dialect; live tooling, C/Y axes, and general lathe controller support are not provided.
 - Turning uses explicit moves, including G32 for straight threads. Automatic G70–G76 canned turning cycles are not generated.
-- Thread Turn accepts one straight axial segment and cuts toward decreasing Z (180°), with start Z greater than end Z. Tapers, arcs, and multiple source lines are rejected. Thread-form geometry and material removal are not verified.
-- Turning roughing, finishing, and boring require supported, accessible profiles. Full stock removal and insert-holder/chuck collisions are not verified.
+- Thread Turn uses one straight axial segment and cuts toward decreasing Z. The selected interval stays on that segment and can reach behind the rear of the stock. Thread-form geometry and material removal are unverified.
+- Turning paths can reach beyond the rear stock face. The stock diameter, original front-face and insert-access checks still apply. Full stock removal and insert-holder/chuck clearance are unverified.
 - Internal roughing (ID) requires an existing pilot bore in the stock. MiniCAD rejects generation if the stock has no bore or the selected insert cannot fit through the bore with the required clearance.
-- Rough supports radial allowance only. A separate axial allowance along Z cannot be set for faces or shoulders.
-- Lathe Drilling depth ends at the drill tip. Core/CLI reports check axial paths and bounds, not complete material removal or holder/chuck clearance. EGP uses its existing drill-point stock model.
+- Lathe Drilling depth is measured to the drill tip and can exceed stock length within the tool's usable length. The reported tip depth does not establish a full-diameter breakthrough.
 - Groove approaches the selected local opening plus clearance, assuming earlier machining has exposed it; floor-only geometry uses the Setup surface as the missing opening reference. Prior stock removal is not verified.
-- Saved groove toolpaths created with the former edge convention and other outdated toolpaths require regeneration.
+- Saved toolpaths flagged as stale require regeneration before export.
 - Built-in postprocessor dialects and formatting profiles are provided, but arbitrary user-defined controllers (for example, dedicated Haas or Okuma profiles) are not built in.
 - Normal GUI and CLI export does not run the independent validator on the finished NC text. It checks saved toolpath status and applies the postprocessor's event and output checks. EGP bundle generation also validates the finished text.
 - CAM JSON v3 is used; full compatibility with legacy v1/v2 files is not provided.

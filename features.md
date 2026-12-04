@@ -1,9 +1,9 @@
-# MiniCAD 0.9.30
+# MiniCAD 0.9.33
 
 MiniCAD combines 2D CAD and technical drawings, direct B-Rep solid modeling, milling CAM, two-axis turning CAM, contour cutting, and a headless command-line interface.
 
-The CAM picker has 17 templates: nine Milling, seven Turning and one Cutting.
-Version 0.9.30 is the current release.
+The CAM picker has 17 templates covering nine milling operations, seven turning
+operations and contour cutting.
 
 ## 2D CAD
 
@@ -23,7 +23,7 @@ Create, edit, measure, and organize precise DXF geometry with numerical input, s
 | Object snapping | Grid, endpoints, midpoints, centers, intersections, nearest points, and other supported snap modes. |
 | Coordinate systems | World coordinates and multiple local coordinate systems; metric and inch units for CAD entry and display. |
 | Layers and documents | Layer visibility, locking and properties. Each open document has its own edit history, shared by its sheets. |
-| Undo and recovery | Undo/redo, transaction rollback, protected saves, document recovery, and session diagnostics. |
+| Undo and recovery | Undo/redo, transaction rollback, protected saves, interrupted-save recovery, and session diagnostics. Opening a drawing clears an idle save lock. |
 | DXF and CNC projects | Native DXF read/write, `.cnc` project archives combining DXF and CAM data, and DXF with a `.cam.json` sidecar. |
 | Recent files | One list of up to ten recently opened drawings and STEP/STL models. Long paths are shortened in the menu, with the full path available in tooltips. |
 | 2D to 3D | Extrude and revolve closed profiles into STEP/STL bodies, including nested profiles; open results in 3D View. |
@@ -40,7 +40,8 @@ Produce dimensioned, annotated, multi-sheet technical drawings and editable fast
 | Fits and tolerances | Fits, tolerance grades, numerical deviations, and 15 geometric tolerance types. |
 | Surface annotations | Surface-finish symbols, unspecified roughness, datum references, and conventional metric-thread symbols. |
 | Drawing annotations | Center lines, hatches, view and section designations, detail views, leaders, and position callouts. |
-| Tables and title blocks | Editable technical requirements, tables, title-block attributes, and A4/A3/A2/A1 drawing frames. |
+| Tables and title blocks | Editable tables, title-block attributes, and A4/A3/A2/A1 drawing frames. |
+| [Technical requirements](docs/en/drawings/technical-requirements/) | Editable numbered notes with automatic wrapping, standard phrases, and reusable JSON templates. |
 | Multiple sheets | Main and continuation sheets, a shared document undo history that follows edits across sheets, and vector printing of mixed-format drawing sets. |
 | Automatic dimensions | Automatic dimension placement for recognized geometry, including hole grouping and placement diagnostics. |
 | ISO fasteners | ISO 4017 bolts, ISO 4032 nuts, ISO 7089 washers, ISO 4762 socket-head screws, ISO 1207 slotted screws, and ISO 7380 button-head screws. |
@@ -48,6 +49,7 @@ Produce dimensioned, annotated, multi-sheet technical drawings and editable fast
 | Fastener parameters | Catalogue sizes and valid lengths, front/side/both views, and conventional thread representation. |
 | Editable fastener macros | Native DXF BLOCK/INSERT macro objects retain their standard, size, length, and view parameters for editing and regeneration. |
 | Drawing formatting | Apply drawing formats across open documents as a grouped operation. |
+| Drafting dialogs | Detail View, Leader, Position, Section designation and Thread group their fields separately from the preview. Dialogs remember their window geometry and can restore their opening values and standard size. |
 
 ## 3D View
 
@@ -62,7 +64,7 @@ Model and edit precise OpenCascade B-Rep solids, inspect STEP assemblies, view S
 | Boolean operations | Union, subtract, and intersect exact B-Rep solids. |
 | Edge operations | Exact B-Rep fillets and chamfers, including two-distance chamfers using a reference face. |
 | Holes | Blind and through holes; entrance chamfers, counterbores, countersinks, and drill-point geometry. |
-| Holes for tapping | Catalogue-based tap-drill diameters and thread designations; no helical geometry or conventional thread representation. |
+| Holes for tapping | Catalogue-based tap-drill diameters and thread designations stored with the hole operation. |
 | Arrays | Circular and two-direction rectangular arrays of bodies and selected recorded operations. |
 | Sections | Display a planar section or split a B-Rep body using an X, Y, or Z plane. |
 | Operation editing | Edit or delete recorded solid operations and rebuild from saved inputs where those inputs remain available. |
@@ -72,7 +74,7 @@ Model and edit precise OpenCascade B-Rep solids, inspect STEP assemblies, view S
 | Body properties | Dimensions, surface area, volume, mass properties, density, and assigned materials. |
 | Assembly export | Export the active body with its placement or the entire scene. Full-scene STEP/XCAF export preserves assembly hierarchy, placements, colors, materials and repeated components. |
 | To CAD | Generate top, bottom, front, back, left and right DXF projections and X/Y/Z centre section outlines without hatching from B-Rep models. Each view is centred on its own layer. Lines and circular edges retain their DXF types. Other curves are sampled as polylines. |
-| To CAM | Pass an oriented STEP/STL model as a reference triangle mesh into CAM, including storage inside `.cnc`; STEP/primitive bodies also get an editable `CAM_REFERENCE` top outline. |
+| To CAM | Transfer the full transformed reference mesh and save it in `.cnc`. For STEP and primitive bodies, choose Top (XY), Front (XZ) or Right (YZ) for the editable `CAM_REFERENCE` outline. |
 | Display and navigation | Orthographic camera, ViewCube, solid/wireframe modes, object visibility, orbit, pan, zoom, and configurable triangulation quality. |
 | Scene state | Separate scene, camera, selection, and undo/redo for each open document; crash-recovery snapshots include 3D state. |
 
@@ -96,30 +98,32 @@ Generate 2.5D milling paths using DXF geometry, milling tools, cutter compensati
 | ThreadMill | Internal/external, right-/left-hand thread milling with helical interpolation. |
 | Entry strategies | Plunge, contour ramp, linear ramp, pocket helix, and center entry where supported. |
 | Machining parameters | Stepdown, stepover, stock allowances, feed rates, spindle speed, safe Z, coolant, and tool selection. Side stepover defaults to 40% of the tool diameter and accepts up to the full diameter. |
-| Toolpath Length | The Operations table shows the total feed-move length before Time, excluding G0 rapids and including exact native arc lengths. |
+| Toolpath Length | The Operations table reports feed-move length before Time, excluding G0 and including exact arc travel and the perpendicular component of helical moves in G17, G18 or G19. |
 | Geometry and safety checks | Tool clearance, admissible entry paths, profile validation, arc handling, and stale-result detection. |
 | Path regeneration | Recalculate stored operations from their source geometry and parameters. |
 
 ## Turning CAM
 
-Generate two-axis ISO lathe toolpaths for cylindrical stock, including facing, profiling, grooving, boring, and G32 thread turning.
+Generate two-axis ISO lathe toolpaths for cylindrical stock. See the [turning workflow](docs/en/turning/toolpaths/) for profile, extension and tool-access rules.
 
 | Operation or feature | Description |
 | --- | --- |
 | Turning Setup | Cylindrical stock with outside diameter, optional pilot bore, length, and front-face Z; separate turning operation category. |
 | Stock selection | Select on canvas fills stock dimensions from a Z/radius rectangle relative to the selected work origin; radii are doubled into diameters. Apply saves the change as one undo/redo step. |
-| Face | Face turning with explicit ISO tool movements. Set the target face Z and the axial depth per pass. |
-| Rough | External (OD) or internal (ID) longitudinal roughing from a single line or arc, a connected open profile, or an unambiguous closed axial outline. ID requires an existing bore that the insert can enter. The depth step and allowance are radial. |
-| Finish | Profile finishing in XZ with geometric insert-tip radius compensation. |
-| Groove | Repeated plunges using insert width; starts at the selected groove opening with a safe approach distance. |
-| Boring (ID) | Internal machining of an accessible profile with a pilot bore and suitable insert orientation. |
+| Face | Axial depth per pass and a final Face Z in work coordinates. New operations default to Z0. |
+| Rough | OD or ID passes along Z, or OD passes along X. The final trace along the profile is optional. |
+| Finish | Exact insert nose-radius compensation and a Reverse action that traverses the same profile with the selected insert. |
+| Boring (ID) | Internal longitudinal passes with a suitable insert and a pilot bore in the stock. |
+| Allowance | Rough, Finish, Boring and Groove expose **Radial X** in physical radius and **Axial Z**. An earlier complete Face in the same work origin changes the material front for Rough, Boring and Finish. |
+| Entry and exit extensions | Signed **Start** and **End** in Rough, Finish, Boring, Thread Turn, Face and Groove. Positive values extend the path and negative values trim it. The operation determines whether the fields act along the profile, along an axis, or on the groove wall traces. |
+| Groove | OD, ID and face grooves from a selected floor or wall outline. Insert width and nose radius determine plunge spacing. The selected mouth sets the local approach. Straight sloping walls are supported. |
 | Thread Turn | OD and ID straight-thread passes generated as G32 in the GUI and CLI. |
 | Lathe Drilling | Ordinary or full-retract peck drilling on X0 along Z with explicit G0/G1, drill diameter/length, depth, clearance, feed, RPM, T and M3/M4; available through GUI and CLI. |
 | Thread parameters | OD/ID selection, start/end Z, pitch F, radial depth P, clearance R, first-pass depth, minimum pass depth, and finishing-pass count on one dialog tab. |
-| Profile input | Connected DXF LINE/ARC chains or unambiguous closed axial profiles, preserving circular arcs and the internal order of joined polyline segments. |
+| Profile input | A single native line or arc, a connected line/arc chain, or an unambiguous closed axial outline for Rough, Finish and Boring. Closed outlines select the OD or ID surface and leave recesses the chosen insert cannot reach. |
 | Profile direction | Segment arrows remain visible on turning polyline segments before operation parameters are complete. |
 | Insert geometry | 80° and 35° diamond inserts, groove and threading inserts, tip radii, orientation checks, and geometric tool preview. |
-| Groove tool reference | OD P3 / ID P2 groove-tool reference convention; width extends toward +Z from the programmed front edge. |
+| Groove tool reference | OD P3 and ID P2 measure insert width toward +Z from the programmed edge. Face grooving uses the outer radial cutting edge. |
 | Turning Play | Path playback without overlay labels, showing actual-size 80°/35° diamond inserts with tip radii and groove-insert geometry. |
 | Spindle and feed modes | G96/G97 constant surface speed or RPM, G50 speed limit, G98/G99 feed modes, M3/M4, and coolant. |
 | ISO NC output | Fanuc Turn Type A with explicit G0/G1/G2/G3 and G32 moves, G18 and diameter X. Arcs use I/K by default or R with a radius-format profile. G99 is set in the safety block and repeated only when the feed mode changes. |
@@ -150,20 +154,20 @@ Configure tools and postprocessors, manage CAM operations, generate NC output, a
 | Capability | Description |
 | --- | --- |
 | CAM Setup | Milling, Turning, or Cutting machine mode, stock, program number, comments, and applicable postprocessor settings; G54–G59 for milling/turning and G92 coordinates for AMADA Laser. |
-| Tool library | Milling tool table with tool numbers T/H/D; turning insert types and orientation information. |
+| Tool library | Project tool tables and a persistent library for milling and turning, with JSON exchange. Use **Save Tool to library** from Tools or **Open library** from the tool editor. |
 | Spindle and coolant | Spindle direction M3/M4, speed/feed settings, tool changes, and M8/M9 coolant handling. |
 | Milling postprocessors | Fanuc, Heidenhain iTNC 530, and Sinumerik 840D. |
 | Turning postprocessor | Fanuc Turn Type A with modal control and checks during serialization. |
 | Cutting postprocessor | AMADA Laser with material and thickness codes, beam control and checks during serialization. |
 | Postprocessor profiles | Configure supported dialect formatting, precision, spacing, comments, numbering, and arc formatting; import/export profile JSON. |
-| Operation management | Reorder, select, regenerate, copy/paste between open drawings, and combine compatible operations into NC output; undo/redo CAM changes. |
+| Operation management | Reorder, select, regenerate, copy/paste between open drawings, and combine compatible operations into NC output. Orphaned CAM layers can be deleted in Layers. |
 | Cross-document copy | Copy checked or selected operations with their source DXF geometry and layers from the panel context menu or Edit menu; shared geometry is copied once, tool-number conflicts are resolved, the target Setup is used, and pasted operations require regeneration. |
 | Generate command | Regenerate checked operations, or the selected operation, from the CAM context menu without opening an editor, as one undo/redo step. |
 | Stale-path actions | Play, Postprocess, and Simulate offer regeneration of outdated toolpaths, then continue the original command. |
 | Atomic recalculation | Cancellation or failure does not replace the document state or output files. |
-| Diagnostics | CAM errors are shown in dialogs; regeneration prompts show the operation type for one stale operation or only the count for several. |
+| Diagnostics | CAM diagnostics and pre-calculation 3D input errors appear in the GUI language. Regeneration prompts show the operation type for one stale operation or the count for several. |
 | NC validation | GUI and CLI export check saved toolpath status and validate events and representable coordinates during serialization. They do not run the independent validator on the finished NC text. EGP bundle generation runs that validator. |
-| Toolpath views | XY, XZ, and YZ projections plus interactive 3D preview of toolpaths and reference models. |
+| Toolpath views | XY, XZ and YZ projections plus interactive 3D preview. CAM XY retains native CAD colors and lineweights, and G0 paths draw over coincident feed moves. |
 | Playback | Play, pause, stop, step controls, position slider, and traveled-path display. Milling Play interpolates G0/G1/G2/G3 continuously, shows the physical cutter at the current tip, and draws only the completed path over the opaque reference model. |
 | Layer visibility | Hiding a source or generated CAM layer takes priority over CAM highlighting and hides the associated preview and trajectory. |
 | External simulation | EGP manifest v2 for Milling and Turning. The selected operations require a zero work origin. Turning transfers its cylinder, pilot bore and all used tools to the lathe removal model. Requires a compatible EGP version. Cutting is excluded; v1 is legacy. |
@@ -194,9 +198,9 @@ Use CAD, 3D geometry, CAM, and postprocessing without the graphical interface th
 | `3d extrude` / `3d revolve` | Build STEP or STL bodies from closed DXF profiles, including nested holes and islands. |
 | `3d stats` / `3d measure` | Inspect geometry, body statistics, mass, and exact measurements. |
 | `3d topology` / `3d select` | Inspect topology and select B-Rep elements using geometric criteria. |
-| `3d to-cam` | Transfer a 3D model as a CAM reference mesh. |
+| `3d to-cam` | Transfer a 3D model as a CAM reference mesh. Use `--view TOP`, `FRONT` or `RIGHT` for the editable outline of a B-Rep body. |
 | `batch` | Execute repeatable operations on drawing/CAM projects. |
-| File protection | Check inputs and write output files transactionally. |
+| File protection | Write outputs transactionally. Existing output files require explicit `--overwrite`. |
 
 ## Limitations
 
@@ -224,7 +228,6 @@ Use CAD, 3D geometry, CAM, and postprocessing without the graphical interface th
 ### CAM setup, milling, cutting and simulation
 
 - MiniCAD supports one CAM Setup per document. Multiple independent Setups in the same document are not supported.
-- Milling, Turning and Cutting have no general Toolpath Extensions command for extending or widening a calculated path. Lead-in and Lead-out are available only in supporting operations. They add approach and exit moves without extending the original path. Face milling has its own Overrun parameter for extending passes beyond the stock boundary.
 - Without Setup, Open Pocket accepts one simple U-shaped wall without islands. With Setup, wall endpoints must meet stock boundaries and the selected Left/Right side must identify one unambiguous region.
 - Adaptive 2D is experimental for complex geometry. Adaptive Outside requires a Milling Setup with rectangular stock.
 - Rest Milling uses geometric remaining-area estimates; it does not simulate actual stock removal.
@@ -240,13 +243,12 @@ Use CAD, 3D geometry, CAM, and postprocessing without the graphical interface th
 
 - Turning supports two-axis XZ geometry and the Fanuc Turn Type A dialect; live tooling, C/Y axes, and general lathe controller support are not provided.
 - Turning uses explicit moves, including G32 for straight threads. Automatic G70–G76 canned turning cycles are not generated.
-- Thread Turn accepts one straight axial segment and cuts toward decreasing Z (180°), with start Z greater than end Z. Tapers, arcs, and multiple source lines are rejected. Thread-form geometry and material removal are not verified.
-- Turning roughing, finishing, and boring require supported, accessible profiles. Full stock removal and insert-holder/chuck collisions are not verified.
+- Thread Turn uses one straight axial segment and cuts toward decreasing Z. The selected interval stays on that segment and can reach behind the rear of the stock. Thread-form geometry and material removal are unverified.
+- Turning paths can reach beyond the rear stock face. The stock diameter, original front-face and insert-access checks still apply. Full stock removal and insert-holder/chuck clearance are unverified.
 - Internal roughing (ID) requires an existing pilot bore in the stock. MiniCAD rejects generation if the stock has no bore or the selected insert cannot fit through the bore with the required clearance.
-- Rough supports radial allowance only. A separate axial allowance along Z cannot be set for faces or shoulders.
-- Lathe Drilling depth ends at the drill tip. Core/CLI reports check axial paths and bounds, not complete material removal or holder/chuck clearance. EGP uses its existing drill-point stock model.
+- Lathe Drilling depth is measured to the drill tip and can exceed stock length within the tool's usable length. The reported tip depth does not establish a full-diameter breakthrough.
 - Groove approaches the selected local opening plus clearance, assuming earlier machining has exposed it; floor-only geometry uses the Setup surface as the missing opening reference. Prior stock removal is not verified.
-- Saved groove toolpaths created with the former edge convention and other outdated toolpaths require regeneration.
+- Saved toolpaths flagged as stale require regeneration before export.
 - Built-in postprocessor dialects and formatting profiles are provided, but arbitrary user-defined controllers (for example, dedicated Haas or Okuma profiles) are not built in.
 - Normal GUI and CLI export does not run the independent validator on the finished NC text. It checks saved toolpath status and applies the postprocessor's event and output checks. EGP bundle generation also validates the finished text.
 - CAM JSON v3 is used; full compatibility with legacy v1/v2 files is not provided.

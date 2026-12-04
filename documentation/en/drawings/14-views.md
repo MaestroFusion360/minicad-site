@@ -29,4 +29,6 @@ Choose a circular or oval boundary, the dimensions along the axes, the designati
 
 For example, place position callout `3` at a fastener. Compare it with the number in the [table](doc:drawings/tables#table). Check the text, color and lineweight parameters in the dialog preview.
 
+[![Leader dialog with grouped text and placement controls above the preview](/assets/images/leader_dialog.webp)](/assets/images/leader_dialog.webp)
+
 [![Position callout dialog with leader geometry and a preview of position 1](/assets/images/position_dialog.webp)](/assets/images/position_dialog.webp)

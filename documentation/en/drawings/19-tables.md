@@ -1,6 +1,6 @@
-# Tables and Technical Requirements
+# Tables
 
-Tables and requirement blocks are stored as editable drawing elements. They can be changed and rebuilt with a single action.
+Tables are stored as editable drawing elements and can be changed and rebuilt with a single action.
 
 ## Creating a Table {#table}
 
@@ -20,4 +20,4 @@ CSV import replaces the table grid. Pasting through the context menu starts at t
 
 ## Writing Technical Requirements {#requirements}
 
-Open **Annotations → Technical requirements**. Add numbered lines manually or from the catalogue of standard formulations. Move items up or down, set the width for automatic wrapping and enable multi-line input if necessary. Save a JSON template if the text and width will be needed in another drawing. After **Create** or **Apply**, check the numbering and the position on the sheet.
+Use [Technical requirements](doc:drawings/technical-requirements) to place a separate block of notes on the drawing.
