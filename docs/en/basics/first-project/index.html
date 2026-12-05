@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Create a rectangular blank in millimetres, check its dimensions and save the drawing. The same contour can be used for decoration, extrusion or CAM preparation.">
+  <meta name="description" content="Draw a 100 × 60 mm plate with 16 holes, turn it into a 3D body and prepare a milling program. The walkthrough uses MiniCAD 0.9.34.">
   <title>Your First DXF Project · MiniCAD</title>
   <link rel="canonical" href="https://maestrofusion360.github.io/minicad-site/docs/en/basics/first-project/">
   <link rel="alternate" hreflang="en" href="https://maestrofusion360.github.io/minicad-site/docs/en/basics/first-project/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MiniCAD">
   <meta property="og:title" content="Your First DXF Project · MiniCAD">
-  <meta property="og:description" content="Create a rectangular blank in millimetres, check its dimensions and save the drawing. The same contour can be used for decoration, extrusion or CAM preparation.">
+  <meta property="og:description" content="Draw a 100 × 60 mm plate with 16 holes, turn it into a 3D body and prepare a milling program. The walkthrough uses MiniCAD 0.9.34.">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/en/basics/first-project/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Your First DXF Project · MiniCAD">
-  <meta name="twitter:description" content="Create a rectangular blank in millimetres, check its dimensions and save the drawing. The same contour can be used for decoration, extrusion or CAM preparation.">
+  <meta name="twitter:description" content="Draw a 100 × 60 mm plate with 16 holes, turn it into a 3D body and prepare a milling program. The walkthrough uses MiniCAD 0.9.34.">
   <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
@@ -69,39 +69,100 @@
         <h1>Your First DXF Project</h1>
 
       </header>
-      <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#draw">Drawing</a></li><li class="docs-toc-level-2"><a href="#next">What to Do with the Contour</a></li></ul></details></nav>
-      <div class="docs-content"><p>Create a rectangular blank in millimetres, check its dimensions and save the drawing. The same contour can be used for decoration, extrusion or CAM preparation.</p>
-<h2 id="draw">Drawing</h2>
+      <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#draw">Draw and Measure the Plate</a></li><li class="docs-toc-level-2"><a href="#hole-arrays">Create the Hole Arrays</a></li><li class="docs-toc-level-2"><a href="#dimensions">Dimension the Drawing</a></li><li class="docs-toc-level-2"><a href="#body">Extrude and Finish the 3D Body</a></li><li class="docs-toc-level-2"><a href="#cam-reference">Position the Model and Send It to CAM</a></li><li class="docs-toc-level-2"><a href="#setup">Set Up the Milling Job</a></li><li class="docs-toc-level-2"><a href="#operations">Generate the Four Operations</a></li><li class="docs-toc-level-3"><a href="#contour">Face and Contour2D</a></li><li class="docs-toc-level-3"><a href="#bore">Bore the Four Ø10 Holes</a></li><li class="docs-toc-level-3"><a href="#drilling">Drill the Twelve Ø5 Holes</a></li><li class="docs-toc-level-2"><a href="#next">Review the Paths and Export NC</a></li></ul></details></nav>
+      <div class="docs-content"><p>Draw a 100 × 60 mm plate with 16 holes, turn it into a 3D body and prepare a milling program. The walkthrough uses MiniCAD 0.9.34.</p>
+<p><a href="../../../../assets/examples/first-project/drawing.cnc">Download the complete project <code>drawing.cnc</code></a>. It contains the drawing, CAM setup, tools and operations in one file. Show layers <code>0</code> and <code>1</code> to see the original drawing and its dimensions.</p>
+<p>For projects without CAM operations, save the drawing as a standard DXF file.</p>
+<h2 id="draw">Draw and Measure the Plate</h2>
 <ol>
-<li>Create a document with <strong>File → New</strong>. Leave millimetres in the unit settings.</li>
-<li>In the <strong>Draw</strong> menu, choose Rectangle. Set the opposite corners <code>(0, 0)</code> and <code>(100, 60)</code> in the command parameter panel or draw them with snapping.</li>
-<li>Open <strong>View → Measure</strong>. In distance mode, pick the ends of one horizontal side. Check the result <code>100 mm</code>.</li>
-<li>Save the file as <code>plate.dxf</code>. To exchange it with another editor, open the saved file and check the layers and overall dimensions.</li>
+<li>Use <strong>File → New</strong>, keep the drawing in millimetres and make layer <code>0</code> current.</li>
+<li>Choose <strong>Draw → Rectangle</strong>. Enter the opposite corners as <code>(0, 0)</code> and <code>(100, 60)</code> using <a href="../units/#units">numeric input</a>.</li>
+<li>Choose <strong>View → Measure</strong> and set the mode to <strong>Distance (two points)</strong>. Measure between the ends of a horizontal side and then a vertical side. Check for <code>100 mm</code> and <code>60 mm</code>.</li>
 </ol>
-<p><img src="../../../../assets/images/plate-example.webp" alt="Measuring the width of a rectangular blank in MiniCAD; the result is 100 mm" loading="lazy" decoding="async" /></p>
-<h2 id="next">What to Do with the Contour</h2>
+<p><a href="../../../../assets/images/first-project/measure-width.webp"><img src="../../../../assets/images/first-project/measure-width.webp" alt="The measured horizontal side is 100 mm" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/measure-height.webp"><img src="../../../../assets/images/first-project/measure-height.webp" alt="The measured vertical side is 60 mm" loading="lazy" decoding="async" /></a></p>
+<h2 id="hole-arrays">Create the Hole Arrays</h2>
+<p>Draw a <strong>Circle</strong> at <code>(10, 10)</code> with radius <code>5 mm</code>. Select it and choose <strong>Modify → Rectangular Array</strong>. Set <strong>Rows</strong> and <strong>Columns</strong> to <code>2</code>, <strong>dX</strong> to <code>80 mm</code> and <strong>dY</strong> to <code>40 mm</code>. Apply and check that the centers of all four Ø10 circles are 10 mm from the adjacent edges.</p>
+<p><a href="../../../../assets/images/first-project/corner-hole.webp"><img src="../../../../assets/images/first-project/corner-hole.webp" alt="Entering center X 10, center Y 10 and radius 5 for the first corner hole" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/rectangular-array.webp"><img src="../../../../assets/images/first-project/rectangular-array.webp" alt="Rectangular array preview with two rows, two columns and 80 × 40 mm center spacing" loading="lazy" decoding="async" /></a></p>
+<p>Draw a second circle at <code>(75, 30)</code>. Set the size mode to <strong>Diameter</strong> and enter <code>5 mm</code>. Select this circle and choose <strong>Modify → Circular Array</strong>. Set the array center to <code>(50, 30)</code>, <strong>Sweep</strong> to <code>360°</code> and <strong>Items</strong> to <code>12</code>. The count includes the original circle. The result is twelve Ø5 holes on a Ø50 pitch circle.</p>
+<p><a href="../../../../assets/images/first-project/pitch-circle-hole.webp"><img src="../../../../assets/images/first-project/pitch-circle-hole.webp" alt="Entering the first Ø5 hole at X 75 and Y 30" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/circular-array.webp"><img src="../../../../assets/images/first-project/circular-array.webp" alt="Preview of 12 evenly spaced holes around X 50 and Y 30" loading="lazy" decoding="async" /></a></p>
+<h2 id="dimensions">Dimension the Drawing</h2>
+<p>Put dimensions and construction geometry on layer <code>1</code>. Use <strong>Draw → Dimension</strong> for the <code>100 × 60 mm</code> overall dimensions, the <code>80 × 40 mm</code> corner-hole spacing and the diameters. Draw the Ø50 pitch circle on the annotation layer so it stays out of the extrusion selection.</p>
+<p>Double-click the Ø10 dimension, choose <strong>Hole</strong> and tolerance field <strong>H7</strong>, and enable <strong>Show tolerance grade</strong>. Add <code>4 holes</code> on the second line. The finished drawing also shows <code>100</code> with a lower deviation of <code>−0.2</code>, <code>60 ±0.2</code> and Ø5 with an upper deviation of <code>+0.12</code>. The <a href="../../drawings/dimensions/#fits">dimensions guide</a> explains how to set these displays.</p>
+<p><a href="../../../../assets/images/first-project/hole-fit.webp"><img src="../../../../assets/images/first-project/hole-fit.webp" alt="Dimension Text dialog showing the Ø10 H7 fit" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/dimensioned-drawing.webp"><img src="../../../../assets/images/first-project/dimensioned-drawing.webp" alt="Dimensioned plate with corner holes and a Ø50 pitch circle" loading="lazy" decoding="async" /></a></p>
+<h2 id="body">Extrude and Finish the 3D Body</h2>
+<p>Hide layer <code>1</code> and select the rectangle and the hole boundaries on layer <code>0</code>. In <strong>File → Export STEP/STL</strong>, choose <strong>Extrude</strong>, <strong>XY</strong> and a thickness of <code>10 mm</code>, then click <strong>Open in 3D View</strong>. Check that the plate has four large and twelve small through holes.</p>
+<p><a href="../../../../assets/images/first-project/extrude.webp"><img src="../../../../assets/images/first-project/extrude.webp" alt="Export STEP/STL dialog set to a 10 mm XY extrusion and Open in 3D View" loading="lazy" decoding="async" /></a></p>
+<p>In <strong>3D Objects → Fillet / Chamfer</strong>, select the two vertical outer edges at the X = <code>100 mm</code> end and apply a <strong>Fillet</strong> with radius <code>3 mm</code>. Select the two vertical outer edges at the X = <code>0 mm</code> end and apply an equal-distance <strong>Chamfer</strong> of <code>3 mm</code>.</p>
+<p><a href="../../../../assets/images/first-project/fillet.webp"><img src="../../../../assets/images/first-project/fillet.webp" alt="The extruded plate with 3 mm fillets on two vertical corners" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/chamfer.webp"><img src="../../../../assets/images/first-project/chamfer.webp" alt="The same plate with 3 mm chamfers on the two opposite vertical corners" loading="lazy" decoding="async" /></a></p>
+<h2 id="cam-reference">Position the Model and Send It to CAM</h2>
+<p>In <strong>3D Objects</strong>, use the minimum <a href="../../modeling/transforms/#base-point">bounding-box corner as the base point</a>. Set <strong>Position</strong> to <code>X −50</code>, <code>Y −30</code>, <code>Z −10 mm</code> and apply. The model now spans <code>−50…50</code> in X and <code>−30…30</code> in Y. Its top surface is at <code>Z0</code>.</p>
+<p><a href="../../../../assets/images/first-project/position.webp"><img src="../../../../assets/images/first-project/position.webp" alt="Position operation with X −50, Y −30 and Z −10" loading="lazy" decoding="async" /></a></p>
+<p>Click <strong>To CAM</strong> and select <strong>Top (XY)</strong>. MiniCAD transfers the placed 3D reference and creates the editable outline on <code>CAM_REFERENCE</code>. In CAM XY, hide the original layers <code>0</code> and <code>1</code> to make picking the centered machining geometry easier.</p>
+<p><a href="../../../../assets/images/first-project/to-cam.webp"><img src="../../../../assets/images/first-project/to-cam.webp" alt="To CAM dialog with Top (XY) outline projection selected" loading="lazy" decoding="async" /></a></p>
+<h2 id="setup">Set Up the Milling Job</h2>
+<p>Open <strong>Setup</strong> from the CAM panel. Choose <strong>Milling</strong>, <strong>Fanuc</strong>, program <code>1000</code>, offset <code>G54</code>, coordinates <strong>WCS</strong> and a <strong>Box</strong> stock. Enter the bounds below and click <strong>Apply</strong>.</p>
 <div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
 <thead>
 <tr>
-<th>Task</th>
-<th>Next action</th>
+<th>Axis</th>
+<th style="text-align:right">Minimum</th>
+<th style="text-align:right">Maximum</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Detail the part on a sheet</td>
-<td><a href="../../drawings/dimensions/">Add dimensions</a> and enable <a href="../../drawings/printing/">decoration and printing</a>.</td>
+<td>X</td>
+<td style="text-align:right">−55 mm</td>
+<td style="text-align:right">55 mm</td>
 </tr>
 <tr>
-<td>Get a solid body</td>
-<td>Select the closed contour and use <a href="../../modeling/exchange/#profiles">extrusion from the drawing</a>.</td>
+<td>Y</td>
+<td style="text-align:right">−35 mm</td>
+<td style="text-align:right">35 mm</td>
 </tr>
 <tr>
-<td>Prepare machining</td>
-<td>Switch to CAM, define the <a href="../../milling/setup/">Setup</a> and add a contour operation.</td>
+<td>Z</td>
+<td style="text-align:right">−10 mm</td>
+<td style="text-align:right">0 mm</td>
 </tr>
 </tbody>
 </table></div>
+<p>The box leaves <code>5 mm</code> around each side of the model in XY. Its top coincides with the model's top surface.</p>
+<p><a href="../../../../assets/images/first-project/milling-setup.webp"><img src="../../../../assets/images/first-project/milling-setup.webp" alt="Milling Setup with the Fanuc postprocessor, G54 and stock bounds" loading="lazy" decoding="async" /></a></p>
+<h2 id="operations">Generate the Four Operations</h2>
+<p>On the <strong>Tools</strong> tab, add a Ø10 flat end mill as <code>T1</code>, a Ø6 flat end mill as <code>T2</code> and a Ø5 drill as <code>T3</code>. The <a href="../../tools/library/#project">tool library guide</a> shows how to add them to the project.</p>
+<p>Use <strong>Add</strong> in the CAM Operations panel. Keep the sequence <strong>Face → Contour2D → Bore → Drilling</strong>. The project uses a safe level of <code>Z5</code>, <code>1000 rpm</code> and a feed of <code>100 mm/min</code> for these sample paths.</p>
+<h3 id="contour">Face and Contour2D</h3>
+<ol>
+<li>Add <strong>Face</strong> with the <code>T1</code> Ø10 flat end mill. Face uses the Setup stock, so no outline is needed. The example runs a zigzag at <code>Z0</code> and has no programmed facing depth below that surface.</li>
+<li>Open <strong>Contour2D</strong>. <code>Shift+click</code> an edge of the outer boundary on <code>CAM_REFERENCE</code> to select the closed profile. Choose <code>T1</code>, <strong>Automatic</strong> side and <strong>Profile</strong> mode. In <strong>Depth Cuts</strong>, set <strong>Bottom Z</strong> to <code>−1 mm</code>, then generate.</li>
+</ol>
+<p><a href="../../../../assets/images/first-project/contour.webp"><img src="../../../../assets/images/first-project/contour.webp" alt="Contour2D with the closed exterior boundary and the T1 Ø10 end mill selected" loading="lazy" decoding="async" /></a></p>
+<h3 id="bore">Bore the Four Ø10 Holes</h3>
+<p>Select one Ø10 hole on <code>CAM_REFERENCE</code>. In <strong>Bore</strong>, enable <strong>Select same diameter</strong> and check that the four corner holes are selected. Choose the <code>T2</code> Ø6 flat end mill, <strong>Internal</strong> mode, <strong>Bore diameter</strong> <code>10 mm</code> and <strong>Bottom Z</strong> <code>−10 mm</code>. The saved example uses a <code>1 mm</code> helix step and <code>0 mm</code> radial step. Zero radial step assumes predrilled openings.</p>
+<p>The first screenshot shows the tool-fit error for a cutter that is too large. Choose <strong>T2 Ø6</strong> before generating the four helical paths. The example also uses <strong>G41/G42 tool compensation</strong> with the left side and register <code>D2</code>.</p>
+<p><a href="../../../../assets/images/first-project/bore-tool-fit.webp"><img src="../../../../assets/images/first-project/bore-tool-fit.webp" alt="Bore rejects a cutter whose diameter is not smaller than the selected hole" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/bore-paths.webp"><img src="../../../../assets/images/first-project/bore-paths.webp" alt="The generated Bore paths at the four Ø10 corner holes" loading="lazy" decoding="async" /></a></p>
+<h3 id="drilling">Drill the Twelve Ø5 Holes</h3>
+<ol>
+<li>Select one Ø5 hole and add <strong>Drilling</strong>. Enable <strong>Select same diameter</strong> and check that the list contains twelve holes. The supplied reference contains pairs of semicircles, so the status bar may count 24 DXF curves while the dialog counts twelve holes.</li>
+<li>Choose drill <code>T3 Ø5</code> and cycle <code>G83</code>. In <strong>Depth Cuts</strong>, set <strong>R plane</strong> to <code>Z1</code>, <strong>Bottom Z</strong> to <code>−9 mm</code>, <strong>Peck depth Q</strong> to <code>1 mm</code> and <strong>Dwell P</strong> to <code>1000 ms</code>. The programmed depth is shallower than the bottom of the 10 mm stock.</li>
+<li>In <strong>Hole order</strong>, choose <strong>Nearest hole</strong> to link each hole to the closest remaining one. To reproduce the saved manual route, choose <strong>Selection order</strong> and use <strong>Up</strong> or <strong>Down</strong> to reorder the holes. The first is at <code>(25, 0)</code> in CAM XY. The rest follow counterclockwise. After generating, check that the red rapid links follow the ring.</li>
+</ol>
+<p><a href="../../../../assets/images/first-project/drilling-setup.webp"><img src="../../../../assets/images/first-project/drilling-setup.webp" alt="Drilling with all twelve same-diameter holes, the T3 drill and G83" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/drilling-order.webp"><img src="../../../../assets/images/first-project/drilling-order.webp" alt="Red rapid transitions follow the ring of twelve holes" loading="lazy" decoding="async" /></a></p>
+<h2 id="next">Review the Paths and Export NC</h2>
+<p>Check all four operations in the CAM panel and use <strong>Play</strong> to review the tool motion in 3D. Use the slider to inspect the transitions between operations and the tool approaches.</p>
+<p><a href="../../../../assets/images/first-project/playback.webp"><img src="../../../../assets/images/first-project/playback.webp" alt="MiniCAD playback shows the drill and the paths over the 3D reference plate" loading="lazy" decoding="async" /></a></p>
+<p>With the four rows still checked, choose <strong>Postprocess</strong> from the CAM context menu and save <code>1000.nc</code>. Open it in <strong>Easy G-Code Plot</strong> to verify the operation sequence and follow the <code>G83</code> blocks around the ring. You can also use <strong>Simulate</strong> from MiniCAD when Easy G-Code Plot is configured.</p>
+<p><a href="../../../../assets/images/first-project/postprocess.webp"><img src="../../../../assets/images/first-project/postprocess.webp" alt="Postprocess command with all four milling operations checked" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/egp.webp"><img src="../../../../assets/images/first-project/egp.webp" alt="Easy G-Code Plot displays the Fanuc program and its XY toolpaths" loading="lazy" decoding="async" /></a></p>
+<p>The saved paths illustrate the workflow. Before using a program at the machine, verify the <a href="../../postprocessors/nc-export/#verification">NC output</a>, stock, tool offsets and setup clearances for the real job.</p>
 </div>
       <nav class="docs-pagination" aria-label="Sections"><a class="docs-previous" href="../../interface/workspaces/"><span>Previous article</span><strong>Workspaces and Panels</strong></a><a class="docs-next" href="../units/"><span>Next article</span><strong>Units, Coordinates and Snapping</strong></a></nav>
     </main>

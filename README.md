@@ -6,7 +6,7 @@ A compact CAD/CAM application for 2D DXF drafting, exact 3D solid editing and
 CNC toolpaths, with a desktop interface and headless CLI. Built with Python,
 PyQt6, ezdxf, OpenCascade (OCP) and Cavalier Contours.
 
-**Current version: 0.9.33**
+**Current version: 0.9.34**
 
 **Project site:** [English](https://maestrofusion360.github.io/minicad-site/) ·
 [Русский](https://maestrofusion360.github.io/minicad-site/ru/)

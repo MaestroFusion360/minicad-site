@@ -1,4 +1,4 @@
-# MiniCAD 0.9.33
+# MiniCAD 0.9.34
 
 MiniCAD combines 2D CAD and technical drawings, direct B-Rep solid modeling, milling CAM, two-axis turning CAM, contour cutting, and a headless command-line interface.
 

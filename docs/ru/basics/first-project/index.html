@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Создайте прямоугольную заготовку в миллиметрах, проверьте её размеры и сохраните чертёж. Этот же контур можно использовать для оформления, выдавливания или подготовки…">
+  <meta name="description" content="Постройте плиту 100 × 60 мм с 16 отверстиями, получите 3D-тело и подготовьте управляющую программу для фрезерования. Пример выполнен в MiniCAD 0.9.34.">
   <title>Первый проект DXF · MiniCAD</title>
   <link rel="canonical" href="https://maestrofusion360.github.io/minicad-site/docs/ru/basics/first-project/">
   <link rel="alternate" hreflang="en" href="https://maestrofusion360.github.io/minicad-site/docs/en/basics/first-project/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MiniCAD">
   <meta property="og:title" content="Первый проект DXF · MiniCAD">
-  <meta property="og:description" content="Создайте прямоугольную заготовку в миллиметрах, проверьте её размеры и сохраните чертёж. Этот же контур можно использовать для оформления, выдавливания или подготовки…">
+  <meta property="og:description" content="Постройте плиту 100 × 60 мм с 16 отверстиями, получите 3D-тело и подготовьте управляющую программу для фрезерования. Пример выполнен в MiniCAD 0.9.34.">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/ru/basics/first-project/">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Первый проект DXF · MiniCAD">
-  <meta name="twitter:description" content="Создайте прямоугольную заготовку в миллиметрах, проверьте её размеры и сохраните чертёж. Этот же контур можно использовать для оформления, выдавливания или подготовки…">
+  <meta name="twitter:description" content="Постройте плиту 100 × 60 мм с 16 отверстиями, получите 3D-тело и подготовьте управляющую программу для фрезерования. Пример выполнен в MiniCAD 0.9.34.">
   <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
@@ -69,39 +69,100 @@
         <h1>Первый проект DXF</h1>
 
       </header>
-      <nav class="docs-toc" aria-label="На этой странице"><details open><summary>На этой странице</summary><ul><li class="docs-toc-level-2"><a href="#draw">Построение</a></li><li class="docs-toc-level-2"><a href="#next">Что делать с контуром</a></li></ul></details></nav>
-      <div class="docs-content"><p>Создайте прямоугольную заготовку в миллиметрах, проверьте её размеры и сохраните чертёж. Этот же контур можно использовать для оформления, выдавливания или подготовки CAM.</p>
-<h2 id="draw">Построение</h2>
+      <nav class="docs-toc" aria-label="На этой странице"><details open><summary>На этой странице</summary><ul><li class="docs-toc-level-2"><a href="#draw">Построить и измерить плиту</a></li><li class="docs-toc-level-2"><a href="#hole-arrays">Построить массивы отверстий</a></li><li class="docs-toc-level-2"><a href="#dimensions">Оформить чертёж</a></li><li class="docs-toc-level-2"><a href="#body">Выдавить тело, сделать скругления и фаски</a></li><li class="docs-toc-level-2"><a href="#cam-reference">Установить рабочее положение и передать модель в CAM</a></li><li class="docs-toc-level-2"><a href="#setup">Задать фрезерную наладку</a></li><li class="docs-toc-level-2"><a href="#operations">Рассчитать четыре операции</a></li><li class="docs-toc-level-3"><a href="#contour">Фрезерование плоскости и контура</a></li><li class="docs-toc-level-3"><a href="#bore">Обработать четыре отверстия Ø10</a></li><li class="docs-toc-level-3"><a href="#drilling">Просверлить двенадцать отверстий Ø5</a></li><li class="docs-toc-level-2"><a href="#next">Проверить траектории и сохранить УП</a></li></ul></details></nav>
+      <div class="docs-content"><p>Постройте плиту 100 × 60 мм с 16 отверстиями, получите 3D-тело и подготовьте управляющую программу для фрезерования. Пример выполнен в MiniCAD 0.9.34.</p>
+<p><a href="../../../../assets/examples/first-project/drawing.cnc">Скачайте готовый проект <code>drawing.cnc</code></a>. В одном файле хранятся чертёж, наладка CAM, инструменты и операции. Чтобы увидеть исходный чертёж и размеры, включите видимость слоёв <code>0</code> и <code>1</code>.</p>
+<p>Для проектов без CAM-обработки сохраняйте чертёж в обычном формате DXF.</p>
+<h2 id="draw">Построить и измерить плиту</h2>
 <ol>
-<li>Создайте документ через <strong>Файл → Новый</strong>. Оставьте миллиметры в параметрах единиц.</li>
-<li>В меню <strong>Рисование</strong> выберите прямоугольник. Задайте противоположные углы <code>(0, 0)</code> и <code>(100, 60)</code> в панели параметров или постройте их с привязкой.</li>
-<li>Откройте <strong>Вид → Измерить</strong>. В режиме расстояния укажите концы одной горизонтальной стороны. Проверьте результат <code>100 мм</code>.</li>
-<li>Сохраните файл как <code>plate.dxf</code>. Для обмена с другим редактором откройте сохранённый файл и проверьте слои и габариты.</li>
+<li>Создайте документ через <strong>Файл → Новый</strong>. Оставьте миллиметры и сделайте текущим слой <code>0</code>.</li>
+<li>Выберите <strong>Рисование → Прямоугольник</strong>. Задайте противоположные углы <code>(0, 0)</code> и <code>(100, 60)</code> через <a href="../units/#units">числовой ввод</a>.</li>
+<li>Выберите <strong>Вид → Измерение</strong>, затем режим <strong>Расстояние (две точки)</strong>. Укажите концы горизонтальной, затем вертикальной стороны. Проверьте ширину <code>100 мм</code> и высоту <code>60 мм</code>.</li>
 </ol>
-<p><img src="../../../../assets/images/plate-example.webp" alt="Измерение ширины прямоугольной заготовки в MiniCAD, результат 100 мм" loading="lazy" decoding="async" /></p>
-<h2 id="next">Что делать с контуром</h2>
+<p><a href="../../../../assets/images/first-project/measure-width.webp"><img src="../../../../assets/images/first-project/measure-width.webp" alt="Измеренная ширина плиты составляет 100 мм" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/measure-height.webp"><img src="../../../../assets/images/first-project/measure-height.webp" alt="Измеренная высота плиты составляет 60 мм" loading="lazy" decoding="async" /></a></p>
+<h2 id="hole-arrays">Построить массивы отверстий</h2>
+<p>Постройте <strong>окружность</strong> с центром <code>(10, 10)</code> и радиусом <code>5 мм</code>. Выделите её и выберите <strong>Изменение → Прямоугольный массив</strong>. Задайте <code>2</code> строки, <code>2</code> столбца, шаг <strong>dX</strong> <code>80 мм</code> и <strong>dY</strong> <code>40 мм</code>. Примените массив и убедитесь, что центры всех четырёх отверстий Ø10 находятся в 10 мм от соседних кромок.</p>
+<p><a href="../../../../assets/images/first-project/corner-hole.webp"><img src="../../../../assets/images/first-project/corner-hole.webp" alt="Ввод центра X 10, Y 10 и радиуса 5 для первого углового отверстия" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/rectangular-array.webp"><img src="../../../../assets/images/first-project/rectangular-array.webp" alt="Предпросмотр прямоугольного массива 2 × 2 с шагами 80 и 40 мм" loading="lazy" decoding="async" /></a></p>
+<p>Постройте окружность с центром <code>(75, 30)</code>. Переключите размер в режим <strong>Диаметр</strong> и введите <code>5 мм</code>. Выделите её и выберите <strong>Изменение → Круговой массив</strong>. Укажите центр массива <code>(50, 30)</code>, угол <code>360°</code> и <code>12</code> элементов. Исходная окружность входит в это число. Получатся двенадцать отверстий Ø5 на делительной окружности Ø50.</p>
+<p><a href="../../../../assets/images/first-project/pitch-circle-hole.webp"><img src="../../../../assets/images/first-project/pitch-circle-hole.webp" alt="Ввод первого отверстия Ø5 с центром X 75, Y 30" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/circular-array.webp"><img src="../../../../assets/images/first-project/circular-array.webp" alt="Предпросмотр массива из 12 отверстий вокруг центра X 50, Y 30" loading="lazy" decoding="async" /></a></p>
+<h2 id="dimensions">Оформить чертёж</h2>
+<p>Создайте слой <code>1</code> для размеров и вспомогательной геометрии. Через <strong>Рисование → Размер</strong> укажите габариты <code>100 × 60 мм</code>, расстояния между центрами угловых отверстий <code>80 × 40 мм</code> и диаметры. Постройте делительную окружность Ø50 на слое оформления, чтобы она не попала в выделение для выдавливания.</p>
+<p>Откройте размер Ø10 двойным щелчком. Выберите элемент <strong>Отверстие</strong>, поле допуска <strong>H7</strong> и включите <strong>Показывать квалитет</strong>. На второй строке добавьте <code>4 отверстия</code>. На готовом чертеже также указаны нижнее отклонение <code>−0,2</code> для размера <code>100</code>, размер <code>60 ±0,2</code> и верхнее отклонение <code>+0,12</code> для Ø5. См. <a href="../../drawings/dimensions/#fits">настройку размеров и посадок</a>.</p>
+<p><a href="../../../../assets/images/first-project/hole-fit.webp"><img src="../../../../assets/images/first-project/hole-fit.webp" alt="Диалог текста размера с обозначением посадки Ø10 H7" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/dimensioned-drawing.webp"><img src="../../../../assets/images/first-project/dimensioned-drawing.webp" alt="Оформленный чертёж плиты с угловыми отверстиями и делительной окружностью Ø50" loading="lazy" decoding="async" /></a></p>
+<h2 id="body">Выдавить тело, сделать скругления и фаски</h2>
+<p>Скройте слой <code>1</code> и выделите прямоугольник и окружности на слое <code>0</code>. В <strong>Файл → Экспорт STEP/STL</strong> выберите <strong>Выдавливание (Extrude)</strong>, плоскость <strong>XY</strong> и толщину <code>10 мм</code>. Нажмите <strong>Открыть в 3D View</strong>. Проверьте, что у плиты четыре больших и двенадцать малых сквозных отверстий.</p>
+<p><a href="../../../../assets/images/first-project/extrude.webp"><img src="../../../../assets/images/first-project/extrude.webp" alt="Диалог экспорта STEP/STL с толщиной 10 мм, плоскостью XY и кнопкой открытия в 3D View" loading="lazy" decoding="async" /></a></p>
+<p>В панели <strong>3D-объекты → Скругление / Фаска (Fillet / Chamfer)</strong> выделите два наружных вертикальных ребра со стороны <code>X = 100 мм</code> и примените <strong>Скругление (Fillet)</strong> радиусом <code>3 мм</code>. На двух противоположных вертикальных рёбрах со стороны <code>X = 0 мм</code> выполните <strong>Фаску (Chamfer)</strong> с равными расстояниями <code>3 мм</code>.</p>
+<p><a href="../../../../assets/images/first-project/fillet.webp"><img src="../../../../assets/images/first-project/fillet.webp" alt="Плита после скругления двух вертикальных углов радиусом 3 мм" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/chamfer.webp"><img src="../../../../assets/images/first-project/chamfer.webp" alt="Та же плита с фасками 3 мм на двух противоположных вертикальных углах" loading="lazy" decoding="async" /></a></p>
+<h2 id="cam-reference">Установить рабочее положение и передать модель в CAM</h2>
+<p>В панели <strong>3D-объекты</strong> задайте <a href="../../modeling/transforms/#base-point">базовую точку</a> в углу габаритной рамки с минимальными X, Y и Z. В операции <strong>Положение (Position)</strong> введите <code>X −50</code>, <code>Y −30</code>, <code>Z −10 мм</code> и примените. Габариты модели в XY теперь составляют <code>−50…50</code> по X и <code>−30…30</code> по Y. Верхняя плоскость находится на <code>Z0</code>.</p>
+<p><a href="../../../../assets/images/first-project/position.webp"><img src="../../../../assets/images/first-project/position.webp" alt="Положение тела с координатами X −50, Y −30 и Z −10" loading="lazy" decoding="async" /></a></p>
+<p>Нажмите <strong>В CAM (To CAM)</strong> и выберите <strong>Сверху (Top XY)</strong>. MiniCAD передаст размещённую 3D-модель как вспомогательную геометрию и создаст редактируемый контур на слое <code>CAM_REFERENCE</code>. В режиме CAM XY скройте слои <code>0</code> и <code>1</code>, чтобы при выделении использовать центрированный контур.</p>
+<p><a href="../../../../assets/images/first-project/to-cam.webp"><img src="../../../../assets/images/first-project/to-cam.webp" alt="Диалог «В CAM» с проекцией сверху на плоскость XY" loading="lazy" decoding="async" /></a></p>
+<h2 id="setup">Задать фрезерную наладку</h2>
+<p>Откройте <strong>Наладку (Setup)</strong> в панели CAM. Выберите <strong>Фрезерование (Milling)</strong>, постпроцессор <strong>Fanuc</strong>, номер программы <code>1000</code>, смещение <code>G54</code>, координаты <strong>WCS</strong> и тип заготовки <strong>Параллелепипед (Box)</strong>. Введите границы и нажмите <strong>Применить</strong>.</p>
 <div class="docs-table" role="region" aria-label="Прокручиваемая таблица" tabindex="0"><table>
 <thead>
 <tr>
-<th>Задача</th>
-<th>Следующее действие</th>
+<th>Ось</th>
+<th style="text-align:right">Минимум</th>
+<th style="text-align:right">Максимум</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Оформить лист детали</td>
-<td><a href="../../drawings/dimensions/">Нанесите размеры</a>, включите <a href="../../drawings/printing/">оформление и печать</a>.</td>
+<td>X</td>
+<td style="text-align:right">−55 мм</td>
+<td style="text-align:right">55 мм</td>
 </tr>
 <tr>
-<td>Получить тело</td>
-<td>Выберите замкнутый контур и задайте <a href="../../modeling/exchange/#profiles">выдавливание из чертежа</a>.</td>
+<td>Y</td>
+<td style="text-align:right">−35 мм</td>
+<td style="text-align:right">35 мм</td>
 </tr>
 <tr>
-<td>Подготовить обработку</td>
-<td>Перейдите в CAM, задайте <a href="../../milling/setup/">наладку</a> и добавьте контурную операцию.</td>
+<td>Z</td>
+<td style="text-align:right">−10 мм</td>
+<td style="text-align:right">0 мм</td>
 </tr>
 </tbody>
 </table></div>
+<p>По X и Y заготовка выступает за контур модели на <code>5 мм</code> с каждой стороны. Верх заготовки совпадает с верхней плоскостью модели.</p>
+<p><a href="../../../../assets/images/first-project/milling-setup.webp"><img src="../../../../assets/images/first-project/milling-setup.webp" alt="Наладка фрезерования с Fanuc, G54 и границами заготовки" loading="lazy" decoding="async" /></a></p>
+<h2 id="operations">Рассчитать четыре операции</h2>
+<p>На вкладке <strong>Инструменты</strong> добавьте концевую фрезу Ø10 под номером <code>T1</code>, концевую фрезу Ø6 под номером <code>T2</code> и сверло Ø5 под номером <code>T3</code>. Как добавить их в проект, описано в <a href="../../tools/library/#project">руководстве по библиотеке инструментов</a>.</p>
+<p>Добавляйте операции кнопкой <strong>Добавить (Add)</strong> в панели CAM в порядке <strong>Face → Contour2D → Bore → Drilling</strong>. Во всех четырёх операциях задан безопасный уровень <code>Z5</code>, частота <code>1000 об/мин</code> и подача <code>100 мм/мин</code>.</p>
+<h3 id="contour">Фрезерование плоскости и контура</h3>
+<ol>
+<li>Добавьте <strong>Торцевание (Face)</strong> и выберите концевую фрезу <code>T1 Ø10</code>. Операция строится по границам заготовки из наладки. В примере задан зигзаг на уровне <code>Z0</code> без съёма ниже этого уровня.</li>
+<li>Откройте <strong>Контур 2D (Contour2D)</strong>. Щёлкните по одному ребру наружной границы <code>CAM_REFERENCE</code> с зажатым <code>Shift</code>, чтобы выбрать замкнутый контур. Задайте <code>T1</code>, сторону <strong>Автоматически (Automatic)</strong> и режим <strong>Профиль (Profile)</strong>. На вкладке <strong>Проходы по глубине</strong> установите нижний уровень <code>−1 мм</code> и рассчитайте операцию.</li>
+</ol>
+<p><a href="../../../../assets/images/first-project/contour.webp"><img src="../../../../assets/images/first-project/contour.webp" alt="Наружный замкнутый контур и концевая фреза T1 Ø10 в настройках Contour2D" loading="lazy" decoding="async" /></a></p>
+<h3 id="bore">Обработать четыре отверстия Ø10</h3>
+<p>Выберите одно отверстие Ø10 на <code>CAM_REFERENCE</code>. В операции <strong>Расточка (Bore)</strong> включите <strong>Выбрать одинаковый диаметр (Select same diameter)</strong> и проверьте выделение четырёх угловых отверстий. Задайте концевую фрезу <code>T2 Ø6</code>, режим <strong>Внутренний (Internal)</strong>, диаметр <code>10 мм</code> и нижний уровень <code>−10 мм</code>. В примере установлены шаг по Z за виток <code>1 мм</code> и радиальный шаг <code>0 мм</code>. Нулевой радиальный шаг предполагает, что отверстия предварительно просверлены.</p>
+<p>На первом скриншоте показано сообщение о слишком большой фрезе. Выберите <strong>T2 Ø6</strong>, затем рассчитайте винтовые проходы. В сохранённой операции также настроена коррекция <strong>G41/G42</strong>, сторона <strong>Left (G41)</strong> и регистр <code>D2</code>.</p>
+<p><a href="../../../../assets/images/first-project/bore-tool-fit.webp"><img src="../../../../assets/images/first-project/bore-tool-fit.webp" alt="Bore показывает ошибку, когда диаметр фрезы не меньше диаметра отверстия" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/bore-paths.webp"><img src="../../../../assets/images/first-project/bore-paths.webp" alt="Рассчитанные траектории Bore для четырёх угловых отверстий Ø10" loading="lazy" decoding="async" /></a></p>
+<h3 id="drilling">Просверлить двенадцать отверстий Ø5</h3>
+<ol>
+<li>Выберите одно отверстие Ø5 и добавьте <strong>Сверление (Drilling)</strong>. Включите <strong>Выбрать одинаковый диаметр</strong>. В списке должно быть двенадцать отверстий. В приложенном проекте окружности состоят из пар полуокружностей, поэтому строка состояния может показывать 24 объекта DXF.</li>
+<li>Выберите сверло <code>T3 Ø5</code> и цикл <code>G83</code>. На вкладке <strong>Проходы по глубине</strong> задайте плоскость <strong>R</strong> на <code>Z1</code>, нижний уровень <code>−9 мм</code>, шаг <strong>Q</strong> <code>1 мм</code> и выдержку <strong>P</strong> <code>1000 мс</code>. Эта глубина меньше толщины заготовки.</li>
+<li>В поле <strong>Порядок сверления</strong> выберите <strong>Ближайшее отверстие</strong>, чтобы переходить из каждого отверстия в ближайшее ещё не обработанное. Для повторения маршрута из примера выберите <strong>Порядок выделения</strong> и переставьте строки кнопками <strong>Поднять</strong> и <strong>Опустить</strong>. Первое отверстие находится в <code>(25, 0)</code> в CAM XY. Остальные идут против часовой стрелки. После расчёта проверьте, что красные быстрые переходы идут по кольцу.</li>
+</ol>
+<p><a href="../../../../assets/images/first-project/drilling-setup.webp"><img src="../../../../assets/images/first-project/drilling-setup.webp" alt="Настройки Drilling с 12 отверстиями, сверлом T3 и циклом G83" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/drilling-order.webp"><img src="../../../../assets/images/first-project/drilling-order.webp" alt="Красные линии быстрых переходов идут между соседними отверстиями по кольцу" loading="lazy" decoding="async" /></a></p>
+<h2 id="next">Проверить траектории и сохранить УП</h2>
+<p>Отметьте все четыре операции в панели CAM и запустите <strong>Воспроизведение (Play)</strong>, чтобы посмотреть движение инструмента в 3D. Ползунком проверьте подходы и переходы между операциями.</p>
+<p><a href="../../../../assets/images/first-project/playback.webp"><img src="../../../../assets/images/first-project/playback.webp" alt="Воспроизведение в MiniCAD показывает сверло и траектории поверх 3D-модели плиты" loading="lazy" decoding="async" /></a></p>
+<p>Оставьте все четыре операции отмеченными. В контекстном меню CAM выберите <strong>Постпроцессирование (Postprocess)</strong> и сохраните <code>1000.nc</code>. Откройте файл в <strong>Easy G-Code Plot</strong>, проверьте порядок операций и обход отверстий в кадрах <code>G83</code>. Если путь к Easy G-Code Plot уже настроен, можно открыть программу командой <strong>Симулировать (Simulate)</strong> из MiniCAD.</p>
+<p><a href="../../../../assets/images/first-project/postprocess.webp"><img src="../../../../assets/images/first-project/postprocess.webp" alt="Команда Postprocess при отмеченных четырёх операциях фрезерования" loading="lazy" decoding="async" /></a></p>
+<p><a href="../../../../assets/images/first-project/egp.webp"><img src="../../../../assets/images/first-project/egp.webp" alt="Управляющая программа Fanuc и траектории в XY в Easy G-Code Plot" loading="lazy" decoding="async" /></a></p>
+<p>Сохранённые траектории показывают порядок работы. Перед запуском на станке проверьте <a href="../../postprocessors/nc-export/#verification">вывод УП</a>, заготовку, коррекции инструмента и зазоры при реальной установке.</p>
 </div>
       <nav class="docs-pagination" aria-label="Разделы"><a class="docs-previous" href="../../interface/workspaces/"><span>Предыдущая статья</span><strong>Рабочие пространства и панели</strong></a><a class="docs-next" href="../units/"><span>Следующая статья</span><strong>Единицы, координаты и привязки</strong></a></nav>
     </main>
