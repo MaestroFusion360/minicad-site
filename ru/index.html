@@ -60,7 +60,11 @@
           </div>
         </div>
         <figure class="hero-media">
-          <a class="screenshot-link" href="../assets/images/hero.webp" data-gallery data-caption="Основное рабочее пространство" aria-label="Просмотр: Основное рабочее пространство"><img class="screenshot" src="../assets/images/hero.webp" alt="MiniCAD — Основное рабочее пространство" loading="eager" width="1440" height="930"></a>
+          <video width="1496" height="1080" loop playsinline controls poster="../assets/images/minicad.webp" preload="none" aria-label="Демонстрация MiniCAD">
+            <source src="../assets/videos/minicad.mp4" type="video/mp4">
+            <a href="../assets/videos/minicad.mp4">Открыть видео</a>
+          </video>
+          <button type="button" class="video-expand" aria-haspopup="dialog" aria-controls="image-viewer" hidden>Развернуть видео ↗</button>
         </figure>
       </section>
     </div>
@@ -927,7 +931,7 @@
     </div>
   </div>
 </footer>
-    <dialog id="image-viewer" aria-label="Просмотр изображения" aria-describedby="viewer-caption">
+    <dialog id="image-viewer" aria-labelledby="viewer-caption">
       <div class="viewer-toolbar">
         <p id="viewer-caption" aria-live="polite"></p>
       </div>

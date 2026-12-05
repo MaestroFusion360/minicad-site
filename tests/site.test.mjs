@@ -18,7 +18,7 @@ test("MiniCAD version, footer and site license match the project", () => {
       /^MIT License/,
     );
     assert.equal(document.querySelectorAll(".image-placeholder").length, 0);
-    assert.equal(document.querySelectorAll(".screenshot").length, 9);
+    assert.equal(document.querySelectorAll(".screenshot").length, 8);
     for (const link of document.querySelectorAll(".screenshot-link"))
       assert.equal(link.hasAttribute("target"), false);
   } finally {

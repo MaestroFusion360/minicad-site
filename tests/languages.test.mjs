@@ -53,7 +53,7 @@ for (const language of ["en", "ru"]) {
     );
     assert.equal(doc.querySelectorAll(".reference-group").length, 8);
     assert.equal(doc.querySelectorAll(".scope-group").length, 4);
-    assert.equal(doc.querySelectorAll(".screenshot").length, 9);
+    assert.equal(doc.querySelectorAll(".screenshot").length, 8);
     const version = doc.querySelector(".version").textContent;
     const downloads = [
       ...doc.querySelectorAll('.hero-actions a[href^="https://github.com/"]'),

@@ -26,6 +26,9 @@ RU = {
     "Tools, NC & Playback": "Инструменты и УП",
     "Explore capabilities": "Подробнее о возможностях",
     "Main workspace": "Основное рабочее пространство",
+    "MiniCAD demo": "Демонстрация MiniCAD",
+    "Open video": "Открыть видео",
+    "Expand video ↗": "Развернуть видео ↗",
     "Skip to content": "К содержимому",
     "MiniCAD home": "MiniCAD — главная",
     "Menu": "Меню",
@@ -54,7 +57,6 @@ RU = {
     "No matching features. Try another search.": "Ничего не найдено. Измените запрос.",
     "2D drafting, solid modeling and CNC toolpaths.": "Черчение, твердотельное моделирование и подготовка обработки на ЧПУ.",
     "Website license (MIT)": "Лицензия сайта (MIT)",
-    "Image preview": "Просмотр изображения",
     "Close preview": "Закрыть просмотр",
     "Open original ↗": "Открыть оригинал ↗",
     "Screenshot placeholder": "Место для скриншота",
@@ -111,7 +113,7 @@ class RussianPage(HTMLParser):
                 if tag == "html" and key == "lang":
                     value = "ru"
                 elif (
-                    key in {"href", "src"}
+                    key in {"href", "src", "poster"}
                     and value
                     and not value.startswith(
                         ("#", "/", "http:", "https:", "data:", "mailto:")

@@ -97,7 +97,7 @@ def parse_source(
     return title.group(1), intro, sections
 
 
-def screenshot(name: str, caption: str, *, hero: bool = False) -> str:
+def screenshot(name: str, caption: str) -> str:
     path = next(
         (
             ROOT / "assets" / "images" / f"{name}.{ext}"
@@ -115,7 +115,7 @@ def screenshot(name: str, caption: str, *, hero: bool = False) -> str:
             f'<a class="screenshot-link" href="assets/images/{path.name}" '
             f'data-gallery data-caption="{esc(caption)}" aria-label="Preview: {esc(caption)}">'
             f'<img class="screenshot" src="assets/images/{path.name}" '
-            f'alt="MiniCAD — {esc(caption)}" loading="{"eager" if hero else "lazy"}" '
+            f'alt="MiniCAD — {esc(caption)}" loading="lazy" '
             f'width="{width}" height="{height}"></a>'
         )
     return (
@@ -254,7 +254,13 @@ def build(source: str, language: str, docs_language: str) -> str:
           </div>
         </div>
         <figure class="hero-media">
-          {screenshot("hero", "Main workspace", hero=True)}
+          <video width="1496" height="1080" loop playsinline controls
+            poster="assets/images/minicad.webp" preload="none" aria-label="MiniCAD demo">
+            <source src="assets/videos/minicad.mp4" type="video/mp4">
+            <a href="assets/videos/minicad.mp4">Open video</a>
+          </video>
+          <button type="button" class="video-expand" aria-haspopup="dialog"
+            aria-controls="image-viewer" hidden>Expand video ↗</button>
         </figure>
       </section>
     </div>
@@ -318,8 +324,7 @@ def build(source: str, language: str, docs_language: str) -> str:
 </footer>
     <dialog
       id="image-viewer"
-      aria-label="Image preview"
-      aria-describedby="viewer-caption"
+      aria-labelledby="viewer-caption"
     >
       <div class="viewer-toolbar">
         <p id="viewer-caption" aria-live="polite"></p>

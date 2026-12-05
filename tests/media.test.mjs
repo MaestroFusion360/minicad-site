@@ -28,7 +28,7 @@ for (const language of ["en", "ru"]) {
   test(`${language}: all screenshots open in-page and preserve the original source`, (t) => {
     const { document, dialog } = page(t, language);
     const links = [...document.querySelectorAll(".screenshot-link")];
-    assert.equal(links.length, 9);
+    assert.equal(links.length, 8);
     for (const link of links) {
       link.click();
       assert.equal(dialog.open, true);
@@ -55,6 +55,44 @@ for (const language of ["en", "ru"]) {
     assert.equal(dialog.querySelector(".viewer-controls"), null);
     dialog.close();
     assert.equal(document.activeElement, link);
+  });
+  test(`${language}: hero video plays in the viewer and returns to the page on close`, (t) => {
+    const { document, dialog } = page(t, language);
+    const hero = document.querySelector(".hero-media");
+    const video = hero.querySelector("video");
+    const expand = hero.querySelector(".video-expand");
+    const source = video.querySelector("source").src;
+    let playing = false;
+    video.play = async () => {
+      playing = true;
+    };
+    video.pause = () => {
+      playing = false;
+    };
+
+    assert.equal(video.controls, true);
+    assert.equal(video.preload, "none");
+    assert.equal(
+      new URL(source).pathname,
+      "/minicad/assets/videos/minicad.mp4",
+    );
+    assert.equal(
+      new URL(video.poster).pathname,
+      "/minicad/assets/images/minicad.webp",
+    );
+    assert.equal(expand.hidden, false);
+
+    expand.click();
+    assert.equal(dialog.open, true);
+    assert.equal(dialog.querySelector("video"), video);
+    assert.equal(dialog.querySelector(".viewer-original").href, source);
+    assert.equal(playing, true);
+
+    dialog.close();
+    assert.equal(hero.querySelector("video"), video);
+    assert.equal(hero.querySelector(".video-placeholder"), null);
+    assert.equal(playing, false);
+    assert.equal(document.activeElement, expand);
   });
   test(`${language}: filtering and clear restore the feature reference`, (t) => {
     const { window, document } = page(t, language);

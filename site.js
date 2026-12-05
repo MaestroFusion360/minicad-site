@@ -135,6 +135,10 @@ if (viewer && typeof viewer.showModal === "function") {
   const image = viewer.querySelector("img");
   const caption = viewer.querySelector("#viewer-caption");
   const original = viewer.querySelector(".viewer-original");
+  const stage = viewer.querySelector(".viewer-stage");
+  const video = document.querySelector(".hero-media video");
+  const expandVideo = document.querySelector(".video-expand");
+  const videoPlaceholder = document.createElement("div");
   let opener = null;
 
   function openViewer(trigger, title, url) {
@@ -143,6 +147,20 @@ if (viewer && typeof viewer.showModal === "function") {
     original.href = url;
     viewer.showModal();
     document.body.classList.add("viewer-open");
+  }
+
+  if (video && expandVideo) {
+    videoPlaceholder.className = "video-placeholder";
+    videoPlaceholder.style.aspectRatio = `${video.width} / ${video.height}`;
+    expandVideo.hidden = false;
+    expandVideo.addEventListener("click", () => {
+      const url = video.currentSrc || video.querySelector("source").src;
+      video.replaceWith(videoPlaceholder);
+      stage.append(video);
+      expandVideo.hidden = true;
+      openViewer(expandVideo, video.getAttribute("aria-label"), url);
+      video.play().catch(() => {});
+    });
   }
 
   document.addEventListener("click", (event) => {
@@ -169,6 +187,11 @@ if (viewer && typeof viewer.showModal === "function") {
     .addEventListener("click", () => viewer.close());
   viewer.addEventListener("close", () => {
     document.body.classList.remove("viewer-open");
+    if (video && videoPlaceholder.isConnected) {
+      video.pause();
+      videoPlaceholder.replaceWith(video);
+      expandVideo.hidden = false;
+    }
     image.removeAttribute("src");
     image.hidden = true;
     opener?.focus({ preventScroll: true });
