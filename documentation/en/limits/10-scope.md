@@ -39,7 +39,7 @@ Use a STEP body or B-Rep primitive for exact boolean operations and for projecti
 ### Milling, cutting and simulation {#milling-cutting-simulation}
 
 - Without Setup, Open Pocket accepts one simple U-shaped wall without islands. With Setup, wall endpoints must meet stock boundaries and the selected Left/Right side must identify one unambiguous region.
-- Adaptive 2D is experimental for complex geometry. Adaptive Outside requires a Milling Setup with rectangular stock.
+- Adaptive 2D accepts only closed contours and is experimental for complex geometry. Adaptive Outside requires a Milling Setup with rectangular stock.
 - Rest Milling uses geometric remaining-area estimates; it does not simulate actual stock removal.
 - Cutting follows original geometry with no tool offset; holding tabs and automatic nesting are not provided.
 - AMADA Laser supports manual-feed through cutting. Automatic material-table feeds, etching, pierce timing, and separate files per contour are not implemented.

@@ -86,8 +86,8 @@ Generate 2.5D milling paths using DXF geometry, milling tools, cutter compensati
 | --- | --- |
 | Contour 2D | Open/closed profiles, inside/outside machining, direction, lead-in/out, side passes, and chamfer mode. |
 | Pocket 2D | Closed pockets with islands, depth and lateral steps, tool-radius offsets, and nested-region handling. |
-| Adaptive 2D | Engagement-based toolpaths with optimal load, finishing, connection planning, geometric tolerance and minimum cutting radius. Adaptive Outside clears stock around a closed part profile and requires a Milling Setup with rectangular stock. |
-| Open Pocket | A simple U-shaped wall without Setup, or an unambiguous region bounded by Setup stock and selected open walls, including internal islands. |
+| Adaptive 2D | Engagement-based toolpaths for closed contours, with optimal load, finishing, connection planning, geometric tolerance and minimum cutting radius. Inside clears closed pockets with optional islands. Outside clears stock around closed outer profiles and requires a Milling Setup with rectangular stock. |
+| Open Pocket | Removes material only inside the selected region. A simple U-shaped wall defines the region without Setup. With Setup, stock boundaries and selected open walls define the region, which can include islands. |
 | Rest Milling | Geometric remaining-area estimation for Contour and Pocket using a preceding tool diameter and stock allowance. |
 | Finish Walls | Additional nominal-wall finishing paths after rough passes in Contour and Pocket. |
 | Engrave | Engraving of TEXT/MTEXT outlines. |
@@ -229,7 +229,7 @@ Use CAD, 3D geometry, CAM, and postprocessing without the graphical interface th
 
 - MiniCAD supports one CAM Setup per document. Multiple independent Setups in the same document are not supported.
 - Without Setup, Open Pocket accepts one simple U-shaped wall without islands. With Setup, wall endpoints must meet stock boundaries and the selected Left/Right side must identify one unambiguous region.
-- Adaptive 2D is experimental for complex geometry. Adaptive Outside requires a Milling Setup with rectangular stock.
+- Adaptive 2D accepts only closed contours and is experimental for complex geometry. Adaptive Outside requires a Milling Setup with rectangular stock.
 - Rest Milling uses geometric remaining-area estimates; it does not simulate actual stock removal.
 - Cutting follows original geometry with no tool offset; holding tabs and automatic nesting are not provided.
 - AMADA Laser supports manual-feed through cutting. Automatic material-table feeds, etching, pierce timing, and separate files per contour are not implemented.

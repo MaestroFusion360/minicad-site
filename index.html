@@ -441,11 +441,11 @@
 </tr>
 <tr>
 <td>Adaptive 2D</td>
-<td>Engagement-based toolpaths with optimal load, finishing, connection planning, geometric tolerance and minimum cutting radius. Adaptive Outside clears stock around a closed part profile and requires a Milling Setup with rectangular stock.</td>
+<td>Engagement-based toolpaths for closed contours, with optimal load, finishing, connection planning, geometric tolerance and minimum cutting radius. Inside clears closed pockets with optional islands. Outside clears stock around closed outer profiles and requires a Milling Setup with rectangular stock.</td>
 </tr>
 <tr>
 <td>Open Pocket</td>
-<td>A simple U-shaped wall without Setup, or an unambiguous region bounded by Setup stock and selected open walls, including internal islands.</td>
+<td>Removes material only inside the selected region. A simple U-shaped wall defines the region without Setup. With Setup, stock boundaries and selected open walls define the region, which can include islands.</td>
 </tr>
 <tr>
 <td>Rest Milling</td>
@@ -886,7 +886,7 @@
 <details class="scope-group"><summary>CAM setup, milling, cutting and simulation</summary><div><ul>
 <li>MiniCAD supports one CAM Setup per document. Multiple independent Setups in the same document are not supported.</li>
 <li>Without Setup, Open Pocket accepts one simple U-shaped wall without islands. With Setup, wall endpoints must meet stock boundaries and the selected Left/Right side must identify one unambiguous region.</li>
-<li>Adaptive 2D is experimental for complex geometry. Adaptive Outside requires a Milling Setup with rectangular stock.</li>
+<li>Adaptive 2D accepts only closed contours and is experimental for complex geometry. Adaptive Outside requires a Milling Setup with rectangular stock.</li>
 <li>Rest Milling uses geometric remaining-area estimates; it does not simulate actual stock removal.</li>
 <li>Cutting follows original geometry with no tool offset; holding tabs and automatic nesting are not provided.</li>
 <li>AMADA Laser supports manual-feed through cutting. Automatic material-table feeds, etching, pierce timing, and separate files per contour are not implemented.</li>

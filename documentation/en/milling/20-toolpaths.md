@@ -10,8 +10,8 @@ The strategy determines how the tool motion is derived from DXF geometry. First 
 | --- | --- |
 | Contour2D | An open or closed profile, side, direction, lead-in, lead-out and number of passes. The toolpath follows the profile. |
 | Pocket | A closed boundary and islands, depth and stepover. The cutter fills the available region. |
-| Adaptive | The region boundary, optimal load and geometric tolerance. A toolpath with leads and linked passes limits the load in supported geometry. Adaptive Outside clears stock around a closed part profile and requires a Milling Setup with rectangular stock. |
-| Open Pocket | An open wall and, when a Setup exists, the stock bounds. See the [dedicated article](doc:milling/open-pocket). |
+| Adaptive | Closed contours, optimal load and geometric tolerance. **Inside** clears closed pockets and can leave islands. **Outside** clears stock around closed outer part profiles and requires a Milling Setup with rectangular stock. |
+| Open Pocket | An open wall and, when a Setup exists, the stock bounds. The cutter removes material inside the selected pocket region. See the [dedicated article](doc:milling/open-pocket). |
 | Face | The stock bounds from Setup and the pass direction. Zigzag and one-way passes are available. Overrun adds travel on each end of a pass beyond the stock boundary and cutter radius. |
 | Engrave | Supported TEXT/MTEXT. The result follows the font outlines. |
 | Chamfer | A profile and a chamfer mode with the working tool parameters. |

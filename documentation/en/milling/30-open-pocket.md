@@ -11,7 +11,14 @@ Open Pocket machines a region with one or more sides open to the edge of the sto
 
 Choose the **Open Pocket** operation and specify the wall. When a Setup is used, the ends of the wall must meet the stock boundary. The right or left side is selected according to the direction of the source chain and must define a single region.
 
-[![Open Pocket toolpath filling the region of an open U-shaped wall and entering from the open side](/assets/images/openpocket.webp)](/assets/images/openpocket.webp)
+> [!IMPORTANT]
+> Open Pocket removes material only inside the selected pocket region. The cutter can approach through the open side.
+
+[![Open Pocket toolpath with separate entries for each pass](/assets/images/openpocket.webp)](/assets/images/openpocket.webp)
+
+With **Plunge** entry, enable **Keep tool down** on the **Depth Cuts** tab to reduce retracts to the clearance height. MiniCAD links passes when a short connecting move can clear the walls and islands.
+
+[![Open Pocket toolpath with Keep tool down enabled and fewer retracts between passes](/assets/images/openpocket2.webp)](/assets/images/openpocket2.webp)
 
 ## Calculation Order {#example}
 
@@ -25,3 +32,5 @@ A Contour2D pass over the same open wall follows the chain on the chosen side an
 
 > [!WARNING]
 > Branches, ambiguous closure or narrow places can make calculation impossible. Check the chain connectivity, that its ends meet the stock and that it is accessible for the selected diameter.
+
+The current Open Pocket algorithm builds passes using 2D offsets from Cavalier Contours. This approach limits the supported geometries and toolpath strategies, so it cannot yet fully replace open-pocket machining in commercial CAM systems.
