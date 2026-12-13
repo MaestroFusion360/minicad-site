@@ -1,6 +1,6 @@
 [project]
 name = "minicad-site"
-version = "0.9.34"
+version = "0.9.36"
 description = "Static MiniCAD website generator"
 requires-python = ">=3.11"
 license = "MIT"
