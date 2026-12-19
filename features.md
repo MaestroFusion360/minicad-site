@@ -1,4 +1,4 @@
-# MiniCAD 0.9.37
+# MiniCAD 0.9.38
 
 MiniCAD combines 2D CAD and technical drawings, direct B-Rep solid modeling, milling CAM, two-axis turning CAM, contour cutting, and a headless command-line interface.
 
@@ -170,7 +170,7 @@ Configure tools and postprocessors, manage CAM operations, generate NC output, a
 | Toolpath views | XY, XZ and YZ projections plus interactive 3D preview. CAM XY retains native CAD colors and lineweights, and G0 paths draw over coincident feed moves. |
 | Playback | Play, pause, stop, step controls, position slider, and traveled-path display. Milling Play interpolates G0/G1/G2/G3 continuously, shows the physical cutter at the current tip, and draws only the completed path over the opaque reference model. |
 | Layer visibility | Hiding a source or generated CAM layer takes priority over CAM highlighting and hides the associated preview and trajectory. |
-| External simulation | EGP manifest v2 for Milling and Turning. The selected operations require a zero work origin. Turning transfers its cylinder, pilot bore and all used tools to the lathe removal model. Requires a compatible EGP version. Cutting is excluded; v1 is legacy. |
+| External simulation | EGP manifest v2 for Milling and Turning. The selected operations require a zero work origin. EGP 2.9.9 supports cylindrical milling stock along WCS Z and rectangular stock. Turning transfers its cylinder, pilot bore and all used tools to the lathe removal model. Requires a compatible EGP version. Cutting is excluded; v1 is legacy. |
 | Export and storage | `.cnc` archive, `.cam.json` sidecar, toolpath cache, combined NC programs, and Excel export of operations and tools. |
 | NC export preferences | Output directory, optional external NC editor, and feed/arc precision limits; export rejects unrepresentable output before replacing a file. |
 | Background calculation | CAM generation outside the GUI thread with cancellation and document/revision checks. |
