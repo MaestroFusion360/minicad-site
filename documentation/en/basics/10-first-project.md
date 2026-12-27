@@ -1,6 +1,6 @@
-# Your First DXF Project
+# Your First Project
 
-Draw a 100 × 60 mm plate with 16 holes, turn it into a 3D body and prepare a milling program. The walkthrough uses MiniCAD 0.9.34.
+Draw a 100 × 60 mm plate with 16 holes, turn it into a 3D body and prepare a milling program. The walkthrough uses MiniCAD 0.9.39.
 
 [Download the complete project `drawing.cnc`](/assets/examples/first-project/drawing.cnc). It contains the drawing, CAM setup, tools and operations in one file. Show layers `0` and `1` to see the original drawing and its dimensions.
 
@@ -9,7 +9,9 @@ For projects without CAM operations, save the drawing as a standard DXF file.
 ## Draw and Measure the Plate {#draw}
 
 1. Use **File → New**, keep the drawing in millimetres and make layer `0` current.
+
 2. Choose **Draw → Rectangle**. Enter the opposite corners as `(0, 0)` and `(100, 60)` using [numeric input](doc:basics/units#units).
+
 3. Choose **View → Measure** and set the mode to **Distance (two points)**. Measure between the ends of a horizontal side and then a vertical side. Check for `100 mm` and `60 mm`.
 
 [![The measured horizontal side is 100 mm](/assets/images/first-project/measure-width.webp)](/assets/images/first-project/measure-width.webp)
@@ -68,11 +70,11 @@ Open **Setup** from the CAM panel. Choose **Milling**, **Fanuc**, program `1000`
 
 | Axis | Minimum | Maximum |
 | --- | ---: | ---: |
-| X | −55 mm | 55 mm |
-| Y | −35 mm | 35 mm |
+| X | −60 mm | 60 mm |
+| Y | −40 mm | 40 mm |
 | Z | −10 mm | 0 mm |
 
-The box leaves `5 mm` around each side of the model in XY. Its top coincides with the model's top surface.
+The box leaves `10 mm` around each side of the model in XY. Its top coincides with the model's top surface.
 
 [![Milling Setup with the Fanuc postprocessor, G54 and stock bounds](/assets/images/first-project/milling-setup.webp)](/assets/images/first-project/milling-setup.webp)
 
@@ -80,18 +82,19 @@ The box leaves `5 mm` around each side of the model in XY. Its top coincides wit
 
 On the **Tools** tab, add a Ø10 flat end mill as `T1`, a Ø6 flat end mill as `T2` and a Ø5 drill as `T3`. The [tool library guide](doc:tools/library#project) shows how to add them to the project.
 
-Use **Add** in the CAM Operations panel. Keep the sequence **Face → Contour2D → Bore → Drilling**. The project uses a safe level of `Z5`, `1000 rpm` and a feed of `100 mm/min` for these sample paths.
+Use **Add** in the CAM Operations panel. Keep the sequence **Face → Contour2D → Bore → Drilling**. All four operations use a safe level of `Z5` and coolant enabled. The spindle speeds and feeds are set individually for each operation. Use offset registers `H1/D1`, `H2/D2` and `H3/D3` for the respective tools.
 
 ### Face and Contour2D {#contour}
 
-1. Add **Face** with the `T1` Ø10 flat end mill. Face uses the Setup stock, so no outline is needed. The example runs a zigzag at `Z0` and has no programmed facing depth below that surface.
-2. Open **Contour2D**. `Shift+click` an edge of the outer boundary on `CAM_REFERENCE` to select the closed profile. Choose `T1`, **Automatic** side and **Profile** mode. In **Depth Cuts**, set **Bottom Z** to `−1 mm`, then generate.
+1. Add **Face** with the `T1` Ø10 flat end mill. Face uses the Setup stock, so no outline is needed. Set spindle speed to `2000 rpm`, cutting feed to `1600 mm/min` and plunge feed to `100 mm/min`. Set **Top Z** and **Bottom Z** to `0 mm`, depth step to `1 mm`, stock Z to `0 mm`, stepover to `6 mm`, direction to **Zigzag** and overrun to `0 mm`. The example runs at `Z0` and has no programmed facing depth below that surface.
+
+2. Open **Contour2D**. `Shift+click` an edge of the outer boundary on `CAM_REFERENCE` to select the closed profile. Choose `T1`, **Automatic** side and **Profile** mode. Set spindle speed to `2000 rpm` and cutting feed to `1600 mm/min`. Leave plunge feed unspecified (the saved path uses `240 mm/min`). In **Depth Cuts**, set **Top Z** to `0.3 mm`, **Bottom Z** to `−9.7 mm` and depth step to `2 mm`. Use plunge entry and enable straight perpendicular lead-in and lead-out, each `5 mm` long, without arcs. Keep the contour direction unchanged; disable rest milling, finish pass and controller cutter compensation. Generate and check the five cutting levels: `Z−1.7`, `Z−3.7`, `Z−5.7`, `Z−7.7` and `Z−9.7`.
 
 [![Contour2D with the closed exterior boundary and the T1 Ø10 end mill selected](/assets/images/first-project/contour.webp)](/assets/images/first-project/contour.webp)
 
 ### Bore the Four Ø10 Holes {#bore}
 
-Select one Ø10 hole on `CAM_REFERENCE`. In **Bore**, enable **Select same diameter** and check that the four corner holes are selected. Choose the `T2` Ø6 flat end mill, **Internal** mode, **Bore diameter** `10 mm` and **Bottom Z** `−10 mm`. The saved example uses a `1 mm` helix step and `0 mm` radial step. Zero radial step assumes predrilled openings.
+Select one Ø10 hole on `CAM_REFERENCE`. In **Bore**, enable **Select same diameter** and check that the four corner holes are selected. Choose the `T2` Ø6 flat end mill, **Internal** mode, **Bore diameter** `10 mm` and set **Top Z** to `0.3 mm` and **Bottom Z** to `−9.7 mm`. Set spindle speed to `3000 rpm`, cutting feed to `1500 mm/min`, plunge feed to `100 mm/min` and depth step to `1 mm`. Use a `2 mm` helix step, counterclockwise interpolation, clockwise spindle rotation, `0 mm` radial step and enable lead to center. The saved path makes five descending revolutions followed by one full revolution at the final depth. Zero radial step assumes predrilled openings.
 
 The first screenshot shows the tool-fit error for a cutter that is too large. Choose **T2 Ø6** before generating the four helical paths. The example also uses **G41/G42 tool compensation** with the left side and register `D2`.
 
@@ -102,8 +105,10 @@ The first screenshot shows the tool-fit error for a cutter that is too large. Ch
 ### Drill the Twelve Ø5 Holes {#drilling}
 
 1. Select one Ø5 hole and add **Drilling**. Enable **Select same diameter** and check that the list contains twelve holes. The supplied reference contains pairs of semicircles, so the status bar may count 24 DXF curves while the dialog counts twelve holes.
-2. Choose drill `T3 Ø5` and cycle `G83`. In **Depth Cuts**, set **R plane** to `Z1`, **Bottom Z** to `−9 mm`, **Peck depth Q** to `1 mm` and **Dwell P** to `1000 ms`. The programmed depth is shallower than the bottom of the 10 mm stock.
-3. In **Hole order**, choose **Nearest hole** to link each hole to the closest remaining one. To reproduce the saved manual route, choose **Selection order** and use **Up** or **Down** to reorder the holes. The first is at `(25, 0)` in CAM XY. The rest follow counterclockwise. After generating, check that the red rapid links follow the ring.
+
+2. Choose drill `T3 Ø5` and cycle `G83`. Set spindle speed to `2500 rpm` and feed to `150 mm/min`. In **Depth Cuts**, set **Top Z** to `0 mm`, **R plane** to `Z2`, **Bottom Z** to `−9.7 mm`, **Peck depth Q** to `3 mm` and **Dwell P** to `1000 ms`. The programmed bottom of Contour2D, Bore and Drilling is `0.3 mm` above the stock bottom at `Z−10`; these paths do not machine through the full stock thickness.
+
+3. In **Hole order**, choose **Selection order** to reproduce the saved route and use **Up** or **Down** to reorder the holes. The first is at `(25, 0)` in CAM XY. The rest follow counterclockwise. After generating, check that the red rapid links follow the ring.
 
 [![Drilling with all twelve same-diameter holes, the T3 drill and G83](/assets/images/first-project/drilling-setup.webp)](/assets/images/first-project/drilling-setup.webp)
 
@@ -112,6 +117,8 @@ The first screenshot shows the tool-fit error for a cutter that is too large. Ch
 ## Review the Paths and Export NC {#next}
 
 Check all four operations in the CAM panel and use **Play** to review the tool motion in 3D. Use the slider to inspect the transitions between operations and the tool approaches.
+
+> In Material Removal mode, enable **Show stock after all operations up to the selected one** to inspect the remaining stock after the selected operation, including material removed by all preceding operations.
 
 [![MiniCAD playback shows the drill and the paths over the 3D reference plate](/assets/images/first-project/playback.webp)](/assets/images/first-project/playback.webp)
 
