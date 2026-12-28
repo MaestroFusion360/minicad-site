@@ -37,9 +37,9 @@ In the **Transform** operation, choose an action, specify its parameters and cli
 
 | Action | Parameters and result |
 | --- | --- |
-| **Rotate** | Choose the world X, Y or Z axis and enter an angle in degrees. The axis passes through the base point. |
-| **Mirror** | Choose the **Plane normal**. Normal X defines a plane parallel to YZ, normal Y defines XZ and normal Z defines XY. The plane passes through the base point. |
-| **Scale** | Enter a positive factor. For example, `0.5` halves the dimensions relative to the base point. |
+| ![](/assets/icons/rotate.svg) **Rotate** | Choose the world X, Y or Z axis and enter an angle in degrees. The axis passes through the base point. |
+| ![](/assets/icons/mirror.svg) **Mirror** | Choose the **Plane normal**. Normal X defines a plane parallel to YZ, normal Y defines XZ and normal Z defines XY. The plane passes through the base point. |
+| ![](/assets/icons/scale.svg) **Scale** | Enter a positive factor. For example, `0.5` halves the dimensions relative to the base point. |
 
 **Example: rotate the cube 45° about its center**
 

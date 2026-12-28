@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Use the Snap menu or toolbar in CAD to place a point on existing geometry or at a grid intersection. Each snap type can be enabled separately. The menu also has…">
+  <meta name="description" content="Use the Snap menu or toolbar in CAD to place a point on existing geometry, in a direction set by Ortho or Polar tracking, or at a grid intersection. Each snap type…">
   <title>Object and Grid Snapping · MiniCAD</title>
   <link rel="canonical" href="https://maestrofusion360.github.io/minicad-site/docs/en/cad/snapping/">
   <link rel="alternate" hreflang="en" href="https://maestrofusion360.github.io/minicad-site/docs/en/cad/snapping/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="MiniCAD">
   <meta property="og:title" content="Object and Grid Snapping · MiniCAD">
-  <meta property="og:description" content="Use the Snap menu or toolbar in CAD to place a point on existing geometry or at a grid intersection. Each snap type can be enabled separately. The menu also has…">
+  <meta property="og:description" content="Use the Snap menu or toolbar in CAD to place a point on existing geometry, in a direction set by Ortho or Polar tracking, or at a grid intersection. Each snap type…">
   <meta property="og:url" content="https://maestrofusion360.github.io/minicad-site/docs/en/cad/snapping/">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="MiniCAD — Main workspace">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Object and Grid Snapping · MiniCAD">
-  <meta name="twitter:description" content="Use the Snap menu or toolbar in CAD to place a point on existing geometry or at a grid intersection. Each snap type can be enabled separately. The menu also has…">
+  <meta name="twitter:description" content="Use the Snap menu or toolbar in CAD to place a point on existing geometry, in a direction set by Ortho or Polar tracking, or at a grid intersection. Each snap type…">
   <meta name="twitter:image" content="https://maestrofusion360.github.io/minicad-site/assets/images/hero.webp">
   <meta name="twitter:image:alt" content="MiniCAD — Main workspace">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/logo.svg">
@@ -61,7 +61,7 @@
   <div class="docs-layout">
     <button type="button" class="docs-tree-toggle" aria-controls="docs-tree" aria-expanded="false" hidden>Sections</button>
     <aside class="docs-tree" id="docs-tree">
-      <nav aria-label="Sections"><a href="../../" class="docs-tree-home">Documentation home</a><details><summary>Introduction</summary><ul><li><a href="../../intro/overview/">What You Can Do in MiniCAD</a></li></ul></details><details><summary>Installation and System Requirements</summary><ul><li><a href="../../install/windows/">Installing and Starting MiniCAD on Windows</a></li></ul></details><details><summary>Application Interface</summary><ul><li><a href="../../interface/workspaces/">Workspaces and Panels</a></li></ul></details><details><summary>Getting Started</summary><ul><li><a href="../../basics/first-project/">Your First Project</a></li><li><a href="../../basics/units/">Units, Coordinates and Snapping</a></li></ul></details><details open><summary>2D Drafting</summary><ul><li><a href="../geometry/">Creating Geometry</a></li><li><a href="./" aria-current="page">Object and Grid Snapping</a></li><li><a href="../curves/">Circles, Arcs, Ellipses and Splines</a></li><li><a href="../reference-lines/">Construction, Tangent and Center Lines</a></li><li><a href="../text/">Adding and Moving Text</a></li><li><a href="../editing/">Editing, Layers and Arrays</a></li><li><a href="../edges/">Trim, Break, Join and Corner Editing</a></li><li><a href="../objects/">Layers, Properties, Selection and Macro Elements</a></li><li><a href="../measure/">Measuring Distances, Diameters and Areas</a></li></ul></details><details><summary>3D View</summary><ul><li><a href="../../modeling/solids/">Primitives, Holes and B-Rep Operations</a></li><li><a href="../../modeling/selection/">Selecting Bodies, Faces, Edges and Points</a></li><li><a href="../../modeling/exchange/">STEP, STL and Handing a Model to CAD or CAM</a></li><li><a href="../../modeling/transforms/">Moving and Transforming 3D Bodies</a></li><li><a href="../../modeling/body-properties/">Body Properties: Mass, Volume and Bounding Box</a></li><li><a href="../../modeling/sections/">3D Sections, Splitting a Body and DXF Outlines</a></li></ul></details><details><summary>Technical Drawings</summary><ul><li><a href="../../drawings/dimensions/">Dimensions and Annotations</a></li><li><a href="../../drawings/symbols/">Surface Finish, Datums and Geometric Tolerances</a></li><li><a href="../../drawings/views/">Views, Sections, Detail Views and Position Callouts</a></li><li><a href="../../drawings/hatching/">Hatching and Text on a Sheet</a></li><li><a href="../../drawings/hardware/">Thread Representation and Fasteners</a></li><li><a href="../../drawings/tables/">Tables</a></li><li><a href="../../drawings/technical-requirements/">Technical Requirements</a></li><li><a href="../../drawings/printing/">Sheets, Title Block and Printing</a></li></ul></details><details><summary>Milling</summary><ul><li><a href="../../milling/setup/">Milling Setup</a></li><li><a href="../../milling/toolpaths/">Contours, Pockets and Milling Toolpaths</a></li><li><a href="../../milling/open-pocket/">Open Pocket</a></li><li><a href="../../milling/holes/">Drilling, Boring and Thread Milling</a></li></ul></details><details><summary>Turning</summary><ul><li><a href="../../turning/setup/">Turning Setup and Tools</a></li><li><a href="../../turning/toolpaths/">Profile Turning, Grooving and Drilling</a></li><li><a href="../../turning/threading/">Turning Threads with G32</a></li></ul></details><details><summary>Tool Library</summary><ul><li><a href="../../tools/library/">CAM Tool Library</a></li></ul></details><details><summary>Laser Cutting</summary><ul><li><a href="../../laser/amada/">AMADA Laser Cutting</a></li></ul></details><details><summary>Machining Simulation</summary><ul><li><a href="../../simulation/playback/">Playback and Stock Removal</a></li><li><a href="../../simulation/stock-view/">Stock Removal in Stock View</a></li><li><a href="../../simulation/egp/">Simulation in Easy G-Code Plot</a></li></ul></details><details><summary>Postprocessors</summary><ul><li><a href="../../postprocessors/nc-export/">Postprocessors and NC Export</a></li></ul></details><details><summary>Import and Export</summary><ul><li><a href="../../exchange/formats/">File Formats and Data Exchange</a></li><li><a href="../../exchange/cnc-project/">Storing and Sharing a CNC Project</a></li></ul></details><details><summary>Command Reference</summary><ul><li><a href="../../commands/desktop/">Menu Command Reference</a></li><li><a href="../../commands/cli/">MiniCAD Command Line</a></li></ul></details><details><summary>Keyboard Shortcuts</summary><ul><li><a href="../../shortcuts/keyboard/">Keyboard Shortcuts and Mouse</a></li></ul></details><details><summary>Application Settings</summary><ul><li><a href="../../settings/preferences/">Application Settings and User Data</a></li><li><a href="../../settings/general/">General Settings and Shortcut Assignment</a></li><li><a href="../../settings/display/">Colors, Visibility and 3D View Settings</a></li><li><a href="../../settings/annotation-defaults/">Dimension and Annotation Settings</a></li><li><a href="../../settings/cam/">CAM, Simulator and NC Output Settings</a></li><li><a href="../../settings/decoration/">Page Layout, Frame and Title Block</a></li><li><a href="../../settings/diagnostics/">Diagnostics, Logs and Storage</a></li></ul></details><details><summary>Limitations and Scope</summary><ul><li><a href="../../limits/scope/">Limitations and Verifying Results</a></li></ul></details></nav>
+      <nav aria-label="Sections"><a href="../../" class="docs-tree-home">Documentation home</a><details><summary>Introduction</summary><ul><li><a href="../../intro/overview/">What You Can Do in MiniCAD</a></li></ul></details><details><summary>Installation and System Requirements</summary><ul><li><a href="../../install/windows/">Installing and Starting MiniCAD on Windows</a></li></ul></details><details><summary>Application Interface</summary><ul><li><a href="../../interface/workspaces/">Workspaces and Panels</a></li></ul></details><details><summary>Getting Started</summary><ul><li><a href="../../basics/first-project/">Your First Project</a></li><li><a href="../../basics/units/">Units, Coordinates and Snapping</a></li></ul></details><details open><summary>2D Drafting</summary><ul><li><a href="../geometry/">Creating Geometry</a></li><li><a href="./" aria-current="page">Object and Grid Snapping</a></li><li><a href="../curves/">Circles, Arcs, Ellipses and Splines</a></li><li><a href="../reference-lines/">Construction, Tangent and Center Lines</a></li><li><a href="../text/">Adding and Moving Text</a></li><li><a href="../editing/">Editing, Layers and Arrays</a></li><li><a href="../edges/">Trim, Extend, Break, Join and Corner Editing</a></li><li><a href="../objects/">Layers, Properties, Selection and Macro Elements</a></li><li><a href="../measure/">Measuring Distances, Diameters and Areas</a></li></ul></details><details><summary>3D View</summary><ul><li><a href="../../modeling/solids/">Primitives, Holes and B-Rep Operations</a></li><li><a href="../../modeling/selection/">Selecting Bodies, Faces, Edges and Points</a></li><li><a href="../../modeling/exchange/">STEP, STL and Handing a Model to CAD or CAM</a></li><li><a href="../../modeling/transforms/">Moving and Transforming 3D Bodies</a></li><li><a href="../../modeling/body-properties/">Body Properties: Mass, Volume and Bounding Box</a></li><li><a href="../../modeling/sections/">3D Sections, Splitting a Body and DXF Outlines</a></li></ul></details><details><summary>Technical Drawings</summary><ul><li><a href="../../drawings/dimensions/">Dimensions and Annotations</a></li><li><a href="../../drawings/symbols/">Surface Finish, Datums and Geometric Tolerances</a></li><li><a href="../../drawings/views/">Views, Sections, Detail Views and Position Callouts</a></li><li><a href="../../drawings/hatching/">Hatching and Text on a Sheet</a></li><li><a href="../../drawings/hardware/">Thread Representation and Fasteners</a></li><li><a href="../../drawings/tables/">Tables</a></li><li><a href="../../drawings/technical-requirements/">Technical Requirements</a></li><li><a href="../../drawings/printing/">Sheets, Title Block and Printing</a></li></ul></details><details><summary>Milling</summary><ul><li><a href="../../milling/setup/">Milling Setup</a></li><li><a href="../../milling/toolpaths/">Contours, Pockets and Milling Toolpaths</a></li><li><a href="../../milling/open-pocket/">Open Pocket</a></li><li><a href="../../milling/holes/">Drilling, Boring and Thread Milling</a></li></ul></details><details><summary>Turning</summary><ul><li><a href="../../turning/setup/">Turning Setup and Tools</a></li><li><a href="../../turning/toolpaths/">Profile Turning, Grooving and Drilling</a></li><li><a href="../../turning/threading/">Turning Threads with G32</a></li></ul></details><details><summary>Tool Library</summary><ul><li><a href="../../tools/library/">CAM Tool Library</a></li></ul></details><details><summary>Laser Cutting</summary><ul><li><a href="../../laser/amada/">AMADA Laser Cutting</a></li></ul></details><details><summary>Machining Simulation</summary><ul><li><a href="../../simulation/playback/">Playback and Stock Removal</a></li><li><a href="../../simulation/stock-view/">Stock Removal in Stock View</a></li><li><a href="../../simulation/egp/">Simulation in Easy G-Code Plot</a></li></ul></details><details><summary>Postprocessors</summary><ul><li><a href="../../postprocessors/nc-export/">Postprocessors and NC Export</a></li></ul></details><details><summary>Import and Export</summary><ul><li><a href="../../exchange/formats/">File Formats and Data Exchange</a></li><li><a href="../../exchange/cnc-project/">Storing and Sharing a CNC Project</a></li></ul></details><details><summary>Command Reference</summary><ul><li><a href="../../commands/desktop/">Menu Command Reference</a></li><li><a href="../../commands/cli/">MiniCAD Command Line</a></li></ul></details><details><summary>Keyboard Shortcuts</summary><ul><li><a href="../../shortcuts/keyboard/">Keyboard Shortcuts and Mouse</a></li></ul></details><details><summary>Application Settings</summary><ul><li><a href="../../settings/preferences/">Application Settings and User Data</a></li><li><a href="../../settings/general/">General Settings and Shortcut Assignment</a></li><li><a href="../../settings/display/">Colors, Visibility and 3D View Settings</a></li><li><a href="../../settings/annotation-defaults/">Dimension and Annotation Settings</a></li><li><a href="../../settings/cam/">CAM, Simulator and NC Output Settings</a></li><li><a href="../../settings/decoration/">Page Layout, Frame and Title Block</a></li><li><a href="../../settings/diagnostics/">Diagnostics, Logs and Storage</a></li></ul></details><details><summary>Limitations and Scope</summary><ul><li><a href="../../limits/scope/">Limitations and Verifying Results</a></li></ul></details></nav>
     </aside>
     <main id="main" class="docs-main">
       <header class="docs-article-header">
@@ -69,9 +69,9 @@
         <h1>Object and Grid Snapping</h1>
 
       </header>
-      <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#snap-types">Snap Types</a></li><li class="docs-toc-level-2"><a href="#pick-point">Picking a Point</a></li><li class="docs-toc-level-2"><a href="#grid-input">Grid and Numeric Input</a></li></ul></details></nav>
-      <div class="docs-content"><p>Use the <strong>Snap</strong> menu or toolbar in CAD to place a point on existing geometry or at a grid intersection. Each snap type can be enabled separately. The menu also has <strong>Enable All Snap Types</strong> and <strong>Disable All Snap Types</strong>.</p>
-<p><a href="../../../../assets/images/snap.webp"><img src="../../../../assets/images/snap.webp" alt="The Snap toolbar with a button for each snap type and the Enable All Snap Types action" loading="lazy" decoding="async" /></a></p>
+      <nav class="docs-toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li class="docs-toc-level-2"><a href="#snap-types">Snap Types</a></li><li class="docs-toc-level-2"><a href="#pick-point">Picking a Point</a></li><li class="docs-toc-level-2"><a href="#tracking">Ortho and Polar Tracking</a></li><li class="docs-toc-level-2"><a href="#grid-input">Grid and Numeric Input</a></li></ul></details></nav>
+      <div class="docs-content"><p>Use the <strong>Snap</strong> menu or toolbar in CAD to place a point on existing geometry, in a direction set by Ortho or Polar tracking, or at a grid intersection. Each snap type can be enabled separately. The menu also has <strong>Enable All Snap Types</strong>, <strong>Disable All Snap Types</strong>, <strong>Ortho</strong> and <strong>Polar tracking</strong>.</p>
+<p><a href="../../../../assets/images/snap.webp"><img src="../../../../assets/images/snap.webp" alt="The Snap toolbar with buttons for each snap type, including quadrant, tangent and perpendicular snaps, and the Enable All Snap Types and Disable All Snap Types actions" loading="lazy" decoding="async" /></a></p>
 <h2 id="snap-types">Snap Types</h2>
 <div class="docs-table" role="region" aria-label="Scrollable table" tabindex="0"><table>
 <thead>
@@ -82,32 +82,44 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Snap to Grid</strong></td>
+<td><img src="../../../../assets/icons/snap_grid.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to Grid</strong></td>
 <td>The nearest grid intersection, relative to the active coordinate system's origin.</td>
 </tr>
 <tr>
-<td><strong>Snap to Points</strong></td>
+<td><img src="../../../../assets/icons/points.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to Points</strong></td>
 <td>DXF <code>POINT</code> objects, construction-line base points and spline control points.</td>
 </tr>
 <tr>
-<td><strong>Snap to Center Points</strong></td>
+<td><img src="../../../../assets/icons/snap_center.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to Center Points</strong></td>
 <td>Centers of circles, arcs and ellipses.</td>
 </tr>
 <tr>
-<td><strong>Snap to Mid Points</strong></td>
+<td><img src="../../../../assets/icons/snap_middle.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to Mid Points</strong></td>
 <td>Midpoints of line and arc segments. For a circle, this mode also offers its center and four quadrant points.</td>
 </tr>
 <tr>
-<td><strong>Snap to End Points</strong></td>
+<td><img src="../../../../assets/icons/snap_endpoints.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to End Points</strong></td>
 <td>Ends of lines, arcs and open curves, including segment ends in polylines.</td>
 </tr>
 <tr>
-<td><strong>Snap to Intersections</strong></td>
+<td><img src="../../../../assets/icons/snap_intersection.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to Intersections</strong></td>
 <td>Intersections of supported drawing geometry, such as two lines or a line and an arc.</td>
 </tr>
 <tr>
-<td><strong>Snap to Entity</strong></td>
+<td><img src="../../../../assets/icons/snap_entity.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to Entity</strong></td>
 <td>The closest point on supported geometry near the pointer, even between endpoints and midpoints.</td>
+</tr>
+<tr>
+<td><img src="../../../../assets/icons/snap_quadrant.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to Quadrants</strong></td>
+<td>The points of circles and arcs at <code>0°</code>, <code>90°</code>, <code>180°</code> and <code>270°</code> from the center. For an arc, only quadrant points that lie on the arc are offered.</td>
+</tr>
+<tr>
+<td><img src="../../../../assets/icons/snap_tangent.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to Tangents</strong></td>
+<td>Tangent points on a circle or arc from the last picked point, when that point lies on or outside the circle or arc.</td>
+</tr>
+<tr>
+<td><img src="../../../../assets/icons/snap_perpendicular.svg" alt="" loading="lazy" decoding="async" class="docs-icon" /> <strong>Snap to Perpendicular</strong></td>
+<td>The perpendicular from the last picked point: its foot on a line (within the segment, or anywhere on an infinite construction line), or where the line through the center and the last picked point meets a circle or arc. For an arc, only points on the arc are offered.</td>
 </tr>
 </tbody>
 </table></div>
@@ -115,9 +127,15 @@
 <ol>
 <li>Enable the snap types you need and start a command that asks for a point, such as <strong>Draw → Line</strong> or <strong>Measure</strong> in two-point distance mode.</li>
 <li>Move the pointer near the target. A small circle marks the position MiniCAD will use. Click when the marker is on the intended point.</li>
-<li>If the marker lands on a nearby feature, turn off unrelated snap types or zoom in. MiniCAD checks enabled point targets and intersections first, then the closest point on an entity, then the grid.</li>
+<li>If the marker lands on a nearby feature, turn off unrelated snap types or zoom in. MiniCAD checks enabled point targets and intersections first, then tangent and perpendicular targets from the previous point, then the closest point on an entity, then Ortho/Polar tracking, then the grid.</li>
 </ol>
 <p>For example, to start a new line exactly where an arc ends, enable <strong>Snap to End Points</strong>, start <strong>Line</strong>, and hover near the arc end. Click when the circle marks the endpoint, then specify the second point.</p>
+<p>For tangent and perpendicular snaps, MiniCAD uses the previous picked point as the reference. For example, after you set the start point of a line, enable <strong>Snap to Tangents</strong> and hover near a circle: the marker offers the tangent points on that circle from the start point.</p>
+<h2 id="tracking">Ortho and Polar Tracking</h2>
+<p>Use the <strong>Ortho</strong> and <strong>Polar tracking</strong> checkboxes in the status bar, or the same items in the <strong>Snap</strong> menu. The status bar also has a <strong>Polar angle step</strong> field: set it from <code>1°</code> to <code>180°</code> (the default is <code>45°</code>). The checkbox and menu item show the same state.</p>
+<p>With <strong>Ortho</strong> on, the next point is restricted to the horizontal or vertical direction from the previous point. With <strong>Polar tracking</strong> on, MiniCAD rounds the direction to the nearest multiple of the polar angle step and places the point on that ray from the previous point. For example, a <code>45°</code> step offers <code>0°</code>, <code>45°</code>, <code>90°</code> and the other multiples.</p>
+<p>Tracking applies when you specify the next point of a line, polyline or spline and when you set the displacement for <strong>Move</strong> or <strong>Mirror</strong>. An enabled object snap has priority: if a snap target is in range, MiniCAD uses it even when it is off the tracked direction. Tracking applies when no object snap is found and before grid snapping. If both modes are on, Ortho takes precedence over Polar tracking.</p>
+<p>The <strong>Ortho</strong> and <strong>Polar tracking</strong> states and the <strong>Polar angle step</strong> value are saved in the application settings and restored the next time MiniCAD starts.</p>
 <h2 id="grid-input">Grid and Numeric Input</h2>
 <p><code>F9</code> toggles grid snapping. <code>F7</code> or <code>Ctrl+G</code> shows or hides the grid. Hiding the grid turns off grid snapping. Change the spacing in the <strong>Grid</strong> field. To place a point by its coordinates, use <a href="../../basics/units/#units">numeric input</a>.</p>
 </div>

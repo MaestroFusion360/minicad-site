@@ -6,22 +6,22 @@ Commands in the **Draw** menu create precise DXF objects. Pick points in the dra
 
 | Element | Input | Result |
 | --- | --- | --- |
-| Point, Line | A position or two end points | A point or a straight segment |
-| Polyline | A sequence of vertices, straight segments and arcs, and the closed flag | A single contour suitable for selection in CAM |
-| Rectangle, Polygon | Corners and dimensions, or the number of sides and geometric parameters | A closed contour |
-| Circle, Arc | Center, radius, angles or points in the selected command mode | Precise circular geometry |
-| Ellipse, Spline | Axis parameters or control points | A curved object |
-| Construction lines | Direction and reference points or objects | Construction geometry for marking parallels, perpendiculars and tangents |
+| ![](/assets/icons/points.svg)![](/assets/icons/line_2p.svg) Point, Line | A position or two end points | A point or a straight segment |
+| ![](/assets/icons/polylines_polyline.svg) Polyline | A sequence of vertices, straight segments and arcs, and the closed flag | A single contour suitable for selection in CAM |
+| ![](/assets/icons/line_rectangle.svg)![](/assets/icons/line_polygon_cen_cor.svg) Rectangle, Polygon | Corners and dimensions, or the number of sides and geometric parameters | A closed contour |
+| ![](/assets/icons/circle_center_radius.svg)![](/assets/icons/arc_3_points.svg) Circle, Arc | Center, radius, angles or points in the selected command mode | Precise circular geometry |
+| ![](/assets/icons/ellipse_center_3_points.svg)![](/assets/icons/spline_points.svg) Ellipse, Spline | Axis parameters or control points | A curved object |
+| ![](/assets/icons/line_parallel_p.svg)![](/assets/icons/line_perpendicular.svg)![](/assets/icons/line_tangent_pc.svg) Construction lines | Direction and reference points or objects | Construction geometry for marking parallels, perpendiculars and tangents |
 
 ## Point, Line and Polyline {#linear}
 
 | Command | Input order | What appears in the DXF |
 | --- | --- | --- |
-| **Point** | Specify the X/Y of one point. | A `POINT` object for marking or later snapping. |
-| **Line** | Set the start and end. With numeric input you can specify a length and angle from the first point. | A finite `LINE` segment. A zero-length segment is rejected. |
-| **Horizontal** | Start point, length and direction along X. | A line with constant Y. |
-| **Vertical** | Start point, length and direction along Y. | A line with constant X. |
-| **Polyline** | Add vertices one after another. Enable **Closed** if the last segment must connect to the first. | One `LWPOLYLINE` object. In properties you can change the selected vertex and the segment `bulge`. |
+| ![](/assets/icons/points.svg) **Point** | Specify the X/Y of one point. | A `POINT` object for marking or later snapping. |
+| ![](/assets/icons/line_2p.svg) **Line** | Set the start and end. With numeric input you can specify a length and angle from the first point. | A finite `LINE` segment. A zero-length segment is rejected. |
+| ![](/assets/icons/line_horizontal.svg) **Horizontal** | Start point, length and direction along X. | A line with constant Y. |
+| ![](/assets/icons/line_vertical.svg) **Vertical** | Start point, length and direction along Y. | A line with constant X. |
+| ![](/assets/icons/polylines_polyline.svg) **Polyline** | Add vertices one after another. Enable **Closed** if the last segment must connect to the first. | One `LWPOLYLINE` object. In properties you can change the selected vertex and the segment `bulge`. |
 
 Where the **Infinite** checkbox is available in the panel, it creates a construction `XLINE`. Make sure you select a finite part contour in CAM. For circles, arcs and ellipses, see the [curve reference](doc:cad/curves).
 

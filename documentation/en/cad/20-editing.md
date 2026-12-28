@@ -6,12 +6,12 @@ Select objects in CAD and use the **Modify** menu. The result is written to the 
 
 | Action | What to specify |
 | --- | --- |
-| Move | A base point and a target point, or an exact displacement |
-| Rotate | The center of rotation and an angle |
-| Scale | A base point and a factor |
-| Mirror | The mirror axis and whether to keep the source |
-| Offset | The source geometry, distance and side |
-| Trim or Break | The object and the part to change |
+| ![](/assets/icons/move_copy.svg) Move | A base point and a target point, or an exact displacement |
+| ![](/assets/icons/rotate.svg) Rotate | The center of rotation and an angle |
+| ![](/assets/icons/scale.svg) Scale | A base point and a factor |
+| ![](/assets/icons/mirror.svg) Mirror | The mirror axis and whether to keep the source |
+| ![](/assets/icons/offset.svg) Offset | The source geometry, distance and side |
+| ![](/assets/icons/trim.svg)![](/assets/icons/break_out_trim.svg) Trim or Break | The object and the part to change |
 
 Double-clicking opens the object properties. A locked layer lets you view properties, but you cannot change geometry on it. You can edit 2D polyline vertices and spline control points with selection markers.
 
@@ -25,8 +25,8 @@ An array repeats the selected objects along two directions or around a center. F
 
 | Array | Parameters |
 | --- | --- |
-| Rectangular | Number of rows and columns, `dX` and `dY` steps. |
-| Circular | Center, number of positions, angle and rotation of the copies. |
+| ![](/assets/icons/array-rectangular.svg) Rectangular | Number of rows and columns, `dX` and `dY` steps. |
+| ![](/assets/icons/array-circular.svg) Circular | Center, number of positions, angle and rotation of the copies. |
 
 The number of positions includes the source item. For mirroring you can use a horizontal or vertical axis, or an axis defined by two points. For rotation and scaling, check the selection center, the coordinate origin or an explicitly specified reference point.
 

@@ -8,13 +8,13 @@ Create precise 3D bodies, cut holes, combine solids and repeat bodies or feature
 
 | Primitive | Dimensions and options |
 | --- | --- |
-| **Box** | Width, length and height. |
-| **Cylinder** | Radius and height. |
-| **Sphere** | Radius. |
-| **Cone** | Bottom radius, top radius and height. |
-| **Torus** | Major radius and minor radius. |
-| **Prism** | Radius and height; triangular, hexagonal or polygonal profile with a specified number of sides. |
-| **Pyramid** | Number of sides, radius, top radius and height. |
+| ![](/assets/icons/solid-box.svg) **Box** | Width, length and height. |
+| ![](/assets/icons/solid-cylinder.svg) **Cylinder** | Radius and height. |
+| ![](/assets/icons/solid-sphere.svg) **Sphere** | Radius. |
+| ![](/assets/icons/solid-cone.svg) **Cone** | Bottom radius, top radius and height. |
+| ![](/assets/icons/solid-torus.svg) **Torus** | Major radius and minor radius. |
+| ![](/assets/icons/solid-prism.svg) **Prism** | Radius and height; triangular, hexagonal or polygonal profile with a specified number of sides. |
+| ![](/assets/icons/solid-pyramid.svg) **Pyramid** | Number of sides, radius, top radius and height. |
 
 **Example: create a 50 mm cube**
 

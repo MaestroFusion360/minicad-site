@@ -332,6 +332,17 @@ html.docs {
   border-radius: 8px;
 }
 
+.docs-content .docs-icon {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0;
+  margin-inline-end: 0.35em;
+  vertical-align: -0.35em;
+  border: 0;
+  border-radius: 0;
+}
+
 .docs-content code,
 .docs-content pre {
   color: var(--text);
@@ -391,6 +402,10 @@ html.docs {
 
 .docs-table td {
   border-top: 1px solid var(--line);
+}
+
+.docs-table td:has(.docs-icon) {
+  overflow-wrap: normal;
 }
 
 .docs-content blockquote {

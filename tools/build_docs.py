@@ -373,6 +373,8 @@ def rewrite_links(
         if token.type == "image":
             token.attrSet("loading", "lazy")
             token.attrSet("decoding", "async")
+            if url.path.startswith("/assets/icons/"):
+                token.attrSet("class", "docs-icon")
     for child in token.children or ():
         rewrite_links(child, page, article_ids, language)
 

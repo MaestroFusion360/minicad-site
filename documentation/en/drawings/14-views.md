@@ -24,8 +24,8 @@ Choose a circular or oval boundary, the dimensions along the axes, the designati
 
 | Command | Input | Result |
 | --- | --- | --- |
-| **Leader** | The point and shelf location, the elbow position, the text, the line end and the shelf direction | A label connected to the element by a leader line |
-| **Position callout** | The point, the position number and the shelf position | A label that can be matched to a bill of materials row |
+| ![](/assets/icons/arrow.svg) **Leader** | The point and shelf location, the elbow position, the text, the line end and the shelf direction | A label connected to the element by a leader line |
+| ![](/assets/icons/position.svg) **Position callout** | The point, the position number and the shelf position | A label that can be matched to a bill of materials row |
 
 For example, place position callout `3` at a fastener. Compare it with the number in the [table](doc:drawings/tables#table). Check the text, color and lineweight parameters in the dialog preview.
 

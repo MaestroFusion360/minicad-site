@@ -211,17 +211,22 @@
         {
           "id": "",
           "heading": "",
-          "text": "Use the Snap menu or toolbar in CAD to place a point on existing geometry or at a grid intersection. Each snap type can be enabled separately. The menu also has Enable All Snap Types and Disable All Snap Types. The Snap toolbar with a button for each snap type and the Enable All Snap Types action"
+          "text": "Use the Snap menu or toolbar in CAD to place a point on existing geometry, in a direction set by Ortho or Polar tracking, or at a grid intersection. Each snap type can be enabled separately. The menu also has Enable All Snap Types, Disable All Snap Types, Ortho and Polar tracking. The Snap toolbar with buttons for each snap type, including quadrant, tangent and perpendicular snaps, and the Enable All Snap Types and Disable All Snap Types actions"
         },
         {
           "id": "snap-types",
           "heading": "Snap Types",
-          "text": "Snap menu item Target Snap to Grid The nearest grid intersection, relative to the active coordinate system's origin. Snap to Points DXF POINT objects, construction-line base points and spline control points. Snap to Center Points Centers of circles, arcs and ellipses. Snap to Mid Points Midpoints of line and arc segments. For a circle, this mode also offers its center and four quadrant points. Snap to End Points Ends of lines, arcs and open curves, including segment ends in polylines. Snap to Intersections Intersections of supported drawing geometry, such as two lines or a line and an arc. Snap to Entity The closest point on supported geometry near the pointer, even between endpoints and midpoints."
+          "text": "Snap menu item Target Snap to Grid The nearest grid intersection, relative to the active coordinate system's origin. Snap to Points DXF POINT objects, construction-line base points and spline control points. Snap to Center Points Centers of circles, arcs and ellipses. Snap to Mid Points Midpoints of line and arc segments. For a circle, this mode also offers its center and four quadrant points. Snap to End Points Ends of lines, arcs and open curves, including segment ends in polylines. Snap to Intersections Intersections of supported drawing geometry, such as two lines or a line and an arc. Snap to Entity The closest point on supported geometry near the pointer, even between endpoints and midpoints. Snap to Quadrants The points of circles and arcs at 0°, 90°, 180° and 270° from the center. For an arc, only quadrant points that lie on the arc are offered. Snap to Tangents Tangent points on a circle or arc from the last picked point, when that point lies on or outside the circle or arc. Snap to Perpendicular The perpendicular from the last picked point: its foot on a line (within the segment, or anywhere on an infinite construction line), or where the line through the center and the last picked point meets a circle or arc. For an arc, only points on the arc are offered."
         },
         {
           "id": "pick-point",
           "heading": "Picking a Point",
-          "text": "Enable the snap types you need and start a command that asks for a point, such as Draw → Line or Measure in two-point distance mode. Move the pointer near the target. A small circle marks the position MiniCAD will use. Click when the marker is on the intended point. If the marker lands on a nearby feature, turn off unrelated snap types or zoom in. MiniCAD checks enabled point targets and intersections first, then the closest point on an entity, then the grid. For example, to start a new line exactly where an arc ends, enable Snap to End Points, start Line, and hover near the arc end. Click when the circle marks the endpoint, then specify the second point."
+          "text": "Enable the snap types you need and start a command that asks for a point, such as Draw → Line or Measure in two-point distance mode. Move the pointer near the target. A small circle marks the position MiniCAD will use. Click when the marker is on the intended point. If the marker lands on a nearby feature, turn off unrelated snap types or zoom in. MiniCAD checks enabled point targets and intersections first, then tangent and perpendicular targets from the previous point, then the closest point on an entity, then Ortho/Polar tracking, then the grid. For example, to start a new line exactly where an arc ends, enable Snap to End Points, start Line, and hover near the arc end. Click when the circle marks the endpoint, then specify the second point. For tangent and perpendicular snaps, MiniCAD uses the previous picked point as the reference. For example, after you set the start point of a line, enable Snap to Tangents and hover near a circle: the marker offers the tangent points on that circle from the start point."
+        },
+        {
+          "id": "tracking",
+          "heading": "Ortho and Polar Tracking",
+          "text": "Use the Ortho and Polar tracking checkboxes in the status bar, or the same items in the Snap menu. The status bar also has a Polar angle step field: set it from 1° to 180° (the default is 45°). The checkbox and menu item show the same state. With Ortho on, the next point is restricted to the horizontal or vertical direction from the previous point. With Polar tracking on, MiniCAD rounds the direction to the nearest multiple of the polar angle step and places the point on that ray from the previous point. For example, a 45° step offers 0°, 45°, 90° and the other multiples. Tracking applies when you specify the next point of a line, polyline or spline and when you set the displacement for Move or Mirror. An enabled object snap has priority: if a snap target is in range, MiniCAD uses it even when it is off the tracked direction. Tracking applies when no object snap is found and before grid snapping. If both modes are on, Ortho takes precedence over Polar tracking. The Ortho and Polar tracking states and the Polar angle step value are saved in the application settings and restored the next time MiniCAD starts."
         },
         {
           "id": "grid-input",
@@ -335,18 +340,23 @@
     },
     {
       "path": "cad/edges/",
-      "title": "Trim, Break, Join and Corner Editing",
+      "title": "Trim, Extend, Break, Join and Corner Editing",
       "section": "2D Drafting",
       "passages": [
         {
           "id": "",
           "heading": "",
-          "text": "These commands change the contour geometry itself. In CAD, check which part is selected and which part will remain before confirming."
+          "text": "These commands change the contour geometry itself. In CAD, check which part is selected and which part will remain. Extend applies as soon as you pick the boundary. Command What it does Trim Removes the selected parts of lines, arcs and 2D polyline segments. Extend Lengthens an open line or arc to a selected boundary. Break element Splits a supported segment at the specified point. Join Assembles compatible parts into one continuous chain. Fillet Creates an arc transition of the specified radius. Chamfer Cuts the corner with the specified setback."
         },
         {
           "id": "trim",
           "heading": "Trim",
           "text": "Modify → Trim has three modes. Mode How it works Remove segment Click the part you want to remove. Check the adjacent connections. Trim one Specify the parts of two segments to keep. The command changes one selected element using the second. Trim both Specify the parts of two intersecting segments to keep. Check both resulting boundaries. The command finds supported lines, arcs and 2D polyline segments, including arcs with bulge. Trimming preserves the properties of supported segments, including their width."
+        },
+        {
+          "id": "extend",
+          "heading": "Extend",
+          "text": "Modify → Extend lengthens an open line or arc to a selected boundary. Click the line or arc near the end you want to extend, then click the boundary. MiniCAD extends the nearer end along the line or along the arc's supporting circle to the nearest boundary intersection in that direction. The command applies immediately after you click the boundary and stays active for the next object; press Esc to finish. The boundary can be a visible line, arc, circle, polyline or infinite construction line. A circle cannot be extended itself; it can only serve as a boundary. The extended object keeps its layer and other properties. If the boundary does not meet the extension in the chosen direction, MiniCAD reports an error and leaves the object unchanged. Use Ctrl+Z to undo the extension."
         },
         {
           "id": "join",
