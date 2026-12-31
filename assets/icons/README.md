@@ -1,7 +1,7 @@
 # Documentation icons
 
 These SVGs are copied unchanged from the MiniCAD application icon set
-(`app/resources/icons` in MiniCAD 0.9.42). The documentation reuses the
+(`app/resources/icons` in MiniCAD 0.9.43). The documentation reuses the
 application's semantic mapping so the same command looks the same in the
 program and in the manual.
 
